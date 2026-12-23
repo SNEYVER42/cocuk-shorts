@@ -3,7 +3,7 @@ import math  # noqa: F401
 import dunya as d  # noqa: F401
 import esyalar as e  # noqa: F401
 import mekan as m  # noqa: F401
-from esyalar import cizgi, isik, yuz  # noqa: F401
+from esyalar import baloncuk, boyan, cizgi, isik, yuz  # noqa: F401
 from kagit import H, W, ara, boya, elips, gecis, kat, kutu, renk, sinir, yay, yazi_parca, yol, yumusak  # noqa: F401
 from kuklalar import cinar_bacak, cinar_bas, cinar_govde, defne, hayvan, mavi, pitir  # noqa: F401
 from mekan import konfeti, on_cali, toz, yagmur  # noqa: F401
@@ -42,3 +42,46 @@ def cinar(B, c, t, T, x, y, b=1.0, yon=1, ustu=None, faz=0.0, genlik=0.0, don=0.
     cinar_govde(c, sirt, faz, genlik, k)
     cinar_bas(c, -418, -26 + 5 * sin(t * 2), k=k, don=don + .02 * sin(t * 2.4), agiz=ag, bak=bak, kirp=max(goz, kirp(t, 2.1)), kasa=kasa, duygu=duygu)
     c.restore()
+
+
+def sapkali(B, c, t, T, kim, kareler, b=1.0, n=1, **ek):
+    """oyna() + başında şapka (n: üst üste kaç tane)."""
+    o = oyna(B, c, t, T, kim, [(kareler[0][0], {"b": b, **kareler[0][1]}), *kareler[1:]], **ek)
+    zp = o["zip"] * abs(sin(t * 9 + ek.get("faz", 0)))
+    for i in range(n):
+        d.esya("sapka", k=1.6).koy(c, o["x"] + 6 * sin(t * 3 + i) * i, o["y"] - (420 + 62 * i) * o["b"] - zp, .03 * sin(t * 3 + i) * (i + 1), .95 * o["b"])
+    return o
+
+
+def fare(B, c, t, T, x, y, b=1.0, goz=0.0, bak=(0, 0), duygu="gul"):
+    e.fare(k=1.6 * max(1, b)).koy(c, x, y, .03 * sin(t * 3), b)
+    yuz(c, x, y - 134 * b, .72 * b, B.ses("fare", T), bak, max(goz, kirp(t, .5)), duygu, "#b8b3be", ara=28, q=17, asagi=42, g=30)
+
+
+def ejder(B, c, t, T, x, y, b=1.0, kim="ejderha", bak=(0, 0), duygu="gul"):
+    c.save()
+    c.translate(x, y)
+    c.scale(b, b)
+    e.ejderha(k=1.7).koy(c)
+    yuz(c, 0, -228, .95, B.ses(kim, T), bak, kirp(t, .6), duygu, "#6dbd7a", ara=36, q=21, yanak="#f2a04a", asagi=44, g=40)
+    c.restore()
+
+
+def tren(B, c, t, T, x, y, b=1.7, duygu="gul", bak=(.4, .3), goz=0.0, kasa=0.0):
+    c.save()
+    c.translate(x, y)
+    c.scale(b, b)
+    d.tren(k=2.4).koy(c, 0, 0)
+    yuz(c, 170, -56, .56, B.ses("tren", T), bak, max(goz, kirp(t, .8)), duygu, "#d8453a", ara=32, q=22, yanak=None, asagi=34, g=40)
+    c.restore()
+
+
+def ay(B, c, t, T, x, y, b=1.0, g=.3, goz=0.0, bak=(0, 0), duygu="gul"):
+    isik(c, x, y, 420 * b * (1 + .4 * g), "#fff2b8", .35 + .5 * g)
+    e.ay_buyuk(k=1.7 * max(1, b)).koy(c, x, y, .03 * sin(t * 1.6), b)
+    yuz(c, x, y - 6 * b, 1.3 * b, B.ses("ay", T), bak, max(goz, kirp(t, .6)), duygu, "#fbeebb", ara=44, q=22, yanak="#f3b7a0", asagi=48, g=50)
+
+
+def gunes(B, c, t, T, x, y, b=1.0, goz=0.0, r=None, bak=(0, .1), duygu="gul"):
+    e.gunes_buyuk(k=1.8 * max(1, b)).koy(c, x, y, t * .1 if r is None else r, b)
+    yuz(c, x, y - 10 * b, 1.35 * b, B.ses("gunes", T), bak, max(goz, kirp(t, 1.1)), duygu, "#ffd75c", ara=44, q=24, yanak="#f08a4a", asagi=46, g=52)

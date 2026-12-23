@@ -530,3 +530,233 @@ def isik(c, x, y, q, r="#ffe37a", al=.8):
     c.set_source(g)
     c.arc(x, y, q, 0, 7)
     c.fill()
+
+
+# ================= B22-B41 =================
+def boyan(c, ciz, r, tam=False, al=1.0, ac=0.0):
+    """ciz()'in rengini değiştirir; tam=False beyazları korur (yalnız renk tonu)."""
+    c.push_group()
+    ciz()
+    g = c.pop_group()
+    c.save()
+    c.set_source(g)
+    c.paint()
+    c.set_operator(cairo.OPERATOR_HSL_COLOR if tam else cairo.OPERATOR_HSL_HUE)
+    c.set_source_rgba(*renk(r, al))
+    c.mask(g)
+    if ac:  # koyu tüyleri aydınlatır
+        c.set_operator(cairo.OPERATOR_SCREEN)
+        c.set_source_rgba(*renk(r, ac))
+        c.mask(g)
+    c.restore()
+
+
+@P(300, 260, 150, 200)
+def delgec(c):
+    kat(c, lambda c: kutu(c, -120, -40, 240, 56, 18), "#4c79b4", 5)
+    kat(c, lambda c: yol(c, [(-116, -60), (-90, -150), (60, -170), (124, -110), (116, -56)]), "#e8505b", 5)
+    for x in (-60, 60):
+        kutu(c, x - 12, -64, 24, 34, 4)
+        boya(c, "#cfd6de")
+
+
+@P(300, 420, 120, 60)
+def corap(c, r="#e8505b", r2="#fdf6e6"):
+    sk = lambda c: yol(c, [(-62, -20), (54, -20), (54, 170), (120, 230), (110, 300), (-10, 306), (-60, 240)])
+    kat(c, sk, r, 6)
+    c.save()
+    sk(c)
+    c.clip()
+    for y in (30, 90, 150):
+        c.rectangle(-90, y, 200, 26)
+        boya(c, r2)
+    elips(c, 116, 276, 52, 46)
+    boya(c, r2)
+    c.restore()
+    kat(c, lambda c: kutu(c, -70, -40, 134, 44, 10), r2, 3)
+
+
+@P(220, 330, 110, 150)
+def balon(c, r="#e8505b"):
+    kat(c, lambda c: yol(c, [(0, -130), (84, -80), (76, 20), (0, 86), (-76, 20), (-84, -80)]), r, 5)
+    yol(c, [(-15, 102), (0, 80), (15, 102)], False)
+    boya(c, r)
+    elips(c, -34, -70, 13, 25, .4)
+    c.set_source_rgba(1, 1, 1, .55)
+    c.fill()
+
+
+@P(280, 280, 140, 140)
+def kagit_balon(c):
+    kat(c, lambda c: elips(c, 0, 0, 116, 112), "#fdf6e6", 6)
+    c.save()
+    elips(c, 0, 0, 116, 112)
+    c.clip()
+    for i, r in enumerate(("#e8505b", "#f7c548", "#5fb3b4")):
+        for s in (-1, 1):
+            q = 26 + i * 38
+            c.save()
+            c.translate(s * q * 1.0, 0)
+            elips(c, 0, 0, 11 + 2 * i, 118)
+            boya(c, r)
+            c.restore()
+    c.restore()
+    elips(c, 0, -104, 18, 9)
+    boya(c, "#c9a77c")
+
+
+@P(320, 330, 160, 300)
+def kostebek(c):
+    kat(c, lambda c: yol(c, [(-110, 10), (-112, -140), (-50, -246), (50, -246), (112, -140), (110, 10)]), "#6b5a63", 6)
+    kat(c, lambda c: elips(c, 0, -60, 66, 74), "#9a8790", 3)
+    for s in (-1, 1):
+        kat(c, lambda c: elips(c, s * 108, -70, 40, 32), "#f2b8a8", 4)
+        for i in range(3):
+            elips(c, s * (128 + i * 6), -92 + i * 20, 11, 8)
+            boya(c, "#fdf6e6")
+    kat(c, lambda c: yol(c, [(-84, -196), (-64, -262), (64, -262), (84, -196)]), "#f7c548", 4)
+    elips(c, 0, -232, 21, 21)
+    boya(c, "#fffbe0")
+
+
+@P(330, 420, 165, 390)
+def penguen(c):
+    for s in (-1, 1):
+        elips(c, s * 48, 4, 46, 18)
+        boya(c, "#f2943c")
+        kat(c, lambda c: yol(c, [(s * 96, -210), (s * 150, -110), (s * 128, -76), (s * 92, -120)]), "#2f4468", 4)
+    kat(c, lambda c: yol(c, [(-100, 0), (-118, -150), (-84, -310), (0, -366), (84, -310), (118, -150), (100, 0)]), "#3a5482", 6)
+    kat(c, lambda c: yol(c, [(-70, -6), (-84, -130), (-66, -280), (-20, -300), (0, -270), (20, -300), (66, -280), (84, -130), (70, -6)]), "#fdfeff", 3)
+
+
+@P(420, 300, 210, 260)
+def sepet(c, ortu=True):
+    kat(c, lambda c: yol(c, [(-160, -130), (160, -130), (130, 10), (-130, 10)], False), "#c08a4e", 6)
+    for j in range(4):
+        for i in range(8):
+            kutu(c, -138 + i * 33 + (j % 2) * 10 + j * 2, -122 + j * 32, 24, 16, 5)
+            boya(c, ("#a8743f", "#d9a868")[(i + j) % 2])
+    kat(c, lambda c: kutu(c, -172, -150, 344, 32, 14), "#a8743f", 4)
+    if ortu:
+        kat(c, lambda c: yol(c, [(-176, -120), (-150, -176), (0, -208), (150, -176), (176, -120), (110, -96), (50, -124), (-10, -92), (-80, -122), (-130, -94)]), "#e8505b", 5)
+        for x, y in ((-90, -152), (-20, -170), (60, -160), (120, -140), (20, -134), (-60, -126)):
+            elips(c, x, y, 12, 12)
+            boya(c, "#fdf6e6")
+
+
+@P(260, 260, 130, 140)
+def tirtil_bas(c):
+    for s in (-1, 1):
+        cizgi(c, [(s * 34, -70), (s * 52, -112)], 8, "#5c9a50")
+        elips(c, s * 53, -114, 13, 13)
+        boya(c, "#e8505b")
+    kat(c, lambda c: elips(c, 0, 0, 92, 88), "#9ccb68", 6)
+
+
+@P(200, 200, 100, 90)
+def tirtil_halka(c, r="#7fb457"):
+    for s in (-1, 1):
+        cizgi(c, [(s * 26, 50), (s * 32, 84)], 13, "#5a3423")
+    kat(c, lambda c: elips(c, 0, 0, 70, 68), r, 5)
+    elips(c, 0, -8, 24, 22)
+    c.set_source_rgba(1, 1, 1, .35)
+    c.fill()
+
+
+@P(420, 360, 210, 190)
+def kelebek(c, r="#f2943c", r2="#8d6cc0"):
+    for s in (-1, 1):
+        kat(c, lambda c: yol(c, [(s * 8, -10), (s * 70, -160), (s * 184, -140), (s * 176, -30), (s * 60, 16)]), r, 5)
+        kat(c, lambda c: yol(c, [(s * 8, 6), (s * 80, 16), (s * 140, 80), (s * 90, 148), (s * 30, 90)]), r2, 5)
+        elips(c, s * 118, -92, 27, 25)
+        boya(c, "#fff3c4")
+        elips(c, s * 84, 78, 18, 18)
+        boya(c, "#fff3c4")
+        cizgi(c, [(s * 6, -90), (s * 34, -150)], 6, "#5a3423")
+    kat(c, lambda c: elips(c, 0, 0, 21, 96), "#5a3423", 4)
+
+
+@P(460, 420, 230, 220)
+def makine(c):
+    for s in (-1, 1):
+        cizgi(c, [(s * 30, 100), (s * 90, 190)], 15, "#8a5a34")
+    kat(c, lambda c: kutu(c, -170, -110, 340, 226, 34), "#5fb3b4", 7)
+    kat(c, lambda c: kutu(c, -84, -150, 168, 48, 14), "#3f8f8a", 4)
+    kat(c, lambda c: kutu(c, 106, -136, 46, 30, 8), "#e8505b", 3)
+    c.rectangle(-170, -30, 340, 24)
+    boya(c, "#fdf6e6")
+    kat(c, lambda c: elips(c, 0, 30, 82, 78), "#fdf6e6", 4)
+    elips(c, 0, 30, 58, 55)
+    boya(c, "#33456e")
+    elips(c, -18, 12, 15, 13)
+    c.set_source_rgba(1, 1, 1, .7)
+    c.fill()
+
+
+def yapboz(c, x, y, q):
+    """Yapboz parçası yolu, (x,y) ortası, q yarım kenar."""
+    h, t = q, q * .34
+    c.move_to(x - h, y - h)
+    c.line_to(x - t, y - h)
+    c.arc(x, y - h - t * .6, t * 1.05, 2.4, .74)
+    c.line_to(x + h, y - h)
+    c.line_to(x + h, y - t)
+    c.arc(x + h + t * .6, y, t * 1.05, -2.4, 2.4)
+    c.line_to(x + h, y + h)
+    c.line_to(x + t, y + h)
+    c.arc_negative(x, y + h - t * .6, t * 1.05, .74, 2.4)
+    c.line_to(x - h, y + h)
+    c.line_to(x - h, y + t)
+    c.arc_negative(x - h + t * .6, y, t * 1.05, 2.4, -2.4)
+    c.close_path()
+
+
+@P(420, 420, 200, 215)
+def parca_gok(c, r="#6fb7dd", bulut=True):
+    kat(c, lambda c: yapboz(c, 0, 0, 110), r, 8)
+    if bulut:
+        for x, y, q in ((-44, 16, 34), (0, -6, 44), (46, 16, 34)):
+            elips(c, x, y, q, q * .8)
+            boya(c, "#ffffff")
+
+
+def baloncuk(c, x, y, q, t=0.0, al=1.0):
+    """Gökkuşağı parıltılı saydam baloncuk."""
+    c.save()
+    g = cairo.RadialGradient(x, y, q * .55, x, y, q)
+    g.add_color_stop_rgba(0, 1, 1, 1, .02 * al)
+    g.add_color_stop_rgba(.8, .75, .93, 1, .16 * al)
+    g.add_color_stop_rgba(1, 1, .82, .95, .42 * al)
+    c.arc(x, y, q, 0, 7)
+    c.set_source(g)
+    c.fill()
+    for i, r in enumerate(("#ff9ac0", "#ffe37a", "#8ee0ff", "#b9f0b0")):
+        c.new_sub_path()
+        c.arc(x, y, q - 7 - i * 8, t * .8 + i * 1.5, t * .8 + i * 1.5 + 1.5)
+        c.set_line_width(9)
+        c.set_source_rgba(*renk(r, .75 * al))
+        c.stroke()
+    elips(c, x - q * .45, y - q * .52, q * .13, q * .22, .7)
+    c.set_source_rgba(1, 1, 1, .8 * al)
+    c.fill()
+    c.restore()
+
+
+@lru_cache(None)
+def paket(w, h, r="#e8505b", r2="#ffd23f", k=1.3):
+    """Hediye paketi, (0,0) taban ortası."""
+    def f(c):
+        kat(c, lambda c: kutu(c, -w / 2, -h, w, h, 12), r, 7)
+        for j in range(int(h / 60)):
+            for i in range(int(w / 60)):
+                elips(c, -w / 2 + 34 + i * 60 + (j % 2) * 18, -h + 34 + j * 60, 9, 9)
+                c.set_source_rgba(1, 1, 1, .55)
+                c.fill()
+        for a in ((-20, -h, 40, h), (-w / 2, -h * .55 - 18, w, 36)):
+            c.rectangle(*a)
+            boya(c, r2)
+        for s in (-1, 1):
+            kat(c, lambda c: yol(c, [(0, -h), (s * 74, -h - 62), (s * 92, -h - 14), (s * 60, -h + 10)]), r2, 5)
+        elips(c, 0, -h, 21, 21)
+        boya(c, "#fff3c4")
+    return Parca(w + 80, h + 120, w / 2 + 40, h + 90, f, k, golge=9)
