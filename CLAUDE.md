@@ -9,3 +9,4 @@
 - Çocuğa uygun: korkutma, şiddet, tehlikeli taklit edilebilir davranış yok. Sade cümle, tek olay, sıcak son.
 - Kullanıcı senaryoyu onaylayıp "başla" demeden ses, görsel ve render üretilmez.
 - Render GitHub Actions'ta yapılır.
+- `paylasim/plan.csv` `durum` değerleri: `sırada`, `25 Ara 21:25 planlı`, `paylaşıldı`. Sosyal Medya sitesi (SNEYVER42/sosyalmedya) bu dosyayı okur; biçim değişirse site bozulur.
