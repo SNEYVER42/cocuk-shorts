@@ -33,3 +33,5 @@
 - 14:45 (23 Aralık): B02–B21 ÜRETİLDİ, 20 video final/ içinde (20–30 sn, 1440x2560, -14,5/-15,3 LUFS). Hepsi `taslak`, izleme onayı bekliyor. Kulakla dinlenmedi.
 - B01 13:00'te yayınlandı (KiCsQ_sMtlw), 14:46'da 1 izlenme. 48 saat beklenecek; Shorts feed gösterimi hâlâ 0'a yakınsa B02 elle yüklenip Buffer ile karşılaştırılacak. Kanal "çocuklara özel": yorum ve bildirim kapalı, ayar böyle kalacak.
 - Sırada: kullanıcı izler -> uygun olanlar plan.csv'de `sırada` -> planlayıcı günde 1, 19:00.
+- 14:55 (23 Aralık): kullanıcı "son çıkanları planla" dedi. B02–B11 Buffer'da planlı: 24 Aralık – 2 Ocak, her gün 19:00 (geri okundu). B12–B21 `sırada`; ücretsiz Buffer en çok 10 planlı tuttuğu için her akşam 20:40'ta biri eklenir, son video 12 Ocak.
+- 15:00: B22–B41 senaryosu yazıldı (senaryo/b22-b41.md). ONAY YOK, ses/render yok. Sırada: kullanıcının onayı + "başla".
