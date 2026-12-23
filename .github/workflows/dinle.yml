@@ -1,0 +1,24 @@
+name: dinle
+# Bitmiş videoların sesini büyük modelle yazıya döker; replikler müzik altında anlaşılıyor mu diye bakılır.
+on:
+  workflow_dispatch:
+    inputs:
+      desen: {default: "b2[2-9]* b3* b4*"}
+permissions: {contents: read}
+jobs:
+  dinle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q faster-whisper
+      - env: {DESEN: "${{ inputs.desen }}"}
+        run: |
+          python - <<'P'
+          import glob, os
+          from faster_whisper import WhisperModel
+          m = WhisperModel("large-v3-turbo", compute_type="int8")
+          for f in sorted(x for d in os.environ["DESEN"].split() for x in glob.glob(f"final/{d}.mp4")):
+              s, _ = m.transcribe(f, language="tr", beam_size=5, condition_on_previous_text=False)
+              print("SONUC", os.path.basename(f), " | ".join(f"{x.start:.1f} {x.text.strip()}" for x in s), flush=True)
+          P
