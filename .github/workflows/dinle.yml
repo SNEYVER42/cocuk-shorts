@@ -11,14 +11,16 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q faster-whisper
+      - run: bash motor/kur.sh && pip install -q faster-whisper
       - env: {DESEN: "${{ inputs.desen }}"}
         run: |
           python - <<'P'
-          import glob, os
+          import glob, os, subprocess
+          import numpy as np
           from faster_whisper import WhisperModel
           m = WhisperModel("large-v3-turbo", compute_type="int8")
           for f in sorted(x for d in os.environ["DESEN"].split() for x in glob.glob(f"final/{d}.mp4")):
-              s, _ = m.transcribe(f, language="tr", beam_size=5, condition_on_previous_text=False)
+              x = subprocess.check_output(["ffmpeg", "-v", "error", "-i", f, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"])
+              s, _ = m.transcribe(np.frombuffer(x, np.float32), language="tr", beam_size=5, condition_on_previous_text=False)
               print("SONUC", os.path.basename(f), " | ".join(f"{x.start:.1f} {x.text.strip()}" for x in s), flush=True)
           P
