@@ -587,3 +587,398 @@ def dag(r, k=1.0, bulanik=0):
                   [(-346, -168), (-300, -220), (-246, -190), (-280, -186), (-300, -160)]):
             kat(c, lambda c: yol(c, p, False), "#f4f6fb", 4)
     return Parca(1080, 460, 540, 445, f, k, bulanik=bulanik)
+
+
+# ---------- Pıtır'ın odası (B02): taban ortası (0,0) ----------
+@lru_cache(None)
+def oda_duvar(k=1.0, w=1500, h=1010):
+    """Duvar kağıdı; (0,0) tavan çizgisinin ortası."""
+    def f(c):
+        c.rectangle(-w / 2, 0, w, h)
+        boya(c, "#f3dcae")
+        for i in range(-10, 11):
+            c.rectangle(i * 76 - 19, 0, 38, h)
+            boya(c, "#efcf98")
+        for i in range(-10, 11):
+            for j in range(13):
+                x, y = i * 76 + 38, 44 + j * 80 + (40 if i % 2 else 0)
+                for a in range(4):
+                    elips(c, x + 7 * math.cos(a * 1.571), y + 7 * math.sin(a * 1.571), 5.5, 5.5)
+                    boya(c, "#e2a05f")
+        kat(c, lambda c: c.rectangle(-w / 2, 0, w, 30), "#fdf6e6", 5)
+        kat(c, lambda c: c.rectangle(-w / 2, h - 58, w, 60), "#fdf6e6", 5)
+    return Parca(w, h, w / 2, 0, f, k, golge=0)
+
+
+@lru_cache(None)
+def oda_tavan(k=1.0, w=1500, h=620):
+    """(0,0) tavanın duvarla birleştiği çizginin ortası, yukarı doğru uzanır."""
+    def f(c):
+        c.rectangle(-w / 2, -h, w, h)
+        boya(c, "#a9d3d0")
+        for i in range(9):
+            c.rectangle(-w / 2, -h + i * 74, w, 5)
+            boya(c, "#93c1be")
+    return Parca(w, h, w / 2, h, f, k, golge=9)
+
+
+@lru_cache(None)
+def oda_zemin(k=1.0, w=1500, h=700):
+    def f(c):
+        c.rectangle(-w / 2, 0, w, h)
+        boya(c, "#b9774a")
+        for i in range(10):
+            c.rectangle(-w / 2, i * 74, w, 5)
+            boya(c, "#99603a")
+            for x in range(-700, 760, 240):
+                c.rectangle(x + (120 if i % 2 else 0), i * 74, 4, 74)
+                boya(c, "#99603a")
+    return Parca(w, h, w / 2, 0, f, k, golge=9)
+
+
+@lru_cache(None)
+def hali(k=1.0):
+    def f(c):
+        elips(c, 0, 0, 330, 66)
+        boya(c, "#3f8f8a")
+        kat(c, lambda c: elips(c, 0, -2, 270, 50), "#f7ead2", 3)
+        kat(c, lambda c: elips(c, 0, -2, 200, 36), "#d8453a", 3)
+    return Parca(700, 160, 350, 80, f, k, golge=5)
+
+
+@lru_cache(None)
+def koltuk(r="#d8453a", r2="#e8665a", k=1.0):
+    def f(c):
+        for x in (-120, 100):
+            kutu(c, x, -30, 22, 32, 4)
+            boya(c, "#7a4a2b")
+        kutu(c, -140, -330, 280, 300, 70)
+        boya(c, r)
+        for x, y in ((-60, -240), (0, -262), (60, -240), (-30, -200), (30, -200)):
+            elips(c, x, y, 8, 8)
+            boya(c, "#f7c548")
+        kat(c, lambda c: kutu(c, -118, -150, 236, 70, 26), r2, 5)
+        for x in (-178, 108):
+            kat(c, lambda c: kutu(c, x, -196, 70, 172, 34), r2, 5)
+    return Parca(420, 370, 210, 345, f, k, golge=9)
+
+
+@lru_cache(None)
+def masa(k=1.0):
+    def f(c):
+        yol(c, [(-14, -190), (14, -190), (20, -10), (60, 0), (-60, 0), (-20, -10)], False)
+        boya(c, "#7a4a2b")
+        kat(c, lambda c: yol(c, [(-130, -206), (130, -206), (146, -120), (110, -142), (70, -112), (30, -142), (-10, -112), (-50, -142), (-90, -112), (-146, -132)], False), "#fdf6e6", 5)
+        kat(c, lambda c: elips(c, 0, -206, 132, 20), "#f3e3c4", 3)
+        kat(c, lambda c: yol(c, [(-24, -212), (24, -212), (34, -262), (20, -290), (-20, -290), (-34, -262)]), "#4c79b4", 3)
+        for x, y, q in ((-34, -330, "#e8505b"), (6, -350, "#f7c548"), (38, -322, "#b58ad6")):
+            c.set_line_width(6)
+            c.set_source_rgba(*renk("#4f8c49"))
+            c.move_to(0, -286)
+            c.line_to(x, y)
+            c.stroke()
+            for j in range(6):
+                elips(c, x + 13 * math.cos(j * 1.047), y + 13 * math.sin(j * 1.047), 10, 10)
+                boya(c, q)
+            elips(c, x, y, 7, 7)
+            boya(c, "#fdf6e6")
+    return Parca(320, 400, 160, 385, f, k, golge=8)
+
+
+@lru_cache(None)
+def lamba(k=1.0):
+    """(0,0) tavana bağlandığı yer, aşağı sarkar."""
+    def f(c):
+        kutu(c, -40, -4, 80, 24, 10)
+        boya(c, "#dcae49")
+        c.rectangle(-6, 14, 12, 150)
+        boya(c, "#8a5a34")
+        elips(c, 0, 268, 34, 34)
+        boya(c, "#fff0b0")
+        kat(c, lambda c: yol(c, [(-34, 150), (34, 150), (108, 262), (-108, 262)], False), "#f5b936", 5)
+        for i in range(6):
+            elips(c, -90 + i * 36, 264, 18, 12)
+            boya(c, "#e2962a")
+    return Parca(260, 340, 130, 16, f, k, golge=8)
+
+
+@lru_cache(None)
+def tablo(k=1.0):
+    def f(c):
+        kutu(c, -86, -70, 172, 140, 8)
+        boya(c, "#dcae49")
+        kutu(c, -70, -54, 140, 108, 3)
+        boya(c, "#8fd3e8")
+        c.save()
+        kutu(c, -70, -54, 140, 108, 3)
+        c.clip()
+        elips(c, 0, 66, 110, 60)
+        boya(c, "#79bb62")
+        elips(c, 34, -22, 17, 17)
+        boya(c, "#f7c548")
+        for i in range(3):
+            yol(c, [(-52 + i * 18, 26), (-38 + i * 18, -22 + i * 6), (-24 + i * 18, 26)], False)
+            boya(c, ("#3f7446", "#569350", "#4c8544")[i])
+        c.restore()
+    return Parca(200, 170, 100, 85, f, k, golge=8)
+
+
+@lru_cache(None)
+def raf(k=1.0):
+    def f(c):
+        kat(c, lambda c: kutu(c, -120, 0, 240, 18, 4), "#8a5a34", 5)
+        for i, (r, h, g) in enumerate((("#d8453a", 92, 26), ("#4c79b4", 110, 30), ("#f7c548", 84, 22), ("#5c9a50", 100, 28), ("#b58ad6", 90, 24))):
+            kutu(c, -104 + i * 34, -h, g, h, 3)
+            boya(c, r)
+        elips(c, 92, -26, 24, 26)
+        boya(c, "#e8a07a")
+    return Parca(270, 160, 135, 125, f, k, golge=7)
+
+
+@lru_cache(None)
+def pencere_cam(w, h, k=1.0):
+    """Ortası boş pencere çerçevesi, artı kayıtlı; (0,0) ortası."""
+    def f(c):
+        c.set_fill_rule(cairo.FILL_RULE_EVEN_ODD)
+        kutu(c, -w / 2 - 34, -h / 2 - 34, w + 68, h + 68, 16)
+        kutu(c, -w / 2, -h / 2, w, h, 6)
+        boya(c, "#fdf6e6")
+        c.set_fill_rule(cairo.FILL_RULE_WINDING)
+        c.rectangle(-9, -h / 2, 18, h)
+        c.rectangle(-w / 2, -9, w, 18)
+        boya(c, "#fdf6e6")
+        kat(c, lambda c: kutu(c, -w / 2 - 56, h / 2 + 20, w + 112, 34, 8), "#f3e3c4", 5)
+    return Parca(w + 140, h + 140, w / 2 + 70, h / 2 + 56, f, k, golge=9)
+
+
+@lru_cache(None)
+def perde(h, r="#4c79b4", k=1.0):
+    """(0,0) kornişe asıldığı sol üst köşe; sağa doğru toplanır."""
+    def f(c):
+        yol(c, [(0, 0), (150, 0), (120, h * .35), (58, h * .62), (74, h), (-8, h)], False)
+        boya(c, r)
+        c.set_line_width(5)
+        c.set_source_rgba(1, 1, 1, .22)
+        for x in (28, 62, 96):
+            c.move_to(x, 0)
+            c.curve_to(x, h * .4, x * .4 + 10, h * .5, x * .5 + 8, h)
+            c.stroke()
+        kat(c, lambda c: kutu(c, -4, h * .58, 74, 24, 10), "#f7c548", 3)
+    return Parca(190, h + 30, 20, 8, f, k, golge=8)
+
+
+@lru_cache(None)
+def elma(k=1.0):
+    def f(c):
+        yol(c, [(0, -30), (26, -40), (46, -14), (34, 30), (0, 42), (-34, 30), (-46, -14), (-26, -40)])
+        boya(c, "#d8322f")
+        elips(c, -20, -10, 9, 15, .4)
+        c.set_source_rgba(1, 1, 1, .45)
+        c.fill()
+        c.set_line_width(7)
+        c.set_source_rgba(*renk("#6b3f2a"))
+        c.move_to(0, -28)
+        c.curve_to(2, -44, 8, -52, 12, -58)
+        c.stroke()
+        elips(c, 26, -52, 18, 9, -.4)
+        boya(c, "#67a653")
+    return Parca(120, 130, 60, 72, f, k, golge=6)
+
+
+@lru_cache(None)
+def minder(r="#4c79b4", k=1.0):
+    def f(c):
+        yol(c, [(-150, -10), (-138, -52), (0, -66), (138, -52), (150, -10), (138, 26), (0, 38), (-138, 26)])
+        boya(c, r)
+        for i in range(-3, 4):
+            elips(c, i * 38, -14, 8, 8)
+            boya(c, "#fdf6e6")
+        for x in (-150, 150):
+            elips(c, x, -10, 13, 13)
+            boya(c, "#f7c548")
+    return Parca(350, 130, 175, 76, f, k, golge=8)
+
+
+@lru_cache(None)
+def buyuk_kitap(k=1.0, w=1080, h=1800):
+    """Defne'nin elindeki kitap: orta (0,0), sayfa içi w x h (küçültülmüş çizilir)."""
+    def f(c):
+        kutu(c, -w / 2 - 90, -h / 2 - 90, w + 180, h + 180, 50)
+        boya(c, "#c8372f")
+        kat(c, lambda c: kutu(c, -w / 2 - 90, -h / 2 - 90, 90, h + 180, 40), "#a62a26", 8)
+        for i, r in enumerate(("#d9c79c", "#efe1bd", "#e2d2a8", "#f8ecd0")):
+            kat(c, lambda c: kutu(c, -w / 2 - 34 + i * 5, -h / 2 - 34 + i * 5, w + 68 - i * 10, h + 68 - i * 10, 16), r, 6)
+    return Parca(w + 260, h + 260, w / 2 + 130, h / 2 + 130, f, k, golge=30)
+
+
+@lru_cache(None)
+def turna(r="#fdf6e6", k=1.0):
+    """Origami turna; (0,0) ipin bağlandığı sırt."""
+    def f(c):
+        for p, q in (([(-10, 20), (-120, -30), (-66, 26)], .86), ([(-10, 20), (20, -100), (34, 30)], 1), ([(8, 20), (96, -70), (44, 34)], .92),
+                     ([(-30, 20), (44, 24), (6, 74)], .95), ([(96, -70), (126, -46), (92, -50)], .8)):
+            c.save()
+            yol(c, p, False)
+            boya(c, r)
+            yol(c, p, False)
+            c.set_source_rgba(.2, .15, .3, 1 - q)
+            c.fill()
+            c.restore()
+    return Parca(270, 200, 135, 110, f, k, golge=9)
+
+
+# ---------- gölge origamileri (B03) ----------
+GOLGE_R = "#3b3553"
+
+
+@lru_cache(None)
+def golge_sekil(ad, k=1.0, r=GOLGE_R):
+    """kare | kurbaga | ucak | kus: katlanmış koyu kağıt, yüz çizgileri daha açık/koyu."""
+    S_ = dict(
+        kare=[([(-110, -110), (110, -110), (-110, 110)], 0), ([(110, -110), (110, 110), (-110, 110)], .10)],
+        kurbaga=[([(-150, 92), (-96, 20), (-40, 70)], .12), ([(150, 92), (96, 20), (40, 70)], .12), ([(-110, 40), (0, -110), (110, 40), (0, 96)], 0),
+                 ([(0, -110), (110, 40), (0, 96)], .10), ([(-78, -34), (-92, -96), (-30, -84)], .05), ([(78, -34), (92, -96), (30, -84)], .16), ([(-120, 104), (-60, 60), (-20, 104)], .16), ([(120, 104), (60, 60), (20, 104)], .16)],
+        ucak=[([(210, -20), (-180, -110), (-90, 4)], 0), ([(210, -20), (-90, 4), (-150, 70)], .14), ([(210, -20), (-90, 4), (-120, 26)], .26)],
+        kus=[([(20, 10), (-130, -14), (-66, 34)], .10), ([(-20, 20), (-54, -130), (54, 0)], .16), ([(-10, 20), (36, -140), (74, 12)], 0), ([(-60, 14), (96, 4), (10, 70)], .06), ([(80, 8), (132, -46), (104, 18)], .02), ([(132, -46), (166, -30), (126, -26)], .2)])[ad]
+
+    def f(c):
+        for p, a in S_:
+            yol(c, p, False)
+            boya(c, r)
+            yol(c, p, False)
+            c.set_source_rgba(1, 1, 1, a)
+            c.fill_preserve()
+            c.set_source_rgba(1, 1, 1, .12)
+            c.set_line_width(3)
+            c.stroke()
+    return Parca(460, 330, 215, 170, f, k, golge=9)
+
+
+@lru_cache(None)
+def tas_duvar(k=1.0, w=1500, h=900):
+    """Açık renk ev duvarı; (0,0) tabanın ortası."""
+    def f(c):
+        g = _r(14)
+        c.rectangle(-w / 2, -h, w, h)
+        boya(c, "#f6e6c4")
+        for _ in range(26):
+            x, y = g.uniform(-w / 2, w / 2), g.uniform(-h + 40, -90)
+            for j in range(3):
+                kutu(c, x + j * 62, y, 54, 24, 5)
+                c.set_source_rgba(*renk("#e4c897", .6))
+                c.fill()
+        for i in range(17):
+            kat(c, lambda c: kutu(c, -w / 2 + i * 92, -74 + (i % 2) * 6, 84, 80, 16), ("#c9b08a", "#b99f7c", "#d6bf98")[i % 3], 3)
+        kat(c, lambda c: c.rectangle(-w / 2, -h, w, 40), "#c8372f", 8)
+    return Parca(w, h + 20, w / 2, h, f, k, golge=10)
+
+
+@lru_cache(None)
+def kaydirak(k=1.0):
+    def f(c):
+        c.set_line_width(16)
+        c.set_source_rgba(*renk("#8a5a34"))
+        for x in (-150, -90):
+            c.move_to(x, 0)
+            c.line_to(x, -330)
+            c.stroke()
+        c.set_line_width(10)
+        for i in range(7):
+            c.move_to(-150, -30 - i * 44)
+            c.line_to(-90, -30 - i * 44)
+            c.stroke()
+        kat(c, lambda c: kutu(c, -176, -336, 120, 20, 6), "#4c79b4", 4)
+        kat(c, lambda c: yol(c, [(-62, -340), (-40, -340), (60, -190), (170, -40), (240, -18), (240, 4), (150, -6), (30, -160), (-62, -300)]), "#f5b936", 5)
+    return Parca(460, 380, 190, 360, f, k, golge=9)
+
+
+# ---------- yapışan eşyalar (B04): ortası (0,0) ----------
+@lru_cache(None)
+def esya(ad, k=1.0):
+    def f(c):
+        if ad == "yapiskan":
+            yol(c, [(-60, -54), (62, -60), (66, 40), (40, 64), (-58, 58)], False)
+            boya(c, "#ffe04a")
+            kat(c, lambda c: yol(c, [(40, 64), (66, 40), (34, 34)], False), "#e6b91f", 3)
+            c.set_source_rgba(1, 1, 1, .5)
+            for y in (-34, -8, 18):
+                kutu(c, -42, y, 74, 9, 4)
+                c.fill()
+        elif ad == "sapka":
+            kat(c, lambda c: elips(c, 0, 26, 92, 20), "#4c79b4", 4)
+            kat(c, lambda c: yol(c, [(-52, 24), (-46, -46), (0, -60), (46, -46), (52, 24)]), "#5f8fcb", 4)
+            c.rectangle(-52, 2, 104, 18)
+            boya(c, "#f7c548")
+        elif ad == "ucurtma":
+            kat(c, lambda c: yol(c, [(0, -100), (66, -10), (0, 96), (-66, -10)], False), "#e8505b", 4)
+            for p, r in (([(0, -100), (66, -10), (0, -10)], "#f7c548"), ([(0, -10), (0, 96), (-66, -10)], "#5fb3b4")):
+                yol(c, p, False)
+                boya(c, r)
+            c.set_line_width(4)
+            c.set_source_rgba(*renk("#8a5a34"))
+            c.move_to(0, 96)
+            c.curve_to(30, 116, -26, 134, 6, 156)
+            c.stroke()
+            for y in (118, 144):
+                yol(c, [(-20, y - 9), (20, y + 9), (20, y - 9), (-20, y + 9)], False)
+                boya(c, "#f7c548")
+        elif ad == "atki":
+            def bant(c):
+                yol(c, [(-130, -20), (-50, 6), (40, -26), (128, 0), (124, 40), (36, 14), (-54, 46), (-136, 18)])
+            kat(c, bant, "#3f8f8a", 4)
+            c.save()
+            bant(c)
+            c.clip()
+            for x in range(-120, 130, 52):
+                c.rectangle(x, -60, 20, 130)
+                boya(c, "#fdf6e6")
+            c.restore()
+        elif ad == "kurdele":
+            for s in (-1, 1):
+                kat(c, lambda c: yol(c, [(0, 0), (s * 62, -40), (s * 74, 0), (s * 62, 34)]), "#f27a93", 4)
+                kat(c, lambda c: yol(c, [(0, 0), (s * 16, 8), (s * 48, 84), (s * 26, 74), (s * 14, 92)], False), "#e05c79", 3)
+            elips(c, 0, 0, 17, 17)
+            boya(c, "#f9a7b7")
+        elif ad == "semsiye":
+            c.set_line_width(9)
+            c.set_source_rgba(*renk("#7a4a2b"))
+            c.move_to(0, -90)
+            c.line_to(0, 84)
+            c.curve_to(0, 112, 34, 112, 34, 86)
+            c.stroke()
+
+            def tente(c):
+                c.move_to(-124, 0)
+                c.curve_to(-110, -90, -50, -110, 0, -110)
+                c.curve_to(50, -110, 110, -90, 124, 0)
+                for x in (62, 0, -62, -124):
+                    c.curve_to(x + 46, -26, x + 16, -26, x, 0)
+                c.close_path()
+            kat(c, tente, "#8d6cc0", 5)
+            yol(c, [(-40, -14), (0, -110), (40, -14), (0, -22)], False)
+            boya(c, "#fbd155")
+        elif ad == "corap":
+            kat(c, lambda c: yol(c, [(-26, -64), (22, -64), (22, 6), (62, 30), (56, 60), (-8, 58), (-28, 24)]), "#5c9a50", 4)
+            c.rectangle(-26, -60, 48, 18)
+            boya(c, "#fdf6e6")
+            for y in (-26, -4):
+                c.rectangle(-26, y, 48, 10)
+                boya(c, "#a5d074")
+        elif ad == "balon":
+            kat(c, lambda c: yol(c, [(0, -84), (52, -50), (46, 14), (0, 54), (-46, 14), (-52, -50)]), "#e8505b", 4)
+            yol(c, [(-10, 64), (0, 50), (10, 64)], False)
+            boya(c, "#c93c47")
+            elips(c, -18, -40, 9, 17, .4)
+            c.set_source_rgba(1, 1, 1, .5)
+            c.fill()
+        elif ad == "mektup":
+            kat(c, lambda c: kutu(c, -58, -38, 116, 76, 6), "#fdf6e6", 4)
+            c.set_line_width(4)
+            c.set_source_rgba(*renk("#c9a77c"))
+            c.move_to(-54, -34)
+            c.line_to(0, 10)
+            c.line_to(54, -34)
+            c.stroke()
+            elips(c, 0, 8, 12, 12)
+            boya(c, "#d8453a")
+    return Parca(320, 310, 160, 135, f, k, golge=8)

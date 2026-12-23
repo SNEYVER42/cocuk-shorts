@@ -540,3 +540,218 @@ def cinar_govde(c, ustu=None, faz=0.0, genlik=0.0, k=1.0):
     P["kabuk"].koy(c)
     cinar_bacak(c, 0, faz, genlik, k)
     cinar_bacak(c, 2, faz, genlik, k)
+
+
+# ---------------- DEFNE ----------------
+TEN, SAC, LILA_R = "#f3c9a3", "#4e3128", "#b79ad9"
+
+
+@lru_cache(None)
+def _defne(k):
+    P = {}
+
+    def elbise(c):
+        yol(c, [(-52, -200), (52, -200), (64, -120), (84, -20), (128, 92), (0, 104), (-128, 92), (-84, -20), (-64, -120)])
+        boya(c, LILA_R)
+        kat(c, lambda c: yol(c, [(-112, 58), (0, 72), (112, 58), (128, 92), (0, 104), (-128, 92)], False), "#a384c9", 3)
+        kat(c, lambda c: kutu(c, -34, -8, 68, 58, 12), "#c9b1e6", 3)
+        for s in (-1, 1):
+            kat(c, lambda c: yol(c, [(0, -196), (s * 48, -202), (s * 40, -164), (s * 8, -168)]), "#f8efe0", 3)
+    P["elbise"] = Parca(300, 330, 150, 215, elbise, k)
+
+    def ust(c):
+        kutu(c, -25, -26, 50, 108, 25)
+        boya(c, LILA_R)
+        civi(c, 0, 0)
+    P["ust"] = Parca(80, 150, 40, 40, ust, k, golge=5)
+
+    def alt(c):
+        for x, y, a in ((-13, 82, .35), (0, 89, 0), (13, 84, -.3)):
+            elips(c, x, y, 8.5, 18, a)
+            boya(c, TEN)
+        elips(c, -20, 66, 8, 15, .7)
+        boya(c, TEN)
+        elips(c, 0, 68, 19, 20)
+        boya(c, TEN)
+        kutu(c, -22, -22, 44, 84, 18)
+        boya(c, "#ab8dcf")
+        civi(c, 0, 0)
+    P["alt"] = Parca(100, 160, 50, 35, alt, k, golge=5)
+
+    def bacak(c):
+        kutu(c, -20, -20, 40, 104, 16)
+        boya(c, "#f8efe0")
+        yol(c, [(-26, 98), (-24, 74), (0, 68), (24, 74), (32, 92), (24, 102), (-20, 102)])
+        boya(c, "#7a4636")
+    P["bacak"] = Parca(90, 150, 45, 30, bacak, k, golge=5)
+
+    def sac_arka(c):
+        yol(c, [(0, -276), (104, -248), (152, -160), (156, -50), (170, 6), (112, 22), (0, 6), (-112, 22), (-170, 6), (-156, -50), (-152, -160), (-104, -248)])
+        boya(c, "#432920")
+    P["sac"] = Parca(380, 330, 190, 290, sac_arka, k)
+
+    def bas(c):
+        for s in (-1, 1):
+            elips(c, s * 126, -108, 20, 25)
+            boya(c, TEN)
+        kat(c, lambda c: yol(c, [(0, 6), (74, -12), (122, -72), (128, -140), (100, -206), (0, -236), (-100, -206), (-128, -140), (-122, -72), (-74, -12)]), TEN, 5)
+        for s in (-1, 1):
+            elips(c, s * 82, -56, 23, 15)
+            c.set_source_rgba(*renk("#ee8f80", .55))
+            c.fill()
+
+        def percem(c):
+            c.move_to(-138, -108)
+            c.curve_to(-160, -230, -90, -284, 0, -284)
+            c.curve_to(90, -284, 160, -230, 138, -108)
+            c.curve_to(124, -150, 104, -172, 78, -182)
+            c.line_to(66, -160)
+            c.curve_to(40, -178, 16, -190, -14, -204)
+            c.curve_to(-50, -186, -96, -168, -138, -108)
+            c.close_path()
+        kat(c, percem, SAC, 5)
+        c.set_line_width(3)
+        c.set_source_rgba(1, .9, .8, .16)
+        for a, b2 in (((-20, -262), (-92, -190)), ((4, -266), (-50, -204)), ((30, -262), (96, -200))):
+            c.move_to(*a)
+            c.curve_to(a[0] + (b2[0] - a[0]) * .5, a[1] + 6, b2[0], b2[1] - 26, *b2)
+            c.stroke()
+        for j in range(5):  # saçındaki kağıt çiçek
+            elips(c, 104 + 13 * math.cos(j * 1.257), -214 + 13 * math.sin(j * 1.257), 11, 11)
+            boya(c, "#f7c548")
+        elips(c, 104, -214, 8, 8)
+        boya(c, "#fdf6e6")
+    P["bas"] = Parca(340, 330, 170, 300, bas, k, golge=8)
+    return P
+
+
+def defne(c, x, y, b=1.0, yon=1, k=1.0, bas=0, kol1=(.25, .1), kol2=(-.25, -.1), bacak=(0, 0), zip=0, agiz=0, duygu="gul",
+          bak=(0, 0), kirp=0, kasa=0, egim=0, yarim=False, eller=None):
+    """x, y ayak tabanı. eller(c): kollardan önce, gövdenin önüne çizilecek şey (elindeki kitap gibi)."""
+    P = _defne(k)
+    c.save()
+    c.translate(x, y)
+    c.scale(b * yon, b)
+    c.translate(0, -zip)
+    c.rotate(egim)
+    c.translate(0, -192)
+    if not yarim:
+        P["bacak"].koy(c, -34, 88, bacak[0])
+        P["bacak"].koy(c, 34, 88, bacak[1])
+    c.save()
+    c.translate(0, -196)
+    c.rotate(bas)
+    P["sac"].koy(c)
+    c.restore()
+    P["elbise"].koy(c)
+    if eller:
+        eller(c)
+    for sx, (u, a) in ((-58, kol1), (58, kol2)):
+        c.save()
+        c.translate(sx, -164)
+        c.rotate(u)
+        P["ust"].koy(c)
+        c.translate(0, 70)
+        c.rotate(a)
+        P["alt"].koy(c)
+        c.restore()
+    c.translate(0, -196)
+    c.rotate(bas)
+    P["bas"].koy(c)
+    for s in (-1, 1):
+        goz(c, s * 54, -106, 23, 28, bak, kirp, TEN)
+        kas(c, s * 56, -148 - 6 * abs(kasa), 18, s * kasa * .5, SAC)
+    agiz_ciz(c, 0, -46, 50, agiz, duygu)
+    elips(c, 0, -76, 8, 6)
+    boya(c, "#dfa37c")
+    c.restore()
+
+
+# ---------------- KASABA HALKI ----------------
+@lru_cache(None)
+def _hayvan(tur, k):
+    P = {}
+    if tur == "koyun":
+        def govde(c):
+            for x in (-46, 46):
+                kutu(c, x - 13, 40, 26, 82, 8)
+                boya(c, "#4a3a35")
+            c.move_to(118, -20)
+            for i in range(13):
+                a0, a1 = 2 * math.pi * i / 13, 2 * math.pi * (i + 1) / 13
+                f = lambda a, q: (118 * q * math.cos(a), -20 + 96 * q * math.sin(a))
+                c.curve_to(*f(a0 + .08, 1.24), *f(a1 - .08, 1.24), *f(a1, 1))
+            c.close_path()
+            boya(c, "#fbf4e6")
+            c.set_line_width(5)
+            c.set_source_rgba(.55, .45, .35, .25)
+            for x, y in ((-58, 0), (-10, 26), (46, 4), (70, -40)):
+                c.new_sub_path()
+                c.arc(x, y, 20, .3, 2.8)
+                c.stroke()
+        P["govde"] = Parca(320, 290, 160, 155, govde, k)
+
+        def bas(c):
+            for s in (-1, 1):
+                elips(c, s * 78, -78, 34, 17, s * .45)
+                boya(c, "#4a3a35")
+            kat(c, lambda c: yol(c, [(0, 8), (46, -10), (62, -70), (44, -122), (0, -134), (-44, -122), (-62, -70), (-46, -10)]), "#5c4941", 4)
+            for x, y, q in ((-34, -128, 24), (0, -142, 30), (34, -128, 24)):
+                kat(c, lambda c: elips(c, x, y, q, q * .85), "#fbf4e6", 3)
+        P["bas"] = Parca(250, 210, 125, 185, bas, k, golge=7)
+    else:
+        def govde(c):
+            c.set_line_width(9)
+            c.set_source_rgba(*renk("#e39a2c"))
+            for s in (-1, 1):
+                c.move_to(s * 26, 60)
+                c.line_to(s * 26, 118)
+                c.line_to(s * 26 - 20, 122)
+                c.move_to(s * 26, 118)
+                c.line_to(s * 26 + 22, 122)
+                c.stroke()
+            yol(c, [(0, -96), (74, -50), (112, -84), (120, 10), (66, 72), (0, 84), (-66, 72), (-94, 6), (-70, -60)])
+            boya(c, "#fdf6e6")
+            kat(c, lambda c: yol(c, [(20, -26), (76, -34), (70, 26), (22, 34), (0, 8)]), "#e9d6b4", 4)
+        P["govde"] = Parca(260, 260, 130, 120, govde, k)
+
+        def bas(c):
+            for x, y, q in ((-22, -122, 17), (4, -134, 20), (28, -120, 16)):
+                elips(c, x, y, q, q * 1.2)
+                boya(c, "#d63b45")
+            kat(c, lambda c: elips(c, 0, -62, 56, 60), "#fdf6e6", 4)
+            for s in (-1, 1):
+                elips(c, s * 13, -14, 11, 17)
+                boya(c, "#d63b45")
+        P["bas"] = Parca(180, 190, 90, 165, bas, k, golge=7)
+    return P
+
+
+def hayvan(c, tur, x, y, b=1.0, yon=1, k=1.0, bas=0, zip=0, agiz=0, bak=(0, 0), kirp=0, egim=0, ustune=None):
+    """tur: koyun | tavuk. ustune(c): başın üstüne/boynuna eşya (0,0 boyun)."""
+    P = _hayvan(tur, k)
+    c.save()
+    c.translate(x, y - zip * b)
+    c.scale(b * yon, b)
+    c.rotate(egim)
+    c.translate(0, -122)
+    P["govde"].koy(c)
+    c.translate(*((-30, -70) if tur == "koyun" else (-28, -74)))
+    c.rotate(bas)
+    P["bas"].koy(c)
+    if tur == "koyun":
+        for s in (-1, 1):
+            goz(c, s * 25, -80, 17, 20, bak, kirp, "#5c4941")
+        agiz_ciz(c, 0, -26, 40, agiz, "gul")
+    else:
+        for s in (-1, 1):
+            goz(c, s * 23, -76, 15, 18, bak, kirp, "#fdf6e6")
+        for s, r in ((1, "#c97f1c"), (-1, "#e9a93c")):
+            c.move_to(-17, -52)
+            c.line_to(17, -52)
+            c.line_to(0, -52 + (s * (6 + 16 * agiz) + (14 if s > 0 else -8)))
+            c.close_path()
+            boya(c, r)
+    if ustune:
+        ustune(c)
+    c.restore()
