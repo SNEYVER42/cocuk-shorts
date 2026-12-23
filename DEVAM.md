@@ -22,4 +22,8 @@
 - Panel: index.html + .github/workflows/panel.yml, adres https://sneyver42.github.io/cocuk-shorts/ . Yayında (23 Aralık 12:51).
 - Render 10 parçada paralel çalışır, sonra birleşir (render.yml). ffmpeg artık pip'ten (motor/kur.sh); apt bir parçayı 5,5 dakika bekletmişti. Yeni kurulum Actions'ta henüz denenmedi.
 - KARAR 12:51: metinler uygun, Lila'nın yeni adı Defne, Koca Çınar'ın sesi (Gappu ka Bhai) kalıyor.
-- Sırada: kullanıcının "başla" demesi -> B02, B03, B04 ses + render (önce Defne kuklası çizilecek); 19:00 yayınının kontrolü.
+- 13:20: B02 Ters ev (19,8 sn), B03 Kaçan gölge (20,8 sn), B04 Her şey yapıştı (25,9 sn) ÜRETİLDİ, final/ içinde. plan.csv'de `taslak`; kullanıcı izleyip onaylayınca `sırada` yapılır, 20:40 planlayıcısı günde 1, 19:00'a koyar.
+- Yeni ortak kod: motor/sahne.py (Bolum zamanlaması, geçiş, gölge silueti), motor/miks.py (müzik, efekt, karışım), kuklalar.py içinde Defne, koyun, tavuk; dunya.py içinde oda, kitap, origami, yapışan eşyalar. Yeni bölüm için b02'yi örnek al (b01 eski düzen).
+- ses.json push'unda birden çok bölüm tek seferde ölçülür. Render 1,5 dakika sürüyor (kuyruk yoksa). Kare tablosu: `python motor/render.py bolumler/bXX kare ...`.
+- Metinden küçük farklar: "Bir daha!" iki kez, "Sen sakın kaçma!", "Sen oyun istiyorsun!", koyun "Meee! Bu benim atkım!", tavuk "Gıt gıt gıdak! Şapkam!"; B03'te kuş buruna değil başa konuyor (yüzü kapatıyordu).
+- Sırada: B02-B04 izleme onayı -> `sırada`; sonra B05, B06, B07.
