@@ -8,11 +8,12 @@ permissions: {contents: write}
 jobs:
   parca:
     runs-on: ubuntu-latest
+    timeout-minutes: 6
     strategy:
       matrix: {p: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]}
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 && pip install -q numpy cairocffi opencv-python-headless pillow
+      - run: bash motor/kur.sh
       - run: python motor/render.py bolumler/${{ inputs.bolum }} parca ${{ matrix.p }} 10
       - uses: actions/upload-artifact@v4
         with: {name: "p${{ matrix.p }}", path: "cikti/p*.mp4", retention-days: 1}
@@ -21,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 && pip install -q numpy cairocffi opencv-python-headless pillow
+      - run: bash motor/kur.sh
       - uses: actions/download-artifact@v4
         with: {path: cikti, merge-multiple: true}
       - run: |
