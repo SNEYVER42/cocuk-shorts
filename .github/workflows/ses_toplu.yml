@@ -1,0 +1,54 @@
+name: ses_toplu
+on:
+  workflow_dispatch:
+    inputs:
+      toplu: {required: true}
+permissions: {contents: write}
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    outputs: {no: "${{ steps.n.outputs.no }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: n
+        env: {TOPLU: "${{ inputs.toplu }}"}
+        run: echo "no=$(jq -c '[range(length)]' "$TOPLU")" >> "$GITHUB_OUTPUT"
+  bol:
+    needs: liste
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix: {no: "${{ fromJson(needs.liste.outputs.no) }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash motor/kur.sh && pip install -q faster-whisper
+      - env: {TOPLU: "${{ inputs.toplu }}", NO: "${{ matrix.no }}"}
+        run: |
+          rm -rf bolumler/b*/ses bolumler/b*/olcum.json
+          python -u motor/ses_bol.py "$TOPLU" "$NO"
+          mkdir -p "/tmp/p/$NO" && cp -r --parents bolumler/b*/ses bolumler/b*/olcum.json "/tmp/p/$NO"
+      - uses: actions/upload-artifact@v4
+        with: {name: "p${{ matrix.no }}", path: /tmp/p}
+  birlestir:
+    needs: bol
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: /tmp/p, merge-multiple: true}
+      - run: |
+          python3 - <<'P'
+          import json, shutil
+          from pathlib import Path
+          for o in sorted(Path("/tmp/p").glob("*/bolumler/*/olcum.json")):
+              b = Path("bolumler") / o.parent.name
+              h = b / "olcum.json"
+              d = json.loads(h.read_text()) if h.exists() else {}
+              d.update(json.loads(o.read_text()))
+              shutil.copytree(o.parent / "ses", b / "ses", dirs_exist_ok=True)
+              h.write_text(json.dumps(d, ensure_ascii=False))
+          P
+          git config user.name "kipir-kukla-bot" && git config user.email "actions@users.noreply.github.com"
+          git add bolumler && git commit -m "Ses olcumu (toplu)" && git pull --rebase && git push

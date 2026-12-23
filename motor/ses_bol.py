@@ -11,8 +11,8 @@ sade = lambda s: re.sub(r"[^a-zçğıöşü]", "", s.replace("I", "ı").replace(
 benzer = lambda a, b: difflib.SequenceMatcher(None, a, b).ratio()
 
 
-def kelimeler(x):
-    seg, _ = model.transcribe(x[:len(x) // 3 * 3].reshape(-1, 3).mean(1), language="tr", word_timestamps=True, condition_on_previous_text=False)
+def kelimeler(x, **ek):
+    seg, _ = model.transcribe(x[:len(x) // 3 * 3].reshape(-1, 3).mean(1), language="tr", word_timestamps=True, condition_on_previous_text=False, **ek)
     return [(k.word.strip(), k.start, k.end) for s in seg for k in s.words]
 
 
@@ -83,13 +83,14 @@ def yaz(bol, id_, kim, metin, x):
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", w, "-c:a", "flac", b / "ses" / f"{id_}.flac"], check=True)
     o = b / "olcum.json"
     d = json.loads(o.read_text()) if o.exists() else {}
-    duy = [[k, round(a, 2), round(z, 2)] for k, a, z in kelimeler(x)]
+    duy = [[k, round(a, 2), round(z, 2)] for k, a, z in kelimeler(x, temperature=0, beam_size=1, max_new_tokens=60)]
     d[id_] = dict(kim=kim, metin=metin, sure=round(len(x) / SR, 3), duyulan=duy, zarf=[round(float(np.sqrt(np.mean(x[i:i + n] ** 2))), 4) for i in range(0, len(x), n)])
     o.write_text(json.dumps(d, ensure_ascii=False))
     s = " ".join(k[0] for k in duy)
-    print("SONUC", bol, id_, kim, f"{len(x) / SR:.2f}", "TAMAM" if benzer(sade(metin), sade(s)) > .75 else "BAK", "|", metin, "|", s)
+    print("SONUC", bol, id_, kim, f"{len(x) / SR:.2f}", "TAMAM" if benzer(sade(metin), sade(s)) > .75 else "BAK", "|", metin, "|", s, flush=True)
 
 
-for is_ in json.loads(Path(sys.argv[1]).read_text()):
+ISLER = json.loads(Path(sys.argv[1]).read_text())
+for is_ in ISLER if len(sys.argv) < 3 else [ISLER[int(sys.argv[2])]]:  # 2. değer: yalnız o kayıt (paralel çalışma)
     for s in isle(is_):
         yaz(*s)
