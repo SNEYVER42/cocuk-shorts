@@ -1,6 +1,8 @@
 """Hazır kağıt mekânlar: m(c, t, z, x, y, kay). z,x,y kamera; kay sola kayma (px). Kuklalar 1450-1700 arasında durur."""
 import math
 
+import cairocffi as cairo
+
 import dunya as d
 import esyalar as e
 from kagit import W, boya, elips, renk
@@ -126,15 +128,20 @@ def kasaba(c, t, z=1, x=540, y=960, kay=0, gece=0.0):
             c.pop_group_to_source()
             c.paint_with_alpha(gece)
     with kam(c, z, x, y):
+        if gece:
+            c.push_group()
         d.tepe(9, "#79bb62", ot="#569350").koy(c, 540, 1230)
         for xx, yy, b, r in ((90, 1330, 2.3, "#c8372f"), (1000, 1330, 2.4, "#3f8f8a")):
             d.kucuk_ev(r, isik=gece > .5, k=2.4).koy(c, xx, yy, 0, b)
         d.tepe(15, "#e9d3a2", dalga=14).koy(c, 540, 1370)
         lekeler(c, "#d3b87f", 1430)
-        if gece:
+        if gece:  # yalnız çizilmiş yerler koyulaşır, gökyüzünde kenar kalmaz
+            c.set_operator(cairo.OPERATOR_ATOP)
             c.set_source_rgba(.10, .13, .33, .42 * gece)
-            c.rectangle(-900, 900, 2900, 1500)
-            c.fill()
+            c.paint()
+            c.set_operator(cairo.OPERATOR_OVER)
+            c.pop_group_to_source()
+            c.paint()
 
 
 def kar(c, t, z=1, x=540, y=960, kay=0, gece=False, yagis=True):
