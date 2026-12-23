@@ -10,7 +10,8 @@
 - Karakter ses örnekleri üretildi: karakterler/kadro.md.
 - Sesler seçildi: Pıtır = Zuu, Lila = Gamze, Anlatıcı = CAGLAYAN, Mavi = Bholu. Koca Çınar sesi seçim bekliyor, aday Gappu ka Bhai (karakterler/kadro.md).
 - KARAR: seçilen 13 motor/stil harmanlanır, video içinde sahneden sahneye de karıştırılır. B01 sahne planı senaryo dosyasının sonunda (öneri, onay yok).
-- 11:21'de kullanıcı "ilk bölümü hazırla" dedi: B01 üretildi, final/b01_yuruyen_orman.mp4 (1440x2560, 24 kare/sn, 44,7 sn, -14,3 LUFS). İzleme onayı bekliyor.
+- 11:21'de kullanıcı "ilk bölümü hazırla" dedi: B01 üretildi, final/b01_yuruyen_orman.mp4 (1440x2560, 24 kare/sn, 40,5 sn, -14,5 LUFS). v2 (11:57): konuşma %12 hızlı (sahneler.py HIZ), altyazı kaldırıldı, sahne hataları düzeltildi. İzleme onayı bekliyor.
+- KARAR ÖNERİSİ: çocuklar okuyamadığı için konuşma altyazısı yok; yalnız açılış yazısı (ebeveyn için) ve HAPŞUU gibi efekt yazıları var.
 - Motor bizim: motor/kagit.py (kağıt dokusu, gölge), motor/kuklalar.py (Pıtır, Mavi, Koca Çınar), motor/dunya.py (mekân parçaları). reelmimic kodu KULLANILMADI, lisans yükü yok.
 - Yeni bölüm yolu: bolumler/bXX/ses.json (ElevenLabs adresleri) push -> ses.yml ölçer (olcum.json + ses/) -> bolumler/bXX/sahneler.py ve ses_kur.py (b01'den kopyala, sahneleri yaz) -> `python motor/render.py bolumler/bXX kare 0 40` ile kare kontrolü -> render.yml'yi bolum ve dosya girdisiyle elle başlat -> final/.
 - Müzik ve efektler ses_kur.py içinde kodla üretilir.
