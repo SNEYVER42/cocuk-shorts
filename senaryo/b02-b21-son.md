@@ -1,4 +1,4 @@
-# B02–B21 son metin (v2, KULLANICI ONAYI BEKLİYOR)
+# B02–B21 son metin (v2, KULLANICI ONAYLADI 23.12.2026 12:51; üretim "başla" bekliyor)
 
 3 yapay zekâ raporu birleştirildi (23.12.2026). Numaralar yayın sırasıdır; parantezdeki numara taslaktaki eski numara (b02-b21-yz-denetim.txt).
 
@@ -21,9 +21,9 @@ Kapak: EV TERS! | Dünya: 3 açılır kitap, 22 kasaba
 - K1: Ev baş aşağı. Pıtır tavanda yürüyor, elması yukarı düşüyor. PITIR: Elmam yukarı düştü!
 - MAVİ (lambaya sarılmış): Sıkı tutun! Düşeceğiz!
 - K2: Pencerede bulutlar aşağıda, çimen yukarıda; ters bir koyun geçer. PITIR: Bütün dünya ters!
-- K3: Kamera geri çekilir: bir kitap sayfası. Lila kitabı ters tutuyor. LİLA: Aaa! Pardon!
+- K3: Kamera geri çekilir: bir kitap sayfası. Defne kitabı ters tutuyor. DEFNE: Aaa! Pardon!
 - Kitap döner, duvarlar katlanıp açılır, herkes mindere pat diye oturur. MAVİ: Yavaş çevir! PITIR: Bir daha!
-- DÖNGÜ: Lila sayfayı çevirir, kitap elinde döner, ev yine ters.
+- DÖNGÜ: Defne sayfayı çevirir, kitap elinde döner, ev yine ters.
 
 ## B03 (10) Pıtır'ın Gölgesi Nereye Kaçtı?
 Kapak: GÖLGEM KAÇTI! | Dünya: 7 abartılı çizgi film, 22 kasaba
@@ -36,7 +36,7 @@ Kapak: GÖLGEM KAÇTI! | Dünya: 7 abartılı çizgi film, 22 kasaba
 
 ## B04 (20) Mavi'nin Sırtına Her Şey Yapıştı!
 Kapak: HER ŞEY YAPIŞTI! | Dünya: 11 sonbahar kağıdı, 22 kasaba
-- K1: Lila'nın yapışkan kağıdı Mavi'nin sırtına değer. Bir adım: yaprak. Bir adım: şapka. Bir adım: uçurtma. PITIR: Mavi... Arkana bakma.
+- K1: Defne'nin yapışkan kağıdı Mavi'nin sırtına değer. Bir adım: yaprak. Bir adım: şapka. Bir adım: uçurtma. PITIR: Mavi... Arkana bakma.
 - MAVİ döner, eşyalar da döner: Ne var arkamda?
 - K2: Rüzgâr eser: atkı, kurdele, şemsiye. Mavi dev bir yumak olur, yuvarlanır. MAVİ: Durdurun beniii!
 - K3: Yumak meydanda pof diye durur. KOYUN: Atkım! TAVUK: Şapkam! PITIR: Herkesin eşyasını toplamışsın!
@@ -67,7 +67,7 @@ Kapak: GEMİ KORKTU! | Dünya: 22 kasaba, 15 boyama gök
 - PITIR: Ama sen gemisin! GEMİ: Kağıttan gemiyim!
 - K2: Bir damla geminin burnuna düşer, boncuk gibi yuvarlanıp gider. PITIR: Bak! Islanmadın!
 - K3: Gemi burnunun ucunu suya değdirir, kendiliğinden kaymaya başlar. GEMİ: Aaa! Yüzüyorum!
-- LİLA: Seni suya dayanıklı yaptım. Yaprağın üstündeki uğur böceği gemiye biner, birlikte döner. Karakterler kaldırımda kalır.
+- DEFNE: Seni suya dayanıklı yaptım. Yaprağın üstündeki uğur böceği gemiye biner, birlikte döner. Karakterler kaldırımda kalır.
 - DÖNGÜ: Yağmur diner. GEMİ: Su nereye gitti? Yeni damla düşer, gemi sevinçle zıplar.
 
 ## B08 (3) Ormandaki Dev Düğme Kimin?
@@ -75,7 +75,7 @@ Kapak: DEV DÜĞME! | Dünya: 27 çam ormanı, 23 orman sırtı
 - K1: Dev kırmızı düğme yuvarlanıp önlerinde durur. PITIR: Bu kimin düğmesi?
 - MAVİ: Düğmesi bu kadarsa ceketi ne kadar?
 - K2: Düğmenin ipi gerilir, ikisi düğmenin üstünde kayarak çekilir. MAVİ: Düğme bizi götürüyor!
-- K3: Ağaçlar açılır: Lila dev bir battaniye dikiyor, ipi çeken o. LİLA: Koca Çınar gece üşüyor.
+- K3: Ağaçlar açılır: Defne dev bir battaniye dikiyor, ipi çeken o. DEFNE: Koca Çınar gece üşüyor.
 - Düğme takılır, battaniye kaplumbağanın sırtına örtülür, ağaçların tepesi dışarıda kalır. KOCA ÇINAR: Oh... Sıcacık.
 - DÖNGÜ: Koca Çınar esner, düğme pat diye kopar, yuvarlanıp önlerinde durur. MAVİ: Yine mi?
 
@@ -84,7 +84,7 @@ Kapak: KASABA DÜMDÜZ! | Dünya: 3 açılır kitap, 22 kasaba
 - K1: Rüzgâr eser, bütün evler ve ağaçlar pat diye yere yatar. PITIR: Evimiz dümdüz oldu!
 - MAVİ: İçine nasıl gireceğiz?
 - K2: Pıtır evin ucunu kaldırır, ev akordeon gibi kapanıp Mavi'nin başına şapka olur. MAVİ: Çatı kafama geldi!
-- K3: Lila kasabanın iki ucundan tutup açar. Evler, ağaçlar, çiçekler pıt pıt pıt ayağa kalkar. LİLA: İşte, açıldı!
+- K3: Defne kasabanın iki ucundan tutup açar. Evler, ağaçlar, çiçekler pıt pıt pıt ayağa kalkar. DEFNE: İşte, açıldı!
 - Herkes kendi kapısından el sallar.
 - DÖNGÜ: Mavi rahatlar: Oh! Nefesiyle bütün kasaba yine pat diye yatar. MAVİ: Ben mi yaptım?
 
@@ -99,10 +99,10 @@ Kapak: KARDAN ADAM ÜŞÜDÜ! | Dünya: 28 karlı köy
 
 ## B11 (11) Zıplayan Kutuda Kim Var?
 Kapak: KUTU ZIPLIYOR! | Dünya: 22 kasaba, 7 abartılı çizgi film
-- K1: Lila'nın masasındaki kağıt kutu zıplıyor. KUTU: Hık! PITIR: Kutu hıçkırdı!
+- K1: Defne'nin masasındaki kağıt kutu zıplıyor. KUTU: Hık! PITIR: Kutu hıçkırdı!
 - K2: Bir hıçkırık daha: konfeti fışkırır, minik bir pati görünür. MAVİ: Patisi var!
-- K3: Lila kendi kutusunu açar. İçinde kağıt ejderha, ateş yerine konfeti çıkarıyor. EJDERHA: Pardon! Hık!
-- Konfeti Lila'nın boş kağıdına yapışır, gökkuşağı resmi olur. LİLA: Harika resim yaptın!
+- K3: Defne kendi kutusunu açar. İçinde kağıt ejderha, ateş yerine konfeti çıkarıyor. EJDERHA: Pardon! Hık!
+- Konfeti Defne'nin boş kağıdına yapışır, gökkuşağı resmi olur. DEFNE: Harika resim yaptın!
 - Herkes boş kağıdını uzatır.
 - DÖNGÜ: Ejderhanın hıçkırığı geçer. Sessizlik. Resim çerçevesi zıplar: Hık!
 
@@ -111,7 +111,7 @@ Kapak: KAĞIT KAÇTI! | Dünya: 22 kasaba, 11 sonbahar kağıdı
 - K1: Masadaki sarı kağıt kıpırdar, zıplayıp kaçar. PITIR: Kağıt kaçıyor!
 - MAVİ: Kağıdın ayağı yok ki!
 - K2: Kağıt koşarken katlanır: kurbağa olur, sonra kuş olup Mavi'nin şapkasını kapar. MAVİ: Şapkamı ver!
-- K3: Kuş Lila'nın eline konar, şapkayı geri verir, açılır: içinde Mavi'nin gülen resmi var. LİLA: Sana sürpriz yapmış!
+- K3: Kuş Defne'nin eline konar, şapkayı geri verir, açılır: içinde Mavi'nin gülen resmi var. DEFNE: Sana sürpriz yapmış!
 - MAVİ: Bu benim!
 - DÖNGÜ: Masada bu kez turuncu bir kağıt kıpırdar. PITIR: Benimki de kaçıyor!
 
@@ -126,7 +126,7 @@ Kapak: DAĞ HORLUYOR! | Dünya: 11 sonbahar, 27 çam ormanı
 
 ## B14 (9) Ay Üşümesin Diye Dev Atkı!
 Kapak: AY'A ATKI! | Dünya: 25 boyama kar gecesi
-- K1: Dev atkı göğe uzanıyor, ucu görünmüyor. MAVİ: Bu atkı kimin? LİLA: Ay'ın!
+- K1: Dev atkı göğe uzanıyor, ucu görünmüyor. MAVİ: Bu atkı kimin? DEFNE: Ay'ın!
 - K2: Atkı evi, ağacı geçer. Birden yukarıdan çekilir, yumak hoplar. PITIR: Biri tuttu!
 - K3: Bulut açılır, Ay atkıyı sarmış, yanakları pembe. AY: Bana mı? Ne sıcacık!
 - Ay sevinçten parlar, köydekiler şapkasını gözüne indirir. MAVİ: Böyle nasıl uyuyacağız?
@@ -139,7 +139,7 @@ Kapak: MAVİ KAYIP! | Dünya: 15 boyama, 31 güneşli dere
 - PITIR: Sen değil! Rengi!
 - K2: Rüzgârda mavi bir kağıt şerit uçuyor, ucu ağacın arkasında. PITIR: Şeridi yakala!
 - K3: Gri bir serçe şeritle yuva yapmış. SERÇE: Çok yumuşak!
-- Lila ona yeni bir mavi şerit katlar. Serçe eskisini gagasıyla göğe taşır, boşluk dolar. PITIR: Tamam oldu!
+- Defne ona yeni bir mavi şerit katlar. Serçe eskisini gagasıyla göğe taşır, boşluk dolar. PITIR: Tamam oldu!
 - DÖNGÜ: Rüzgâr eser, bu kez turuncu şerit kopar, Pıtır'ın kuyruğuna dolanır. MAVİ: Turuncu kayıp! PITIR: Buradayım ya!
 
 ## B16 (15) Bu Yumurta Nereye Koşuyor?

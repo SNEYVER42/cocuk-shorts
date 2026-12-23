@@ -5,7 +5,7 @@ Kıpır Kukla'ya hoş geldin! 🦊
 
 Burada her şey kağıttan: evler, ağaçlar, bulutlar, hatta kahramanlarımız bile!
 
-Meraklı tilki Pıtır, temkinli kirpi Mavi, kağıttan her şeyi katlayabilen Lila ve sırtında koca bir orman taşıyan bilge kaplumbağa Koca Çınar ile kısacık, sıcacık maceralara çıkıyoruz.
+Meraklı tilki Pıtır, temkinli kirpi Mavi, kağıttan her şeyi katlayabilen Defne ve sırtında koca bir orman taşıyan bilge kaplumbağa Koca Çınar ile kısacık, sıcacık maceralara çıkıyoruz.
 
 ✂️ Kısa kağıt kukla hikâyeleri
 💛 Dostluk, merak ve paylaşma

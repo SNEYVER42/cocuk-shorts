@@ -24,7 +24,7 @@ Son kare ilk kareye bağlanır (aynı pencere), video başa sarınca kesilmez.
 
 ## Teknik
 - Motor: Esnaf Sokağı deposu, dal deneme-kukla (ağız hareketi var, titreme giderildi). Orada kapatılan jit, flicker ve 12 kare/sn ayarları geri açılmaz.
-- Ses -14 LUFS. Çizilecek: 3 kukla (Pıtır, Mavi, Koca Çınar), ev, orman, tepeler. Lila bu bölümde yok.
+- Ses -14 LUFS. Çizilecek: 3 kukla (Pıtır, Mavi, Koca Çınar), ev, orman, tepeler. Defne bu bölümde yok.
 
 ## Motor karışımı (kullanıcı isteği: seçilen motorlar harmanlansın, sahneler içinde de karışsın)
 Kural: Pıtır, Mavi ve Koca Çınar her sahnede aynı kağıt kukla kalır; değişen dünya ve dokudur. Numaralar galeriden.
