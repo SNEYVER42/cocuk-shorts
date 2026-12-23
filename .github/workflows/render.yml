@@ -12,7 +12,9 @@ jobs:
       - id: n
         env: {D: "${{ inputs.dosyalar }}"}
         # makine sırası darboğaz: iş sayısı az tutulur, makine başına 4 video
-        run: echo "grup=$(jq -cn --arg d "$D" '[$d | splits(" +") | select(test("^b[0-9]+_[a-z0-9_]+$"))] | [_nwise(4) | join(" ")]')" >> "$GITHUB_OUTPUT"
+        run: |
+          g=$(tr -s ' ' '\n' <<< "$D" | grep -xE 'b[0-9]+_[a-z0-9_]+' | xargs -n4 | jq -Rnc '[inputs]')
+          echo "grup=$g" | tee -a "$GITHUB_OUTPUT"
   render:
     needs: liste
     runs-on: ubuntu-latest
@@ -40,5 +42,6 @@ jobs:
         with: {path: final, merge-multiple: true}
       - run: |
           git config user.name "kipir-kukla-bot" && git config user.email "actions@users.noreply.github.com"
-          git add --sparse final && git commit -m "Render (toplu)"
+          git add --sparse final
+          git commit -m "Render (toplu)"
           for i in $(seq 1 15); do git pull --rebase && git push && exit 0; sleep $((RANDOM % 15 + 3)); done; exit 1
