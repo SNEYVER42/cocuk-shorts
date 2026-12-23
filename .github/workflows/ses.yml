@@ -1,0 +1,23 @@
+name: ses
+on:
+  push:
+    paths: ["bolumler/*/ses.json"]
+  workflow_dispatch:
+    inputs:
+      bolum: {default: b01}
+permissions: {contents: write}
+jobs:
+  ses:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q numpy faster-whisper
+      - env:
+          BOLUM: ${{ inputs.bolum }}
+        run: |
+          if [ -z "$BOLUM" ]; then BOLUM=$(git diff --name-only HEAD~1 HEAD | grep -m1 'bolumler/.*/ses.json' | cut -d/ -f2); fi
+          python motor/ses_al.py "bolumler/$BOLUM"
+      - run: |
+          git config user.name "kipir-kukla-bot" && git config user.email "actions@users.noreply.github.com"
+          git add bolumler && git commit -m "Ses olcumu" && git pull --rebase && git push
