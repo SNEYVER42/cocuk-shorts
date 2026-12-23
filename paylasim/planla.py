@@ -68,6 +68,7 @@ def esitle():
 
 dolu = esitle()
 dolu_gun = {yerel(p).date() for p in dolu}
+print("SONUC Buffer'da", [(p["status"], f"{yerel(p):%d.%m %H:%M}", p["externalLink"], p["text"][:30]) for p in dolu])
 bos = 10 - sum(p["status"] == "scheduled" for p in dolu)  # ücretsiz Buffer: kanal başına en çok 10 planlı
 simdi = datetime.now(TR)
 zaman = simdi.replace(hour=19, minute=0, second=0, microsecond=0)
