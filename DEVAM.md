@@ -35,3 +35,4 @@
 - Sırada: kullanıcı izler -> uygun olanlar plan.csv'de `sırada` -> planlayıcı günde 1, 19:00.
 - 14:55 (23 Aralık): kullanıcı "son çıkanları planla" dedi. B02–B11 Buffer'da planlı: 24 Aralık – 2 Ocak, her gün 19:00 (geri okundu). B12–B21 `sırada`; ücretsiz Buffer en çok 10 planlı tuttuğu için her akşam 20:40'ta biri eklenir, son video 12 Ocak.
 - 15:00: B22–B41 senaryosu yazıldı (senaryo/b22-b41.md). ONAY YOK, ses/render yok. Sırada: kullanıcının onayı + "başla".
+- 15:10: B22–B41 v2: dış YZ önerileri işlendi (B24, B32, B33, B35, B39, B41). ONAY YOK. Sırada: kullanıcının "başla" demesi.
