@@ -88,12 +88,12 @@ def salla(c, t, D, T):
 def topla(c, t, D, T):
     s5, s6 = by("s05"), by("s06")
     m.cayir(c, t + 6, 1.0)
-    k = ara(0, .5, yumusak(sinir((t - .1) / .7))) + .25 * gecis(t, s6, s6 + .8)
+    k = ara(0, .5, yumusak(sinir((t - .1) / .7))) + .05 * gecis(t, s6, s6 + .8)
     ayna(c, 480, 1640, 440, 180, lambda c: None, k)
     gx = 480 + 440 - 880 * k
-    oyna(B, c, t, T, "pitir", [(0, dict(x=230, y=1430, b=.9, bak=(.7, .3), duygu="saskin", kasa=.6)), (s6 - .1, dict(poz="sevin", duygu="gul", kasa=.2))])
-    oyna(B, c, t, T, "mavi", [(0, dict(x=500, y=1410, b=.95, bak=(.6, .3), duygu="saskin", kasa=.6)), (s6, dict(duygu="gul"))], faz=1)
-    oyna(B, c, t, T, "defne", [(0, dict(x=gx + 210, y=1720, b=1.05, poz="sol", bak=(-.6, .5))), (s5, dict(bak=(-.7, -.2), poz="tut"))])
+    oyna(B, c, t, T, "pitir", [(0, dict(x=160, y=1420, b=.82, bak=(.7, .3), duygu="saskin", kasa=.6)), (s6 - .1, dict(poz="sevin", duygu="gul", kasa=.2))])
+    oyna(B, c, t, T, "mavi", [(0, dict(x=440, y=1410, b=.82, bak=(.6, .3), duygu="saskin", kasa=.6)), (s6, dict(duygu="gul"))], faz=1)
+    oyna(B, c, t, T, "defne", [(0, dict(x=gx + 260, y=1720, b=1.05, poz="sol", bak=(-.6, .5))), (s5, dict(bak=(-.7, -.2), poz="tut"))])
 
 
 def gule(c, t, D, T):

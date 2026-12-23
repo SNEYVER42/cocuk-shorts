@@ -41,7 +41,7 @@ def yuru(c, t, D, T):
     s1, s2 = by("s01"), by("s02")
     m.kar(c, t, 1.0 + .03 * gecis(t, 0, D))
     dur = s2 + .1
-    x = ara(180, 560, sinir(t / dur))
+    x = ara(150, 460, sinir(t / dur))
     for i in range(12):  # peşlerindeki izler
         xi = 20 + i * 52
         if xi < x - 170:
@@ -62,12 +62,12 @@ def zipla_(c, t, D, T):
         iz(c, 60 + i * 60, 1790 + 24 * (i % 2), 1.4)
     dn = t > s4 - .1
     hz = zipla(t, P + .15, 2, .4, 130)
-    tumsek(c, t, 420 + (60 * sin(t * 7) if dn else 0), 1800 - hz * .8, .85)
+    tumsek(c, t, 340 + (60 * sin(t * 7) if dn else 0), 1800 - hz * .8, .85)
     if t > P + .5:
         for i in range(4):
-            iz(c, 330 + i * 60, 1860 - 26 * (i % 2), 1.3, gecis(t, P + .5 + .1 * i, P + .6 + .1 * i))
-    oyna(B, c, t, T, "pitir", [(0, dict(x=850, y=1650, bak=(-.8, .4))), (s3 + .1, dict(poz="sevin")), (s4 - .1, dict(poz="bel", bak=(-.8, .4)))], golge=True, bas=.12 * sin(t * 9) * dn)
-    oyna(B, c, t, T, "mavi", [(0, dict(x=600, y=1700 - 0, bak=(-.7, .6), duygu="saskin")), (s4 - .1, dict(poz="sol", kasa=.4, duygu="gul"))], faz=1, bas=.12 * sin(t * 9 + 1) * dn)
+            iz(c, 250 + i * 60, 1860 - 26 * (i % 2), 1.3, gecis(t, P + .5 + .1 * i, P + .6 + .1 * i))
+    oyna(B, c, t, T, "pitir", [(0, dict(x=800, y=1650, bak=(-.8, .4))), (s3 + .1, dict(poz="sevin")), (s4 - .1, dict(poz="bel", bak=(-.8, .4)))], golge=True, bas=.12 * sin(t * 9) * dn)
+    oyna(B, c, t, T, "mavi", [(0, dict(x=540, y=1700, bak=(-.7, .6), duygu="saskin")), (s4 - .1, dict(poz="sol", kasa=.4, duygu="gul"))], faz=1, bas=.12 * sin(t * 9 + 1) * dn)
 
 
 def yavru_(c, t, T, x, y, b, bak=(.6, -.3)):
@@ -80,24 +80,24 @@ def cik(c, t, D, T):
     P = .40
     m.kar(c, t + 9, 1.0)
     if t < P:
-        tumsek(c, t, 330, 1660, 1.5, 8)
+        tumsek(c, t, 270, 1660, 1.5, 8)
     else:
-        yavru_(c, t, T, 340, 1660 - zipla(t, P, 1, .35, 90), 1.5)
+        yavru_(c, t, T, 270, 1660 - zipla(t, P, 1, .35, 90), 1.5)
         u = t - P
         for i in range(12):
             a = -pi * (i + .5) / 12
             r = 520 * u
             if u < .7:
-                elips(c, 340 + cos(a) * r, 1560 + sin(a) * r + 700 * u * u, 20 * (1 - u), 20 * (1 - u))
+                elips(c, 270 + cos(a) * r, 1560 + sin(a) * r + 700 * u * u, 20 * (1 - u), 20 * (1 - u))
                 boya(c, "#ffffff")
-    oyna(B, c, t, T, "pitir", [(0, dict(x=930, y=1610, b=.92, bak=(-.8, .3), duygu="saskin")), (P + .1, dict(poz="sasir", kasa=.6, duygu="gul"))])
-    oyna(B, c, t, T, "mavi", [(0, dict(x=640, y=1720, bak=(-.8, .2), duygu="saskin", kasa=.8)), (P, dict(poz="kork")), (s6 - .1, dict(poz="sol", duygu="gul", kasa=.1))], faz=1)
+    oyna(B, c, t, T, "pitir", [(0, dict(x=850, y=1610, b=.92, bak=(-.8, .3), duygu="saskin")), (P + .1, dict(poz="sasir", kasa=.6, duygu="gul"))])
+    oyna(B, c, t, T, "mavi", [(0, dict(x=590, y=1720, bak=(-.8, .2), duygu="saskin", kasa=.8)), (P, dict(poz="kork")), (s6 - .1, dict(poz="sol", duygu="gul", kasa=.1))], faz=1)
 
 
 def dongu(c, t, D, T):
     s = by("s07")
     m.kar(c, t + 14, 1.0)
-    x = ara(260, 520, sinir(t / .9))
+    x = ara(200, 440, sinir(t / .9))
     ad = t < .9
     for i in range(4):  # kocaman dördüncü iz
         q = yay(t - .15 - .25 * i, 12, 7)

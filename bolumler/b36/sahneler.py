@@ -38,10 +38,10 @@ def carp(c, t, D, T):
     s1, s2, s3 = by("s01"), by("s02"), by("s03")
     m.cayir(c, t, 1.0 + .03 * gecis(t, 0, D))
     P1, P2 = .42, s3 - .22
-    x = sekme(t, P1, 200, 640)
+    x = ara(sekme(t, P1, 200, 640), 250, gecis(t, s2 - .1, s2 + .4))  # Mavi denerken kenara çekilir
     oyna(B, c, t, T, "pitir", [(0, dict(x=x, y=1680, poz="sar_sag" if t < P1 else "kork", bak=(.9, 0), duygu="gul" if t < P1 else "saskin", kasa=.9 * (t > P1), egim=.12 if t < P1 else -.12 * math.exp(-4 * (t - P1)), zip=30 if t < P1 else 0))])
     if t > s2 - .1:
-        mx = sekme(t, P2, 420, 680, .7)
+        mx = sekme(t, P2, ara(190, 420, gecis(t, s2 - .1, s2 + .3)), 680, .7)
     else:
         mx = 190
     oyna(B, c, t, T, "mavi", [(0, dict(x=190 if t < s2 - .1 else mx, y=1790, bak=(.8, -.2), poz="kork" if t > P2 else "bel" if t > s2 - .1 else "dur", duygu="saskin" if t > P2 else "gul", kasa=.8 * (t > P2)))], faz=1)

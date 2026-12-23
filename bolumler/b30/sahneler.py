@@ -43,11 +43,11 @@ def dans_(c, t, D, T):
     s6, s7 = by("s06"), by("s07")
     m.meydan(c, t, 1.0)
     tren(B, c, t, T, 500, 1300 - 14 * abs(sin(t * 9)), 1.2)
-    hayv(B, c, t, T, "koyun", [(0, dict(x=230, y=1580, b=1.1, zip=60, agiz=.5))], faz=2)
-    hayv(B, c, t, T, "tavuk", [(0, dict(x=780, y=1590, b=1.35, zip=40, bak=(-.2, .3)))], faz=1)
+    hayv(B, c, t, T, "koyun", [(0, dict(x=240, y=1520, b=1.15, zip=60, agiz=.5))], faz=2)
+    hayv(B, c, t, T, "tavuk", [(0, dict(x=810, y=1540, b=1.35, zip=40, bak=(-.2, .3)))], faz=1)
     konfeti(c, t - .1, 540, 900, 34, 1.2)
-    oyna(B, c, t, T, "pitir", [(0, dict(x=300, y=1810, b=.95, bak=(.6, -.5), duygu="saskin")), (s7 - .1, dict(poz="sevin", zip=50, duygu="gul"))], bas=.14 * sin(t * 9) * (t > s7))
-    oyna(B, c, t, T, "mavi", [(0, dict(x=560, y=1830, bak=(.5, -.5), duygu="saskin")), (s7, dict(poz="tasi", zip=40, duygu="gul"))], faz=1, bas=.14 * sin(t * 9 + 1) * (t > s7))
+    oyna(B, c, t, T, "pitir", [(0, dict(x=480, y=1870, b=.76, bak=(.1, -.8), duygu="saskin")), (s7 - .1, dict(poz="sevin", zip=50, duygu="gul"))], bas=.14 * sin(t * 9) * (t > s7))
+    oyna(B, c, t, T, "mavi", [(0, dict(x=800, y=1880, b=.8, bak=(.1, -.8), duygu="saskin")), (s7, dict(poz="tasi", zip=40, duygu="gul"))], faz=1, bas=.14 * sin(t * 9 + 1) * (t > s7))
 
 
 def dongu(c, t, D, T):
@@ -56,11 +56,11 @@ def dongu(c, t, D, T):
     td = min(t, K)
     m.meydan(c, td + 5, 1.0)
     hayvan(c, "koyun", 210, 1580, 1.1, k=1.4, zip=60 * abs(sin(td * 9)), agiz=.5)
-    hayvan(c, "tavuk", 930, 1590, 1.15, k=1.4, egim=.12 * sin(td * 9))
+    hayvan(c, "tavuk", 900, 1450, 1.15, k=1.4, egim=.12 * sin(td * 9))
     y = 1700 - 200 * sin(pi * min(td / K, 1) * .5)
     yer_golge(c, 420, 1702, 110)
     pitir(c, 420, y, 1.15, k=1.4, kol1=(2.45, .25), kol2=(-1.2, -.6), bacak=(.5, -.4), agiz=.6, bak=(0, 0), egim=.12, kuyruk=.4)
-    oyna(B, c, t, T, "mavi", [(0, dict(x=760, y=1780, b=1.1, poz="tasi", zip=40)), (K + .1, dict(poz="kork", zip=0, bak=(-.8, -.6), duygu="saskin", kasa=.9))], faz=1)
+    oyna(B, c, t, T, "mavi", [(0, dict(x=790, y=1840, b=.95, poz="tasi", zip=40)), (K + .1, dict(poz="kork", zip=0, bak=(-.8, -.6), duygu="saskin", kasa=.9))], faz=1)
 
 
 ISLER = dict(don=don, goz=goz, dans=dans_, dongu=dongu)

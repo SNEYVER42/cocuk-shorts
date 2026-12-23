@@ -63,9 +63,9 @@ def karis(c, t, D, T):
     m.ciftlik(c, t, 1.0 + .03 * gecis(t, 0, D))
     hayv(B, c, t, T, "koyun", [(0, dict(x=300, y=1420, b=1.35, bak=(.2, .3)))])
     hayv(B, c, t, T, "tavuk", [(0, dict(x=790, y=1420, b=1.35, bak=(-.2, .3)))], faz=1)
-    balon_(c, t, 390, 880, "tavuk", yay(t - s1 + .1, 10, 7) + .001)
+    balon_(c, t, 390, 790, "tavuk", yay(t - s1 + .1, 10, 7) + .001)
     if t > s3 - .15:
-        balon_(c, t, 800, 880, "koyun", yay(t - s3 + .1, 10, 7) + .001)
+        balon_(c, t, 800, 790, "koyun", yay(t - s3 + .1, 10, 7) + .001)
     oyna(B, c, t, T, "pitir", [(0, dict(x=240, y=1840, b=.82, bak=(.2, -.9))), (s1 + .4, dict(poz="sasir", duygu="saskin", kasa=.9))])
     oyna(B, c, t, T, "mavi", [(0, dict(x=760, y=1850, b=.92, bak=(-.2, -.9))), (s3 + .3, dict(poz="kork", duygu="saskin", kasa=.9))], faz=1)
     baslik(c, t, "Koyun neden", "GIDAKLADI?", y=260)
