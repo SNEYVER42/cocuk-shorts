@@ -27,3 +27,6 @@
 - ses.json push'unda birden çok bölüm tek seferde ölçülür. Render 1,5 dakika sürüyor (kuyruk yoksa). Kare tablosu: `python motor/render.py bolumler/bXX kare ...`.
 - Metinden küçük farklar: "Bir daha!" iki kez, "Sen sakın kaçma!", "Sen oyun istiyorsun!", koyun "Meee! Bu benim atkım!", tavuk "Gıt gıt gıdak! Şapkam!"; B03'te kuş buruna değil başa konuyor (yüzü kapatıyordu).
 - Sırada: B02-B04 izleme onayı -> `sırada`; sonra B05, B06, B07.
+- 14:30 (23 Aralık): B02–B21 sahneleri yazıldı, 175 replik (tepkiler dahil) kaydedildi, 20 bölümün render'ı GitHub'a gönderildi (B02–B04 yeni sesli tepkilerle v2). Kullanıcı isteği: "Rüzgâr çıkıyor, eyvah rüzgâr demeliler; 20 bölüm istemiştim."
+- Yeni ortak kod: motor/ortak.py (tek satır içe alma, baslik(), cinar()), motor/esyalar.py (eşya ve konuk karakterler, yuz()), motor/mekan.py (hazır mekânlar), motor/oyun.py (oyna(): anahtar kareli kukla), miks.kur() (hazır 9 müzik stili + efekt listesi). Yeni bölüm için b05'i örnek al.
+- Çok sesli toplu kayıt: bolumler/toplu/*.json -> ses_toplu.yml (kayıt başına bir makine, ~3 dk) -> olcum.json ve ses/. ses.yml toplu işte takılmıştı, toplu için onu kullanma.

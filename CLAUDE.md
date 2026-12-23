@@ -11,3 +11,4 @@
 - Render GitHub Actions'ta yapılır.
 - `paylasim/plan.csv` `durum` değerleri: `sırada`, `25 Ara 21:25 planlı`, `paylaşıldı`. Sosyal Medya sitesi (SNEYVER42/sosyalmedya) bu dosyayı okur; biçim değişirse site bozulur.
 - KARAR (23 Ara 2026): Seçilen 13 motor/stil (22,28,23,29,30,25,31,27,15,1,7,3,11) harmanlanarak kullanılır; aynı video içinde sahneden sahneye de karıştırılır. Karakterler her sahnede aynı kağıt kukla kalır, değişen dünya ve dokudur.
+- KARAR (23 Ara 2026): Sessiz olay yok. Rüzgâr çıkması, düşme, dönüşme, ışık sönmesi gibi her olayda en az bir karakter sesli tepki verir ("Eyvah! Rüzgâr çıktı!").

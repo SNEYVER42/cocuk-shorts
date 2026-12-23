@@ -195,3 +195,47 @@ Kapak: KOCA ÇINAR NEREDE? | Dünya: 31 güneşli dere (kıyıdan uzak), 23 orma
 - K3: MAVİ: Keşke gelse, kurabiye yerdik. Kafa çalıdan fırlar. KOCA ÇINAR: Kurabiye mi? Buradayım!
 - PITIR ile MAVİ: SOBE! Koca Çınar gülmekten zıplar, bütün orman havalanır.
 - DÖNGÜ: Koca Çınar gözünü kapatıp sayar. Pıtır ile Mavi aynı minicik çalının arkasına girer, kuyrukları dışarıda.
+
+
+## Kayıttaki kesin replikler (B02–B21, 23 Ara 2026)
+Tepki replikleri (a1, a2…) eklendi; sahne sırası bolumler/bXX/sahneler.py içindeki PLAN listesindedir.
+
+**B02** a1 mavi: Bak! Koyun da ters! / a2 mavi: İmdat! Dönüyoruz! / a3 pitir: Aaa! Düşüyoruz! / a4 defne: Eyvah! Yine ters oldu! / s01 pitir: Elmam yukarı düştü! / s02 mavi: Sıkı tutun! Düşeceğiz! / s03 pitir: Bütün dünya ters! / s04 defne: Aaa! Pardon! / s05 mavi: Yavaş çevir! / s06 pitir: Bir daha! Bir daha!
+
+**B03** a1 pitir: Eyvah! Kurbağa oldu! / a2 mavi: Bak! Uçak oldu, uçtu! / a3 pitir: Aaa! Kuş oldu! / a4 pitir: Hadi, dans edelim! / s01 pitir: Aaa! Gölgem kaçtı! / s02 mavi: Sen sakın kaçma! / s03 pitir: Dur! Katlanma! / s04 pitir: Sen oyun istiyorsun! / s05 mavi: Benim gölgem çok uslu. / s06 mavi: Aaa! Gölgem kaçtı!
+
+**B04** a1 mavi: Eyvah! Rüzgâr çıktı! / a2 pitir: Mavi! Sıkı tutun! / a3 pitir: Aaa! Hepsi yapışıyor! / a4 mavi: Oh! Hafifledim! / s01 pitir: Mavi... Arkana bakma. / s02 mavi: Ne var arkamda? / s03 mavi: Durdurun beniii! / s04 koyun: Meee! Bu benim atkım! / s05 tavuk: Gıt gıt gıdak! Şapkam! / s06 pitir: Herkesin eşyasını toplamışsın!
+
+**B05** s01 pitir: Eyvah! Tren durdu! / s02 tren: Çuf çuf! Dur! Gidemem! / s03 mavi: Yoruldun mu? / s04 tren: Hayır! Şşş! / s05 pitir: Rayda parlak bir iz var! / s06 mavi: Biri var orada! / s07 salyangoz: Az kaldı, az kaldı! / s08 pitir: Minicik bir salyangoz! / s09 mavi: Çok yavaşmış. / s10 pitir: Geçti! Yaşasın! / s11 salyangoz: Eyvah! Şapkamı unuttum! / s12 mavi: Olamaz!
+
+**B06** s01 pitir: Eyvah! Güneş yok! / s02 mavi: Her yer karanlık! / s03 pitir: Bak! Bulut parlıyor! / s04 mavi: İçinde biri var! / s05 pitir: Güneş uyuyor! Gıdıklayalım! / s06 gunes: Hi hi hi! Dur! Kalktım! / s07 mavi: Yaşasın! Sabah oldu! / s08 pitir: Güneş de uykucuymuş! / s09 mavi: Olamaz! Ay da yok!
+
+**B07** s01 mavi: Eyvah! Yağmur başladı! / s02 gemi: Su! Su! Kaçın! / s03 pitir: Ama sen gemisin! / s04 gemi: Ben kağıttan gemiyim! / s05 pitir: Bak! Damla kaydı, ıslanmadın! / s06 gemi: Aaa! Yüzüyorum! / s07 defne: Seni suya dayanıklı yaptım. / s08 mavi: Uğur böceği de bindi! / s09 gemi: Eyvah! Su nereye gitti?
+
+**B08** s01 pitir: Dikkat! Kocaman bir düğme! / s02 mavi: Düğmesi bu kadarsa ceketi ne kadar? / s03 pitir: Aaa! İp geriliyor! / s04 mavi: İmdat! Düğme bizi götürüyor! / s05 pitir: Defne! İpi sen mi çektin? / s06 defne: Evet! Koca Çınar üşüyor. / s07 cinar: Oh... Sıcacık oldum. / s08 mavi: Eyvah! Düğme koptu! / s09 pitir: Yine geliyor!
+
+**B09** s01 mavi: Eyvah! Rüzgâr geliyor! / s02 pitir: Aaa! Evler devrildi! / s03 mavi: İçine nasıl gireceğiz? / s04 pitir: Dur, ben kaldırırım! / s05 mavi: İmdat! Çatı kafama geldi! / s06 defne: Durun! Ben açarım! / s07 pitir: Bak! Evler kalkıyor! / s08 mavi: Oh be! Kurtulduk! / s09 mavi: Eyvah! Ben mi yaptım?
+
+**B10** s01 kardan: Ü ü üşüyorum! / s02 mavi: Aaa! Kardan adam üşür mü? / s03 pitir: Al sana atkı! / s04 kardan: Hâlâ üşüyorum! / s05 mavi: Battaniye de olmadı! / s06 pitir: Bak! Hep oraya bakıyor! / s07 pitir: Oynamak istiyor! Arkadaş yapalım! / s08 kardan: Oh! Isındım! / s09 mavi: Ben dondum!
+
+**B11** s01 ejderha: Hık! / s02 pitir: Aaa! Kutu hıçkırdı! / s03 mavi: Eyvah! Zıplıyor! / s04 pitir: Konfeti çıktı! / s05 mavi: Patisi var! / s06 defne: Durun, kutumu ben açayım. / s07 ejderha: Pardon! Hık! / s08 pitir: Minik bir ejderha! / s09 defne: Harika! Gökkuşağı resmi oldu! / s10 mavi: Eyvah! Resim de hıçkırdı!
+
+**B12** s01 pitir: Aaa! Kağıt kaçıyor! / s02 mavi: Kağıdın ayağı yok ki! / s03 pitir: Bak! Kurbağa oldu! / s04 mavi: Eyvah! Kuş oldu! / s05 mavi: Şapkamı ver! / s06 defne: Gel bakalım, minik kuş. / s07 defne: Sana sürpriz yapmış! / s08 mavi: Aaa! Bu benim! / s09 pitir: Eyvah! Bu da kaçıyor!
+
+**B13** s01 pitir: Eyvah! Dağ horluyor! / s02 mavi: Şşş! Sakın uyandırmayalım! / s03 pitir: Aaa! Bizi içine çekiyor! / s04 mavi: İmdat! Bayrak oldum! / s05 pitir: Bak! Kabuğun içinde kuyruk var! / s06 mavi: Minicik bir fare! / s07 fare: Çok mu ses yaptım? / s08 mavi: Azıcık! / s09 pitir: Ona beşik yapalım! / s10 pitir: Eyvah! Bu kez Mavi!
+
+**B14** s01 mavi: Aaa! Bu atkı nereye gidiyor? / s02 defne: Ay'a örüyorum, üşümesin! / s03 pitir: Eyvah! Biri ipi çekiyor! / s04 ay: Bana mı? Ne sıcacık! / s05 pitir: Ay çok sevindi! / s06 mavi: Eyvah! Çok parladı! Nasıl uyuyacağız? / s07 ay: Pardon! Işığımı kısayım. / s08 mavi: Oh... İyi geceler. / s09 yildiz: Hapşu! / s10 pitir: Eyvah! Yıldız da üşümüş!
+
+**B15** s01 pitir: Eyvah! Mavi kayıp! / s02 mavi: Buradayım ya! / s03 pitir: Sen değil! Rengi! / s04 mavi: Bak! Mavi şerit uçuyor! / s05 pitir: Yakala! Yakala! / s06 serce: Yuvam çok yumuşak oldu! / s07 mavi: Aaa! Serçe yuva yapmış! / s08 defne: Sana yeni bir şerit yaptım. / s09 pitir: Yaşasın! Tamam oldu! / s10 mavi: Eyvah! Turuncu kayıp! / s11 pitir: Buradayım ya!
+
+**B16** s01 mavi: Eyvah! Yumurta kaçıyor! / s02 pitir: Yumurta! Bekle bizi! / s03 mavi: Aaa! Şapkama girdi! / s04 pitir: Şapkan da kaçıyor! / s05 pitir: Bak! Çatlıyor! / s06 yavru: Merhaba! / s07 mavi: Minik bir kaplumbağa! / s08 cinar: Ormanıma hoş geldin! / s09 pitir: Onun da ormanı var! / s10 mavi: Eyvah! Yine kaçıyor!
+
+**B17** s01 pitir: Aaa! Koltukta bulut var! / s02 mavi: Üstüne oturma, yağar! / s03 pitir: Eyvah! Yağmur başladı! / s04 mavi: Bak! Çiçekler açtı! / s05 bulut: Arkadaşlarıma yetişemedim! / s06 mavi: Gıdı gıdı gıdı! / s07 bulut: Hi hi hi! Uçuyorum! / s08 pitir: Güle güle, bulut! / s09 mavi: Eyvah! Hepsi gelmiş!
+
+**B18** s01 pitir: Aaa! Işık bize el salladı! / s02 mavi: Yıldız suya mı düştü? / s03 pitir: Bir, iki, üç! Cevap verdi! / s04 mavi: Bak! Bir kuyruk! / s05 balik: Gösteri başlıyor! / s06 pitir: Vay! Dans ediyorlar! / s07 mavi: Ben de! Ben de! / s08 pitir: Eyvah! Işıklar söndü!
+
+**B19** s01 kar: Dur! İnmem ben! / s02 pitir: Aaa! Bir kar tanesi fren yaptı! / s03 mavi: Korkma, ben de korkarım. / s04 kar: Eyvah! Yere değmeyeyim! / s05 pitir: Bu yaprağa kon! / s06 mavi: Bak! Damla oldu! / s07 kardelen: Merhaba! Çiçek oldum! / s08 pitir: Vay! Çok güzelsin! / s09 mavi: Eyvah! Hepsi geliyor!
+
+**B20** s01 pitir: Eyvah! Fener söndü! / s02 mavi: Aaa! Burnum parlıyor! / s03 pitir: Bu bir ateş böceği! / s04 mavi: Bak! Hepsi geliyor! / s05 pitir: Bize resim çiziyorlar! / s06 bocek: Biz yolu gösteririz! / s07 mavi: Bak! Bu biziz! / s08 pitir: Size minik bir ev yaptım! / s09 mavi: Eyvah! Yine söndü!
+
+**B21** s01 pitir: Önüm, arkam, sobe! / s02 mavi: Aaa! Onu görüyorum! / s03 pitir: Şşş! Görmemiş gibi yap! / s04 pitir: Koca Çınar nerede acaba? / s05 cinar: Hi hi hi! / s06 mavi: Eyvah! Yer sallanıyor! / s07 mavi: Keşke gelse, kurabiye yerdik. / s08 cinar: Kurabiye mi? Buradayım! / s09 pitir: Sobe! Buldum seni! / s10 cinar: Şimdi sıra sizde! / s11 mavi: Eyvah! Nereye saklanalım?
