@@ -143,3 +143,42 @@ class Miks:
         x *= .9 / np.abs(x).max()
         Path("cikti").mkdir(exist_ok=True)
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f64le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", "loudnorm=I=-14:TP=-1.5:LRA=9", "-ar", str(SR), "-ac", "2", "cikti/ses.wav"], input=x.tobytes(), check=True)
+
+
+def horul(s=1.0):
+    t = t_(s)
+    return suz(rng.normal(0, 1, len(t)), 70, 420) * (.55 + .45 * np.sign(np.sin(2 * np.pi * 26 * t))) * np.sin(np.pi * t / s) ** .8 * 2.2
+
+
+def plip(f=900):
+    t = t_(.14)
+    return np.sin(2 * np.pi * (f * t + 2600 * t * t)) * np.exp(-26 * t)
+
+
+STIL = dict(  # bpm, akorlar, ezgi, çalgı, ölçü, ezgi yüksekliği
+    vals=(164, ("C", "Am", "F", "G"), (79, None, 76, 77, None, 74, 76, None, 72, 74, None, None), can, 3, .13),
+    polka=(136, ("G", "D", "C", "G"), (79, 78, 79, None, 74, None, 76, 78, 79, None, 83, None, 81, 78, 74, None), akordeon, 2, .055),
+    sinsi=(122, ("Am", "Dm", "Am", "E"), (69, None, 71, None, 72, 71, 69, None, 74, None, 72, None, 71, None, 68, None), islik, 2, .10),
+    ninni=(96, ("F", "C", "Dm", "C"), (77, None, 76, 72, None, 74, 77, None, 76, 74, 72, None), can, 3, .12),
+    kosu=(150, ("D", "A", "Bm", "G"), (78, 81, 78, 74, 76, 78, 76, None, 74, 78, 81, 83, 81, 78, 76, None), islik, 2, .09),
+    deniz=(108, ("C", "Em", "F", "G"), (84, None, 79, None, 83, 79, 76, None, 77, None, 81, None, 79, None, 74, None), can, 2, .12),
+    mars=(120, ("F", "Bb", "C", "F"), (77, 77, 81, None, 82, 81, 79, None, 84, 82, 81, 79, 77, None, 72, None), akordeon, 2, .055),
+    kis=(112, ("C", "G", "Am", "F"), (88, None, 86, 84, 83, None, 84, 86, 81, None, 83, 84, 79, None, None, None), can, 2, .10),
+    caz=(126, ("Gm", "C", "F", "Bb"), (74, None, 77, 79, None, 82, None, 81, 79, None, 77, None, 74, 72, None, None), islik, 2, .09),
+)
+AK["E"] = (40, 59, 64, 68)
+EF = dict(gum=lambda: gum(.5, 72), pat=lambda: gum(.3, 105), tik=lambda: tik(480), boing=lambda: boing(), hop=lambda: boing(280, 640, .24), kagit=lambda: kagit(.16), hisir=lambda: hisir(.45),
+          ruzgar=lambda: hisir(1.2, 250, 2200), yukari=lambda: kayan(400, 1200, .5) * .5, asagi=lambda: kayan(1100, 320, .55) * .5, can=lambda: can(88) * .4, pir=lambda: sum((np.pad(can(n, .7), (int(i * .06 * SR), int((5 - i) * .06 * SR))) for i, n in enumerate((79, 83, 86, 91, 95, 98)))) * .3,
+          horul=lambda: horul(), plip=lambda: plip() * .6, cuf=lambda: hisir(.22, 300, 3000), alkis=lambda: sum(np.pad(hisir(.05, 900, 5000), (int(i * .083 * SR), int((13 - i) * .083 * SR))) for i in range(14)) * .8)
+
+
+def kur(bolum, stil, efekt, ton=0):
+    """Bölümün bütün sesi: hazır müzik stili + [(sahne, sn, efekt adı, şiddet)]."""
+    mk = Miks(bolum)
+    bpm, ak, ezgi, calgi, olcu, g = STIL[stil]
+    i = {ad: n for n, (ad, _, _) in enumerate(bolum.sahneler)}
+    mk.muzik(bpm, {ad: ak[n % 2 * 2:] + ak[:n % 2 * 2] for ad, n in i.items()}, ezgi, calgi, olcu, ton, g)
+    for sahne, t, ad, g in efekt:
+        for tt in (t if isinstance(t, (list, tuple)) else (t,)):
+            mk.e(EF[ad](), sahne, tt, g)
+    mk.bitir()

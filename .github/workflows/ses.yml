@@ -4,7 +4,8 @@ on:
     paths: ["bolumler/*/ses.json", "bolumler/toplu/*.json"]
   workflow_dispatch:
     inputs:
-      bolum: {default: b01}
+      bolum: {default: ''}
+      toplu: {default: ''}
 permissions: {contents: write}
 jobs:
   ses:
@@ -15,9 +16,10 @@ jobs:
       - run: bash motor/kur.sh && pip install -q faster-whisper
       - env:
           BOLUM: ${{ inputs.bolum }}
+          TOPLU: ${{ inputs.toplu }}
         run: |
-          [ -n "$BOLUM" ] || BOLUM=$(git diff --name-only HEAD~1 HEAD | grep 'bolumler/.*/ses.json' | cut -d/ -f2 || true)
-          for t in $(git diff --name-only HEAD~1 HEAD | grep 'bolumler/toplu/.*json'); do python motor/ses_bol.py "$t"; done
+          [ -n "$BOLUM$TOPLU" ] || BOLUM=$(git diff --name-only HEAD~1 HEAD | grep 'bolumler/.*/ses.json' | cut -d/ -f2 || true)
+          for t in $TOPLU $(git diff --name-only HEAD~1 HEAD | grep 'bolumler/toplu/.*json'); do python motor/ses_bol.py "$t"; done
           for b in $BOLUM; do python motor/ses_al.py "bolumler/$b"; done
       - run: |
           git config user.name "kipir-kukla-bot" && git config user.email "actions@users.noreply.github.com"

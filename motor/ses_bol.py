@@ -44,11 +44,22 @@ def isle(is_):
     E = esle([(i, sade(w)) for i, s in enumerate(L) for w in s[3].split() if sade(w)], duy)
     adim = SR // 100
     guc = np.convolve([np.sqrt(np.mean(x[i:i + adim] ** 2)) for i in range(0, len(x), adim)], np.ones(12) / 12, "same")
+    W = {i: (duy[a][1], duy[b][2]) for i, (a, b) in E.items()}
+    for i in range(len(L)):  # "Hık!", "Gıdı gıdı" gibi tanınmayan satır: komşuların arasındaki en gürültülü ada
+        if i in W:
+            continue
+        a = W[i - 1][1] if i - 1 in W else 0
+        b = min((v[0] for k, v in W.items() if k > i), default=len(x) / SR)
+        g = guc[int(a * 100) + 5:int(b * 100) - 5]
+        yer = np.where(g > max(g.max() * .12, .004))[0] if len(g) else []
+        if not len(yer):
+            sys.exit(f"HATA satır bulunamadı: {L[i]}\nduyulan: {' '.join(k[0] for k in duy)}")
+        kop = np.where(np.diff(yer) > 28)[0]  # 0,28 sn sessizlikte ada biter
+        W[i] = (a + .05 + yer[0] / 100, a + .05 + (yer[kop[0]] if len(kop) and i + 1 not in W else yer[-1]) / 100)
+        print("SONUC TAHMİN", L[i], [round(v, 2) for v in W[i]])
     kes = [0]
     for i in range(len(L) - 1):
-        if i not in E or i + 1 not in E:
-            sys.exit(f"HATA satır bulunamadı: {L[i]} / {L[i + 1]}\nduyulan: {' '.join(k[0] for k in duy)}")
-        a, b = duy[E[i][1]][2] - .15, duy[E[i + 1][0]][1] + .10
+        a, b = W[i][1] - .15, W[i + 1][0] + .10
         # iki kelime arasındaki en uzun/en derin sessizlik
         p, q = int(max(0, a) * 100), max(int(a * 100) + 3, int(b * 100))
         kes.append((p + int(np.argmin(guc[p:q]))) * adim)
