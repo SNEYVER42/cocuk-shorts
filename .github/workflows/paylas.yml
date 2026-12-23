@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       mode: {description: 'dry | live', default: 'dry'}
+      yenile: {description: 'düzeltilen planlı video, örnek b08_dev_dugme.mp4', default: ''}
 permissions: {contents: write}
 concurrency: paylas
 jobs:
@@ -16,6 +17,7 @@ jobs:
         env:
           T: ${{ secrets.BUFFER_KIPIR_KUKLA }}
           MODE: ${{ inputs.mode || 'live' }}
+          YENILE: ${{ inputs.yenile }}
       - run: |
           git diff --quiet && exit 0
           git config user.name "kipir-kukla-bot" && git config user.email "actions@users.noreply.github.com"

@@ -20,6 +20,7 @@
 - 3 yapay zekâ raporu geldi ve birleştirildi: senaryo/b02-b21-son.md (v2 son metin, yayın sırasıyla; ONAYLANDI 12:51). Konuşan dere ve En küçük dev çıktı; Kasaba dümdüz ve Kaçan kağıt girdi.
 - Buffer planlayıcı: paylasim/planla.py + .github/workflows/paylas.yml. Her gün 20:40'ta çalışır, plan.csv'deki `sırada` videoları günde 1, 19:00'a planlar. Onaysız video `taslak` yazılır. Anahtar GitHub secret: BUFFER_KIPIR_KUKLA (dosyaya ve sohbete yazılmaz). 23 Aralık 12:44: gerçek Buffer ile çalıştı, B01 23 Aralık 19:00 planlı. Elle: paylas.yml, mode=dry ya da live.
 - Panel: index.html + .github/workflows/panel.yml, adres https://sneyver42.github.io/cocuk-shorts/ . Yayında (23 Aralık 12:51).
+- Buffer'da planlı bir video düzeltilirse: paylas.yml'yi `mode=live`, `yenile=<dosya>.mp4` ile çalıştır; eski gönderi silinir, aynı güne yenisi konur.
 - Render'dan sonra: dinle.yml (girdi `desen`, örnek `b4*`) bitmiş videoyu büyük modelle yazıya döker; replik müzik altında anlaşılıyor mu diye senaryoyla karşılaştır.
 - Render'dan önce: `python motor/tara.py bXX` (20 bölüm 1 dakika). GitHub'da çıkacak çizim hatasını önceden bulur.
 - Render (23 Ara 2026): bir makine 4 videoyu sırayla, parçaları çekirdeklerde yan yana çizer (motor/toplu.sh); hepsi tek kayıtla gönderilir. Sebep: çizim 6-19 sn, makine sırası yaklaşık 400 sn sürüyordu; iş sayısı az tutulmalı. ffmpeg pip'ten gelir (motor/kur.sh).
