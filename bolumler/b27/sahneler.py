@@ -26,9 +26,9 @@ def tumsek(c, t, x, y, b=1.0, tit=0.0):
     x += tit * sin(t * 40)
     yer_golge(c, x, y + 6, 130 * b)
     yol(c, [(x - 130 * b, y + 8), (x - 96 * b, y - 80 * b), (x, y - 118 * b), (x + 96 * b, y - 80 * b), (x + 130 * b, y + 8)])
-    boya(c, "#fbfdff")
-    c.set_source_rgba(.55, .68, .9, .45)
-    c.set_line_width(5)
+    boya(c, "#dbe7fb")
+    c.set_source_rgba(.40, .55, .85, .8)
+    c.set_line_width(7)
     c.stroke()
 
 
@@ -90,8 +90,8 @@ def cik(c, t, D, T):
             if u < .7:
                 elips(c, 340 + cos(a) * r, 1560 + sin(a) * r + 700 * u * u, 20 * (1 - u), 20 * (1 - u))
                 boya(c, "#ffffff")
+    oyna(B, c, t, T, "pitir", [(0, dict(x=930, y=1610, b=.92, bak=(-.8, .3), duygu="saskin")), (P + .1, dict(poz="sasir", kasa=.6, duygu="gul"))])
     oyna(B, c, t, T, "mavi", [(0, dict(x=640, y=1720, bak=(-.8, .2), duygu="saskin", kasa=.8)), (P, dict(poz="kork")), (s6 - .1, dict(poz="sol", duygu="gul", kasa=.1))], faz=1)
-    oyna(B, c, t, T, "pitir", [(0, dict(x=920, y=1680, bak=(-.8, .3), duygu="saskin")), (P + .1, dict(poz="sasir", kasa=.6, duygu="gul"))])
 
 
 def dongu(c, t, D, T):
@@ -105,8 +105,8 @@ def dongu(c, t, D, T):
             iz(c, 60 + i * 130, 1830 - 30 * (i % 2), 3.2 * q)
     k = dict(bacak=(.4 * sin(t * 12) * ad, -.4 * sin(t * 12) * ad))
     yavru_(c, t, T, x - 40, 1720 - 12 * abs(sin(t * 12)) * ad, .9, (.6, 0) if ad else (-.8, .4))
+    oyna(B, c, t, T, "pitir", [(0, dict(x=x + 420, y=1610, b=.92, bak=(.7, 0), zip=14 if ad else 0)), (s - .2, dict(poz="sol", bak=(-.8, .5), duygu="saskin", kasa=.9))], **k)
     oyna(B, c, t, T, "mavi", [(0, dict(x=x + 170, y=1700, b=.95, bak=(.7, 0), zip=14 if ad else 0)), (s - .1, dict(poz="kork", bak=(-.8, .5), duygu="saskin", kasa=.9))], faz=1, **k)
-    oyna(B, c, t, T, "pitir", [(0, dict(x=x + 400, y=1660, bak=(.7, 0), zip=14 if ad else 0)), (s - .2, dict(poz="sol", bak=(-.8, .5), duygu="saskin", kasa=.9))], **k)
 
 
 ISLER = dict(yuru=yuru, zipla=zipla_, cik=cik, dongu=dongu)

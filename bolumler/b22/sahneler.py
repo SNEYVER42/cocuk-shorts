@@ -59,8 +59,8 @@ def herkes(c, t, D, T):
     for i, (x, y, b) in enumerate(((735, 1195, .55), (180, 1300, .75), (900, 1310, .65))):
         q = sinir((t - .1 - .15 * i) / .3)
         sap(c, x, ara(-100, y, q * q) - 16 * abs(sin(t * 9)) * (i > 0) * (q >= 1), b, .08 * sin(t * 4 + i))
-    oyna(B, c, t, T, "pitir", [(0, dict(x=340, y=1800, poz="sevin", bak=(.2, -.4), zip=30))])
-    oyna(B, c, t, T, "mavi", [(0, dict(x=720, y=1820, bak=(0, -.3), duygu="saskin")), (s, dict(poz="tasi", duygu="gul"))], faz=1)
+    oyna(B, c, t, T, "pitir", [(0, dict(x=380, y=1850, b=.78, poz="sevin", bak=(.2, -.4), zip=30))])
+    oyna(B, c, t, T, "mavi", [(0, dict(x=680, y=1860, b=.85, bak=(0, -.3), duygu="saskin")), (s, dict(poz="tasi", duygu="gul"))], faz=1)
 
 
 def fare_(c, t, D, T):
@@ -71,7 +71,7 @@ def fare_(c, t, D, T):
     tit = 8 * sin(t * 40) * (t < P)
     if q > 0:
         fare(B, c, t, T, 540, 1600, 1.25 * min(1.05, q), bak=(ara(0, .7, gecis(t, s7, s7 + .2)), 0))
-    sap(c, 540 + tit, ara(1545, 1235, min(1.1, q)) if q > 0 else 1545, ara(1.7, 1.25, sinir(q)), .05 * sin(t * 30) * (t < P))
+    sap(c, 540 + tit, ara(1545, 1350, min(1.1, q)) if q > 0 else 1545, ara(1.7, 1.25, sinir(q)), .05 * sin(t * 30) * (t < P))
     oyna(B, c, t, T, "pitir", [(0, dict(x=180, y=1720, b=.95, bak=(.8, -.1), duygu="saskin")), (P, dict(poz="sasir", kasa=.5, duygu="gul"))])
     oyna(B, c, t, T, "mavi", [(0, dict(x=890, y=1740, bak=(-.8, -.1), duygu="saskin")), (s7 - .1, dict(poz="sol", duygu="gul"))], faz=1)
     on_cali(c, t)
@@ -81,10 +81,10 @@ def dongu(c, t, D, T):
     s = by("s08")
     m.kasaba(c, t, 1.0)
     fare(B, c, t, T, 540, 1680, 1.7, bak=(0, -.9), duygu="saskin" if t > .3 else "gul")
-    sap(c, 540, 1175, 1.45)
+    sap(c, 540, 1285, 1.45)
     u = t - .25
     if 0 < u < 1:
-        sap(c, 540 + 520 * u, 1100 - 420 * u + 800 * u * u, 1.45, u * 4)
+        sap(c, 540 + 520 * u, 1210 - 420 * u + 800 * u * u, 1.45, u * 4)
     oyna(B, c, t, T, "pitir", [(0, dict(x=160, y=1760, b=.9, bak=(.7, -.2))), (s, dict(poz="sasir", kasa=.7, duygu="saskin"))])
     oyna(B, c, t, T, "mavi", [(0, dict(x=920, y=1770, b=.95, bak=(-.7, -.2))), (s, dict(poz="kork", kasa=.7, duygu="saskin"))], faz=1)
 

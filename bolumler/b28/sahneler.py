@@ -50,13 +50,13 @@ def kac(c, t, D, T):
     m.aksam(c, t, 1.0)
     for i in range(6):  # sıra sıra kaçan balonlar
         x = ara(520, 1250, sinir(t / D) * 1.0) + i * 130 - 300
-        y = 1080 - 46 * abs(sin(t * 6 + i)) - 46 * (i % 2)
+        y = 930 - 46 * abs(sin(t * 6 + i)) - 46 * (i % 2)
         r = RB[i % 5]
         cizgi(c, [(x, y + 110), (x - 12, y + 160), (x + 8, y + 210)], 5, "#fdf6e6")
         e.balon(r, k=1.4).koy(c, x, y, .16, .95)
         yuz(c, x, y - 40, .5, .25, (-.7, 0), 0, "saskin", r, ara=34, q=20, asagi=34, g=30)
     oyna(B, c, t, T, "mavi", [(0, dict(x=330, y=1690, b=1.15, poz="yukari", bak=(.8, -.7))), (s5 - .3, dict(poz="dur", duygu="uzgun", bak=(0, .7), bas=.10))], faz=1)
-    oyna(B, c, t, T, "pitir", [(0, dict(x=760, y=1760, bak=(.6, -.9), poz="sasir", duygu="saskin", kasa=.6)), (s5, dict(poz="dur", bak=(-.8, 0), duygu="uzgun"))])
+    oyna(B, c, t, T, "pitir", [(0, dict(x=760, y=1800, b=.9, bak=(.3, -1), poz="sasir", duygu="saskin", kasa=.6)), (s5, dict(poz="dur", bak=(-.8, 0), duygu="uzgun"))])
 
 
 def kagit_(c, t, D, T):

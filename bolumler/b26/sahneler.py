@@ -63,7 +63,7 @@ def tut(c, t, D, T):
         c.set_line_width(8)
         c.set_source_rgba(1, .9, .4, .8)
         c.stroke()
-    oyna(B, c, t, T, "pitir", [(0, dict(x=900, y=1800, b=.95, bak=(-.4, -.6))), (s5 - .1, dict(poz="tasi", bak=(0, -1), kasa=.4))])
+    oyna(B, c, t, T, "pitir", [(0, dict(x=880, y=1860, b=.78, bak=(-.4, -.8))), (s5 - .1, dict(poz="tasi", bak=(0, -1), kasa=.4))])
 
 
 def delgec(c, t, D, T):

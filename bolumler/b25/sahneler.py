@@ -14,7 +14,7 @@ B = Bolum(__file__, [
 ])
 TOPLAM, by = B.toplam, B.by
 MP = "#4c79d8"  # Pıtır'ın yeni rengi
-TM = "#f2843c"
+TM = "#ff7a1a"
 
 
 def P_(c, t, T, k, **kw):
@@ -22,7 +22,7 @@ def P_(c, t, T, k, **kw):
 
 
 def M_(c, t, T, k, **kw):
-    boyan(c, lambda: oyna(B, c, t, T, "mavi", k, faz=1, **kw), TM, ac=.35)
+    boyan(c, lambda: oyna(B, c, t, T, "mavi", k, faz=1, **kw), TM, ac=.62)
 
 
 def renk_(c, t, D, T):
@@ -37,8 +37,8 @@ def renk_(c, t, D, T):
     else:
         oyna(B, c, t, T, "pitir", k1)
         oyna(B, c, t, T, "mavi", k2, faz=1)
-    konfeti(c, t - .2, 300, 1350, 14, .7, (MP, "#a9c4f5"))
-    konfeti(c, t - .2, 780, 1420, 14, .7, (TM, "#ffd23f"))
+    konfeti(c, t - .2, 300, 1350, 14, .7)
+    konfeti(c, t - .2, 780, 1420, 14, .7)
     baslik(c, t, "Pıtır mavi,", "MAVİ TURUNCU!", b2=112)
 
 
@@ -107,9 +107,9 @@ def dongu(c, t, D, T):
     x = ara(-1200, 0, yumusak(sinir(t / .5)))  # kırmızı şeffaf kağıt kayarak örter
     c.save()
     import cairocffi as cairo
-    c.rectangle(x, 0, 1100, 1920)
+    c.rectangle(x - 20, -40, 1140, 2040)
     c.set_operator(cairo.OPERATOR_MULTIPLY)
-    c.set_source_rgba(1, .42, .40, 1)
+    c.set_source_rgba(1, .60, .57, 1)
     c.fill()
     c.restore()
 

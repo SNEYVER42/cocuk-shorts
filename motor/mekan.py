@@ -259,13 +259,14 @@ def deniz(c, t, z=1, x=540, y=960, kay=0):
         c.stroke()
 
 
-def yazgece(c, t, z=1, x=540, y=960, kay=0):
+def yazgece(c, t, z=1, x=540, y=960, kay=0, ay=True):
     """Ay ışıklı, aydınlık yaz akşamı."""
     with kam(c, z, x, y, .2):
         d.gok(("#3a4f8f", "#6f7fb8", "#c9a9c4", "#f4cfa8"), boyali=.04).koy(c, 540, 960)
         yildizlar(c, t, 30, 0, 700)
-        e.isik(c, 820, 370, 330, "#fff6d0", .5)
-        e.ay_buyuk().koy(c, 820, 370, 0, .62)
+        if ay:
+            e.isik(c, 820, 370, 330, "#fff6d0", .5)
+            e.ay_buyuk().koy(c, 820, 370, 0, .62)
     with kam(c, z, x, y, .5):
         d.tepe(4, "#6f8fa0").koy(c, 540, 1070)
         for i, xx in enumerate((110, 330, 620, 900)):
@@ -295,6 +296,7 @@ def yagmur(c, t, n=46, al=.75, hiz=1500, y1=1960):
 
 def konfeti(c, t, x, y, n=26, guc=1.0, r=("#e8505b", "#ffd23f", "#fdf6e6", "#5fb3b4", "#8d6cc0")):
     """t: patlamadan beri saniye."""
+    n += n % 7 == 0  # açı i*7 ile dağılır, 7'nin katı tek sütuna düşer
     for i in range(n):
         u = t - i * .01
         if 0 < u < 2.2:

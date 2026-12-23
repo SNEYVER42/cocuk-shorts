@@ -38,7 +38,7 @@ def dus(c, t, D, T):
         if y < 1560:
             e.parca_gok(k=1.6).koy(c, x, y, u * 3, 1.0)
         else:
-            e.parca_gok(k=1.6).koy(c, 640, 1590, 1.9, 1.0, .5)
+            e.parca_gok(k=1.6).koy(c, 600, 1610, 0, 1.0, .42)
     else:
         delik(c)
         e.parca_gok(k=1.6).koy(c, HX + tit, HY, .03 * sin(t * 40))

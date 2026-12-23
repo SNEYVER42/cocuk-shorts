@@ -87,9 +87,10 @@ def dongu(c, t, D, T):
         q = yay(t - P, 10, 6)
         yer_golge(c, 340, 1704, 200)
         e.paket(330, 420, "#f2843c", "#ffd23f", k=1.6).koy(c, 340 + 5 * sin(t * 26), 1700, .03 * sin(t * 13), max(.05, q))
-        for sx in (-1, 1):  # paketin üstünden kulaklar
+        for sx in (-1, 1) if q > .8 else ():  # paketin üstünden kulaklar
             kat(c, lambda c: yol(c, [(340 + sx * 60, 1290), (340 + sx * 125, 1150), (340 + sx * 150, 1300)], False), "#dc6824", 5)
-        yuz(c, 340, 1420, 1.35, .15, (.7, -.1), kirp(t, .5), "saskin", "#f2843c", ara=52, q=26, yanak=None, asagi=60, g=40)
+        if q > .8:
+            yuz(c, 340, 1420, 1.35, .15, (.7, -.1), kirp(t, .5), "saskin", "#f2843c", ara=52, q=26, yanak=None, asagi=60, g=40)
     oyna(B, c, t, T, "mavi", [(0, dict(x=780, y=1730, b=1.1, bak=(-.7, -.2))), (P + .1, dict(poz="kork", duygu="saskin", kasa=.9)), (B.son("s08"), dict(poz="tut", duygu="gul"))], faz=1)
 
 

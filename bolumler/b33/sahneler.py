@@ -73,13 +73,13 @@ def yuru(c, t, D, T):
     m.boyama(c, t, 1.0, kay=90 * t)
     f = t * 5
     zp = 12 * abs(sin(f))
-    x = 660 - 20 * t
+    x = 730 - 20 * t
     cinar(B, c, t, T, x, 1490 - zp - 26, .9, faz=f, genlik=.10, don=.08, bak=(-.3, .5))
     for i, xx in enumerate((-300, -120, 150, 320)):  # rengârenk çoraplı ayaklar
         ad = sin(f + i * pi / 2)
         e.corap(*RC[i], k=1).koy(c, x + xx * .9 + 20 * ad, 1400 - 26 * max(0, ad), 0, .58)
-    oyna(B, c, t, T, "pitir", [(0, dict(x=300, y=1800, b=.9, poz="sus", bak=(.4, -.8), zip=14))])
-    oyna(B, c, t, T, "mavi", [(0, dict(x=720, y=1820, b=.95, poz="sus", bak=(0, -.8), zip=14))], faz=1)
+    oyna(B, c, t, T, "pitir", [(0, dict(x=250, y=2120, b=.9, poz="sus", bak=(.4, -1), zip=14))])
+    oyna(B, c, t, T, "mavi", [(0, dict(x=820, y=2010, b=.95, poz="sus", bak=(-.3, -1), zip=14))], faz=1)
     for i in range(3):
         u = (t * .8 + i / 3) % 1
         yazi_parca("şşş", 60, "#ffffff").koy(c, 180 + i * 330, 1560 - 60 * u, 0, .8, al=.8 * (1 - u))
@@ -89,7 +89,7 @@ def dongu(c, t, D, T):
     s = by("s09")
     m.cayir(c, t + 8, 1.0)
     dal(c)
-    d.esya("sapka", k=4.5).koy(c, 640, 860, .08 * sin(t * 2.4), 4.2 * yay(t - .1, 9, 6) + .001)
+    d.esya("sapka", k=4).koy(c, 640, 850, .08 * sin(t * 2.4), 3.1 * yay(t - .1, 9, 6) + .001)
     oyna(B, c, t, T, "mavi", [(0, dict(x=350, y=1770, b=1.05, bak=(.3, -1))), (s - .1, dict(poz="yukari", duygu="saskin", kasa=.9))], faz=1)
     oyna(B, c, t, T, "pitir", [(0, dict(x=800, y=1770, bak=(-.2, -1))), (s, dict(poz="sasir", duygu="saskin", kasa=.8))])
 

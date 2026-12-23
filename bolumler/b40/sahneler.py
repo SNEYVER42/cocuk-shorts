@@ -91,9 +91,9 @@ def topla(c, t, D, T):
     k = ara(0, .5, yumusak(sinir((t - .1) / .7))) + .25 * gecis(t, s6, s6 + .8)
     ayna(c, 480, 1640, 440, 180, lambda c: None, k)
     gx = 480 + 440 - 880 * k
-    oyna(B, c, t, T, "defne", [(0, dict(x=gx + 210, y=1720, b=1.05, poz="sol", bak=(-.6, .5))), (s5, dict(bak=(-.7, -.2), poz="tut"))])
     oyna(B, c, t, T, "pitir", [(0, dict(x=230, y=1430, b=.9, bak=(.7, .3), duygu="saskin", kasa=.6)), (s6 - .1, dict(poz="sevin", duygu="gul", kasa=.2))])
     oyna(B, c, t, T, "mavi", [(0, dict(x=500, y=1410, b=.95, bak=(.6, .3), duygu="saskin", kasa=.6)), (s6, dict(duygu="gul"))], faz=1)
+    oyna(B, c, t, T, "defne", [(0, dict(x=gx + 210, y=1720, b=1.05, poz="sol", bak=(-.6, .5))), (s5, dict(bak=(-.7, -.2), poz="tut"))])
 
 
 def gule(c, t, D, T):

@@ -21,7 +21,7 @@ def pen(c, t, T, x, y, b=1.0, r=0.0, duygu="gul", bak=(0, 0), goz=0.0):
     c.rotate(r)
     c.scale(b, b)
     e.penguen(k=1.6 * max(1, b)).koy(c)
-    yuz(c, 0, -238, .95, B.ses("penguen", T), bak, max(goz, kirp(t, .8)), duygu, "#fdfeff", ara=36, q=19, yanak="#f49a9a", asagi=54, g=30)
+    yuz(c, 0, -238, .95, B.ses("penguen", T), bak, max(goz, kirp(t, .8)), duygu, "#fdfeff", ara=36, q=19, yanak="#f49a9a", asagi=72, g=26)
     c.restore()
 
 
@@ -108,8 +108,9 @@ def kar_(c, t, D, T):
 def kay_(c, t, D, T):
     s8, s9 = by("s08"), by("s09")
     m.kar(c, t, 1.0, kay=140 * t)
-    yer_golge(c, 640, 1500, 260)
-    pen(c, t, T, 560 + 40 * sin(t * 2), 1430, 1.0, 1.35, "gul", (0, -.4))
+    oyna(B, c, t, T, "pitir", [(0, dict(x=900, y=1330, b=.55, poz="sevin", zip=24, bak=(-.7, .6)))])
+    yer_golge(c, 520, 1500, 260)
+    pen(c, t, T, 400 + 40 * sin(t * 2), 1420, 1.0, 1.35, "gul", (0, -.4))
     for i in range(8):
         u = (t * 1.7 + i / 8) % 1
         elips(c, 480 - 420 * u, 1470 - 80 * u * (i % 3), 16 * (1 - u) + 4, 16 * (1 - u) + 4)
@@ -121,18 +122,17 @@ def kay_(c, t, D, T):
     c.rotate(1.15)
     oyna(B, c, t, T, "mavi", [(0, dict(x=0, y=160, b=1.05, poz="tasi", bak=(0, -.8)))], faz=1, golge=False)
     c.restore()
-    oyna(B, c, t, T, "pitir", [(0, dict(x=900, y=1800, b=.9, poz="sevin", zip=24, bak=(-.7, -.2)))])
 
 
 def dongu(c, t, D, T):
     s = by("s10")
     m.ciftlik(c, t + 7, 1.0)
-    pen(c, t, T, 230, 1520, .85, bak=(.8, .2), duygu="saskin")
+    pen(c, t, T, 330, 1500, .8, bak=(.8, .2), duygu="saskin")
     yer_golge(c, 680, 1546, 230)
     e.sepet(True, k=2).koy(c, 680 + 6 * sin(t * 42) * (t > .25), 1540, .02 * sin(t * 40) * (t > .25), 1.35)
     if t > .3:
         buz(c, t, 680, 1290)
-    oyna(B, c, t, T, "pitir", [(0, dict(x=250, y=1830, b=.85, bak=(.7, -.4))), (.4, dict(poz="sasir", kasa=.7, duygu="saskin"))])
+    oyna(B, c, t, T, "pitir", [(0, dict(x=150, y=1860, b=.8, bak=(.7, -.6))), (.4, dict(poz="sasir", kasa=.7, duygu="saskin"))])
     oyna(B, c, t, T, "mavi", [(0, dict(x=900, y=1820, bak=(-.6, -.4))), (.35, dict(poz="kork", duygu="saskin", kasa=.9, titre=4))], faz=1)
 
 

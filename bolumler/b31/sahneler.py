@@ -43,10 +43,8 @@ def ortulu(c, ciz, x, y, q, kapa, r="#2b3a72", isir=False):
 
 def isir(c, t, D, T):
     s1, s2 = by("s01"), by("s02")
-    m.yazgece(c, t, 1.0 + .03 * gecis(t, 0, D))
-    d.gok(("#3a4f8f", "#5f71ae"), w=900, h=620).koy(c, 760, 300, 0, 1, al=.0) if False else None
-    isik(c, 540, 620, 420, "#fff2b8", .5)
-    ortulu(c, lambda: ay(B, c, t, T, 540, 620, 1.05, .1, bak=(-.3, .2), goz=.5), 540, 620, 215, .30, "#5566a6", True)
+    m.yazgece(c, t, 1.0 + .03 * gecis(t, 0, D), ay=False)
+    ortulu(c, lambda: ay(B, c, t, T, 540, 620, 1.05, 0, bak=(-.3, .2), goz=.5), 540, 620, 215, .30, "#5566a6", True)
     oyna(B, c, t, T, "pitir", [(0, dict(x=290, y=1680, poz="yukari", bak=(.4, -1), duygu="saskin", kasa=.9)), (s2 + .2, dict(bak=(.8, .6), poz="dur"))])
     oyna(B, c, t, T, "mavi", [(0, dict(x=800, y=1710, bak=(-.4, -1), duygu="saskin", kasa=.7)), (s2 - .1, dict(poz="sol", bak=(-.5, .9)))], faz=1)
     for i in range(8):  # kırıntılar
@@ -64,8 +62,8 @@ def kurabiye(c, x, y, b, isirik=0):
 
 def fare_(c, t, D, T):
     s3, s4, s5 = by("s03"), by("s04"), by("s05")
-    m.yazgece(c, t + 5, 1.08, 540, 1050)
-    isik(c, 820, 250, 200, "#fff2b8", .3)
+    m.yazgece(c, t + 5, 1.08, 540, 1050, ay=False)
+    ortulu(c, lambda: ay(B, c, t, T, 540, 560, .85, 0, bak=(-.3, .2), goz=.5), 540, 560, 175, ara(.32, .52, gecis(t, by("s05") - .4, by("s05") + .2)), "#5a6aaa", True)
     fare(B, c, t, T, 540, 1610, 1.5, bak=(-.6 if t < s5 else .6, -.4), duygu="saskin" if t < s4 else "gul")
     kurabiye(c, 540, 1540, 1.1)
     for i in range(6):
@@ -79,7 +77,7 @@ def yorgan(c, t, D, T):
     s6, s7 = by("s06"), by("s07")
     d.gok(("#1f2856", "#3b4a86", "#7b86bd"), boyali=.05).koy(c, 540, 960)
     m.yildizlar(c, t, 34, 0, 1500)
-    k = ara(.18, .42, gecis(t, .1, .5)) + .22 * gecis(t, B.son("s06"), B.son("s06") + .6)
+    k = ara(.10, .27, gecis(t, .1, .5)) + .36 * gecis(t, B.son("s06"), B.son("s06") + .6)
     ortulu(c, lambda: ay(B, c, t, T, 540, 800, 2.1, .3, goz=ara(.3, 1.05, gecis(t, B.son("s06"), B.son("s06") + .4)), bak=(0, .5)), 540, 800, 430, k)
     for s in (-1, 1):
         d.bulut("#c9d3ea", ip=False, k=1.6).koy(c, 540 + s * 430, 1540, 0, 1.6)

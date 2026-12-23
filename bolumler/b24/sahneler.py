@@ -101,8 +101,7 @@ def dongu(c, t, D, T):
     m.guz(c, t + 14, 1.0)
     dag_(c, t, 1300, 1.3, uyan=B.ses("dag", T))
     uy = gecis(t, s12 - .15, s12)
-    yuz(c, 560, 850, 1.5, B.ses("dag", T), (0, .8), ara(1.05, .35, uy) if uy else 1.05, "uzgun", "#8a7a9c", ara=60, q=26, yanak=None, asagi=60, g=60) if uy else None
-    ejder(B, c, t, T, 860, 1420, .5, kim="yanki", bak=(-.6, -.6))
+    yuz(c, 560, 930, 1.15, B.ses("dag", T), (0, .8), ara(1.05, .35, uy) if uy else 1.05, "uzgun", "#8a7a9c", ara=60, q=26, yanak=None, asagi=60, g=60) if uy else None
     d.tepe(12, "#d79a52", w=2800, dalga=16).koy(c, 740, 1330)
     ejder(B, c, t, T, 880, 1560, .6, kim="yanki", bak=(-.6, -.8))
     oyna(B, c, t, T, "pitir", [(0, dict(x=280, y=1700, poz="tasi", bak=(.5, -.8))), (s12 - .1, dict(poz="sus", duygu="saskin", kasa=.9))])

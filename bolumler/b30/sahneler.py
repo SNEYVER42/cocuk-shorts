@@ -36,7 +36,7 @@ def goz(c, t, D, T):
     tit = 7 * sin(t * 46) * gecis(t, s4, s4 + .6)
     tren(B, c, t, T, 330 + tit, 1290, 1.35, bak=(.4, .6), duygu="gul", kasa=.5)
     oyna(B, c, t, T, "mavi", [(0, dict(x=430, y=1790, bak=(.7, -.7))), (s3 - .1, dict(poz="yukari", duygu="saskin", kasa=.9)), (s4 + .3, dict(poz="yukari_sol", bak=(-.3, -.9), duygu="gul", kasa=0))], faz=1)
-    oyna(B, c, t, T, "pitir", [(0, dict(x=820, y=1800, b=.95, bak=(-.5, -.8))), (s4 - .1, dict(poz="yukari_sol", kasa=.2))], bas=.08 * sin(t * 20) * (t > s4))
+    oyna(B, c, t, T, "pitir", [(0, dict(x=930, y=1860, b=.78, bak=(-.5, -.8))), (s4 - .1, dict(poz="yukari_sol", kasa=.2))], bas=.08 * sin(t * 20) * (t > s4))
 
 
 def dans_(c, t, D, T):

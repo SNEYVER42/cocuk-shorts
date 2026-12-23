@@ -44,9 +44,9 @@ def adim(c, t, D, T):
     m.cayir(c, t, 1.0 + .03 * gecis(t, 0, D))
     g = max(B.ses("cimen", T) * 1.4, .7 * (s3 + .2 < t < B.son("s03") + .3))
     x = ara(150, 330, gecis(t, 0, .4))
-    oyna(B, c, t, T, "pitir", [(0, dict(x=x, y=1660, bak=(.6, .5))), (s1 + .1, dict(poz="sasir", duygu="saskin", kasa=.8, bak=(.3, .9)))])
+    oyna(B, c, t, T, "pitir", [(0, dict(x=x, y=1640, bak=(.6, .5))), (s1 + .1, dict(poz="sasir", duygu="saskin", kasa=.8, bak=(.3, .9)))])
     oyna(B, c, t, T, "mavi", [(0, dict(x=780, y=1680, bak=(-.5, .5))), (s3 - .15, dict(poz="kork", bak=(0, .9), duygu="saskin", kasa=.9, zip=20))], faz=1)
-    cimen(c, t, 1800, min(1, g))
+    cimen(c, t, 1820, min(1, g), 6, 1.75)
     baslik(c, t, "Çimenler neden", "GÜLÜYOR?")
 
 
@@ -56,7 +56,7 @@ def dur(c, t, D, T):
     g = min(1, .8 * (t < .7) + .8 * (t > B.son("s04")))
     oyna(B, c, t, T, "pitir", [(0, dict(x=300, y=1640, b=1.05, poz="bel", bak=(0, .8), duygu="saskin")), (s4, dict(poz="sasir"))])
     oyna(B, c, t, T, "mavi", [(0, dict(x=770, y=1660, b=1.1, bak=(-.3, .8), duygu="saskin")), (s5 - .1, dict(poz="sus", bak=(-.6, .6), kasa=.8))], faz=1)
-    cimen(c, t, 1790, g)
+    cimen(c, t, 1820, g, 6, 1.75)
 
 
 def alt(c, t, D, T):
@@ -85,7 +85,7 @@ def alt(c, t, D, T):
         kat(c, lambda c: kutu(c, fx - 64, 1080, 128, 44, 12), "#e8505b", 4)
         for k in range(7):
             cizgi(c, [(fx - 52 + k * 17, 1080), (fx - 52 + k * 17, 1030)], 7, "#fdf6e6")
-    cimen(c, t, 770, g, 9, .9)
+    cimen(c, t, 775, g, 6, 1.6)
     oyna(B, c, t, T, "pitir", [(0, dict(x=170, y=1850, b=.8, bak=(.6, -.6), duygu="saskin", poz="sasir")), (s7 - .1, dict(poz="sevin", zip=24, duygu="gul"))])
     oyna(B, c, t, T, "mavi", [(0, dict(x=930, y=1860, b=.9, bak=(-.6, -.6), duygu="saskin")), (s7, dict(poz="tut", duygu="gul"))], faz=1)
 
@@ -95,7 +95,7 @@ def orgu(c, t, D, T):
     m.cayir(c, t + 6, 1.0)
     oyna(B, c, t, T, "mavi", [(0, dict(x=730, y=1640, b=1.1, bak=(-.2, .7))), (s - .1, dict(poz="tasi", kasa=.4, bak=(0, .5)))], faz=1)
     oyna(B, c, t, T, "pitir", [(0, dict(x=300, y=1630, bak=(.3, .7), poz="sag")), (.5, dict(poz="sevin", zip=20))])
-    cimen(c, t, 1810, .25 * (t < .5), 7, 1.25, orgu=t > .3)
+    cimen(c, t, 1850, .25 * (t < .5), 5, 2.0, orgu=t > .3)
     konfeti(c, t - .3, 540, 1500, 22, .9)
 
 
@@ -110,7 +110,7 @@ def dongu(c, t, D, T):
     for k in range(7):
         cizgi(c, [(fx - 30, 1334 + k * 20), (fx - 78, 1334 + k * 20)], 7, "#fdf6e6")
     oyna(B, c, t, T, "pitir", [(0, dict(x=220, y=1700, bak=(.8, -.1))), (s10 - .1, dict(poz="sasir", duygu="saskin", kasa=.7))])
-    cimen(c, t, 1830, .0, 9, .9)
+    cimen(c, t, 1850, .0, 6, 1.5)
 
 
 ISLER = {"adim": adim, "dur": dur, "alt": alt, "orgu": orgu, "dongu": dongu}

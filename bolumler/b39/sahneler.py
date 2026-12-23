@@ -31,7 +31,7 @@ def gec(c, t, D, T):
     kay = (520 * t) % 118
     for i in range(12):
         j = i + int(520 * t / 118)
-        halka(c, t, 1240 - i * 118 + kay - 118, 1330, 600 - j if False else (i - int(520 * t / 118)) % 6, 1.0)
+        halka(c, t, 1240 - i * 118 + kay - 118, 1215, 600 - j if False else (i - int(520 * t / 118)) % 6, 1.0)
     say = int(t * 4)
     oyna(B, c, t, T, "pitir", [(0, dict(x=290, y=1770, bak=(.8 * sin(t * 5), -.7))), (s1 - .1, dict(poz="sasir", duygu="saskin", kasa=.8))], bas=.1 * sin(t * 5))
     oyna(B, c, t, T, "mavi", [(0, dict(x=760, y=1790, b=1.05, bak=(.8 * sin(t * 6), -.7), duygu="saskin")), (s2 - .1, dict(poz="kork", kasa=.9))], faz=1, bas=.12 * sin(t * 6))
@@ -71,7 +71,7 @@ def kovala(c, t, D, T):
     ar = .395 if t < P else .40
     def yer(i):
         a = -a0 + i * ar
-        return 540 + 330 * cos(a), 1080 + 270 * sin(a)
+        return 540 + 330 * cos(a), 880 + 260 * sin(a)
     for i in range(N - 1, 0, -1):
         x, y = yer(i)
         halka(c, t if t < P else P, x, y, i, .82)

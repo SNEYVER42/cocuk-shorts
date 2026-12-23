@@ -124,7 +124,7 @@ def dongu(c, t, D, T):
     dalga(c, t, P, 830, 1440)
     baloncuk(c, 1000, 1340, 230, t, .5 * gecis(t, P, P + .3))
     oyna(B, c, t, T, "pitir", [(0, dict(x=140, y=1810, b=.85, bak=(.8, -.4))), (P + .2, dict(poz="sasir", kasa=.4))])
-    oyna(B, c, t, T, "mavi", [(0, dict(x=420, y=1850, b=.9, bak=(.6, -.5))), (P + .2, dict(poz="tut"))], faz=1)
+    oyna(B, c, t, T, "mavi", [(0, dict(x=860, y=1850, b=.9, bak=(-.6, -.5))), (P + .2, dict(poz="tut"))], faz=1)
 
 
 ISLER = {"carp": carp, "parla": parla, "defne": defne_, "pit": pit, "dongu": dongu}
