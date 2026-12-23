@@ -16,4 +16,5 @@
 - Yeni bölüm yolu: bolumler/bXX/ses.json (ElevenLabs adresleri) push -> ses.yml ölçer (olcum.json + ses/) -> bolumler/bXX/sahneler.py ve ses_kur.py (b01'den kopyala, sahneleri yaz) -> `python motor/render.py bolumler/bXX kare 0 40` ile kare kontrolü -> render.yml'yi bolum ve dosya girdisiyle elle başlat -> final/.
 - Müzik ve efektler ses_kur.py içinde kodla üretilir.
 - Koca Çınar'ın sesi geçici: Gappu ka Bhai, kullanıcı onaylamadı. Lila'nın kuklası henüz çizilmedi.
-- Sırada: kullanıcının B01 yorumu, sonra yükleme metni ve 2. bölüm senaryosu.
+- B02–B21 taslağı ve yapay zekâ denetim promptu: senaryo/b02-b21-yz-denetim.txt (ONAY YOK, üretim yok). Kullanıcı diğer yapay zekâlara soracak.
+- Sırada: kullanıcının getireceği yapay zekâ cevapları -> son metin -> onay -> "başla"; ayrıca B01 v2 yorumu, Koca Çınar sesi, Lila adı.
