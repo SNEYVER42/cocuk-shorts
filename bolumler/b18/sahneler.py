@@ -15,7 +15,7 @@ B = Bolum(__file__, [
 TOPLAM, by = B.toplam, B.by
 
 
-def sub(c, t, T, x, y, b=1.0, r=0.0, bak=(.6, 0), duygu="saskin", kasa=.5):
+def sub(c, t, T, x, y, b=1.0, r=0.0, bak=(.6, 0), duygu="saskin", kasa=.5, mavi_icerde=True):
     """Denizaltı; yuvarlak camlarda Mavi (arka) ve Pıtır (ön)."""
     y += 14 * sin(t * 2.1)
     c.save()
@@ -28,7 +28,8 @@ def sub(c, t, T, x, y, b=1.0, r=0.0, bak=(.6, 0), duygu="saskin", kasa=.5):
         c.set_source_rgba(*renk("#bfe9ee"))
         c.fill_preserve()
         c.clip()
-        oyna(B, c, t, T, kim, [(0, dict(x=px, y=250 if kim == "mavi" else 300, b=.86 if kim == "mavi" else .82, bak=bak, duygu=duygu, kasa=kasa))], golge=False, faz=1 if kim == "mavi" else 0, k=1.2)
+        if kim == "pitir" or mavi_icerde:
+            oyna(B, c, t, T, kim, [(0, dict(x=px, y=250 if kim == "mavi" else 318, b=.86 if kim == "mavi" else .64, bak=bak, duygu=duygu, kasa=kasa))], golge=False, faz=1 if kim == "mavi" else 0, k=1.2)
         c.restore()
     e.denizalti(k=1.6).koy(c)
     c.save()  # pervane
@@ -107,7 +108,7 @@ def kuyruk(c, t, D, T):
     m.deniz(c, t, 1.0)
     koyu(c, .20)
     c.save()
-    c.translate(780, 1120)
+    c.translate(850, 960)
     c.rotate(.2 * sin(t * 5))
     kat(c, lambda c: yol(c, [(-60, 0), (60, -130), (190, -190), (130, 0), (190, 190), (60, 130)]), "#7a5bb0", 7)
     kat(c, lambda c: elips(c, -50, 0, 120, 84), "#8f6fc6", 6)
@@ -139,7 +140,7 @@ def gosteri(c, t, D, T):
     fener_(c, t, T, 540, 790, 1.15, bak=(0, .3))
     for i, x in enumerate((180, 900)):
         e.mercan(("#f0746a", "#c88ad0")[i], i, k=1.6).koy(c, x, 1330, .12 * sin(t * 6 + i), 1.05)
-    sub(c, t, T, 420, 1590, .95, bak=(.2, -.9), duygu="gul", kasa=.2)
+    sub(c, t, T, 420, 1590, .95, bak=(.2, -.9), duygu="gul", kasa=.2, mavi_icerde=t < s7 - .15)
     if t > s7 - .15:  # Mavi de dışarı çıkıp dans eder (kağıt dalgıç başlığıyla)
         q = yay(t - s7 + .15, 9, 6)
         x, y = 890, ara(1900, 1770, q)

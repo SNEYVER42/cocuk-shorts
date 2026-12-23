@@ -19,21 +19,18 @@ TOPLAM, by = B.toplam, B.by
 
 def orgu(c, pts, kal=70):
     """Çizgili uzun atkı."""
-    cizgi(c, [(x, y + 7) for x, y in pts], kal, "#8f2320")
-    cizgi(c, pts, kal, "#e8504a")
-    c.save()
-    c.set_dash([34, 58])
-    c.set_line_cap(0)
-    c.move_to(*pts[0])
-    if len(pts) == 3:
+    def hat(dy=0):
         (x0, y0), (x1, y1), (x2, y2) = pts
-        c.curve_to(ara(x0, x1, .67), ara(y0, y1, .67), ara(x2, x1, .67), ara(y2, y1, .67), x2, y2)
-    else:
-        for p in pts[1:]:
-            c.line_to(*p)
-    c.set_line_width(kal - 14)
-    c.set_source_rgba(*renk("#fdf6e6"))
-    c.stroke()
+        c.move_to(x0, y0 + dy)
+        c.curve_to(ara(x0, x1, .67), ara(y0, y1, .67) + dy, ara(x2, x1, .67), ara(y2, y1, .67) + dy, x2, y2 + dy)
+    c.save()
+    c.set_line_cap(0)
+    for r, q, dy, cizik in (("#8f2320", kal, 8, ()), ("#e8504a", kal, 0, ()), ("#fdf6e6", kal, 0, (30, 52))):
+        hat(dy)
+        c.set_dash(cizik)
+        c.set_line_width(q)
+        c.set_source_rgba(*renk(r))
+        c.stroke()
     c.restore()
 
 

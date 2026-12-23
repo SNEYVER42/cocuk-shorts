@@ -12,10 +12,10 @@ from sahne import Bolum, kam, kirp, yer_golge, zipla  # noqa: E402
 B = Bolum(__file__, [
     ("yuru", 2.0, [("s01", .25)]),
     ("don", .35, [("s02", .75)]),
-    ("ruzgar", 1.80, [(None, 0)]),
+    ("ruzgar", .15, [("a1", .10), ("a2", .10), ("a3", .15)]),
     ("yuvar", .55, [("s03", .95)]),
     ("meydan", .95, [("s04", .12), ("s05", .22), ("s06", .30)]),
-    ("dagit", 2.0, [(None, 0)]),
+    ("dagit", .75, [("a4", .60)]),
     ("dongu", 1.25, [("s01'", .55)]),
 ])
 TOPLAM, by, ses = B.toplam, B.by, B.ses
@@ -169,12 +169,12 @@ def ruzgar(c, t, D, T):
             if i % 3 == 0:
                 c.curve_to(x + 440, y - 20, x + 430, y - 84, x + 376, y - 66)
             c.stroke()
-        n = 4 + 6 * sinir((t - .12) / 1.35)
+        n = 4 + 6 * sinir((t - by("a2")) / (D - by("a2") - .5))
         ucan(c, t, 14, 260, 1300)
         yer_golge(c, 500, 1602, 180)
-        yuklu_mavi(c, 500, 1600, 1.2, n, t, sal=.10, egim=.07 * gecis(t, .1, .5) + .02 * math.sin(t * 24), bas=.10, duygu="saskin", agiz=.45, bak=(.6, -.6), kasa=.95, kol1=1.3 + .3 * math.sin(t * 25), kol2=-1.8 + .3 * math.sin(t * 25), k=1.2, titre=3 * math.sin(t * 40))
+        yuklu_mavi(c, 500, 1600, 1.2, n, t, sal=.10, egim=.07 * gecis(t, .1, .5) + .02 * math.sin(t * 24), bas=.10, duygu="saskin", agiz=ses("mavi", T), bak=(.6, -.6), kasa=.95, kol1=1.3 + .3 * math.sin(t * 25), kol2=-1.8 + .3 * math.sin(t * 25), k=1.2, titre=3 * math.sin(t * 40))
         yer_golge(c, 900, 1722, 130)
-        pitir(c, 905, 1720, .86, egim=.10, bas=.10, duygu="saskin", agiz=.3, bak=(-.8, -.3), kasa=.8, kol1=(2.4, -.9), kol2=(-1.2, -.4), kuyruk=-.8 + .2 * math.sin(t * 25), kirp=0)
+        pitir(c, 905, 1720, .86, egim=.10, bas=.10, duygu="saskin", agiz=ses("pitir", T), bak=(-.8, -.3), kasa=.8, kol1=(2.4, -.9), kol2=(-1.2, -.4), kuyruk=-.8 + .2 * math.sin(t * 25), kirp=0)
 
 
 # ---------------- 4: dev yumak yuvarlanır ----------------
@@ -290,7 +290,7 @@ def dagit(c, t, D, T):
         yer_golge(c, 540, 1500, ara(340, 190, q), 40, .3)
         gurur = gecis(t, .7, .95)
         zp = zipla(t, .85, 2, .32, 60)
-        mavi(c, 540, 1490, ara(1.12, 1.3, q), k=1.35, bas=.05 * math.sin(t * 8), duygu="gul", agiz=.35 * gurur, bak=(0, -.2), kol1=ara(2.0, .95, gurur), kol2=ara(-2.0, -.95, gurur), kirp=1.05 * (1.0 < t < 1.55), zip=zp)
+        mavi(c, 540, 1490, ara(1.12, 1.3, q), k=1.35, bas=.05 * math.sin(t * 8), duygu="gul", agiz=max(ses("mavi", T), .25 * (t > B.son("a4"))), bak=(0, -.2), kol1=ara(2.0, .95, gurur), kol2=ara(-2.0, -.95, gurur), kirp=1.05 * (B.son("a4") - .1 < t < B.son("a4") + .4), zip=zp)
         # eşyalar sahiplerine uçar
         HEDEF = dict(atki=(170, 1440), sapka=(905, 1395), ucurtma=(1010, 1180), kurdele=(90, 1210), semsiye=(330, 1290), corap=(1000, 1330), balon=(150, 1050), mektup=(830, 1240), yaprak=(600, 420))
         for i, (ad, a, m, r, b) in enumerate(SIRT):

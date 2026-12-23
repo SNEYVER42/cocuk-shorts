@@ -18,11 +18,14 @@ TOPLAM, by = B.toplam, B.by
 def sakli(c, t, x=700, y=1230, b=1.0, hop=0.0, goz_=(0, 0), agiz=0.0, sars=0.0):
     """Saklandığını sanan dev: sırtındaki orman ve gözleri tepenin ardından görünür."""
     c.save()
-    c.translate(x + sars, y - hop)
-    c.scale(b, b)
-    for i, (xx, yy, bb, g) in enumerate(((-250, -150, .50, 0), (-130, -240, .62, 1), (40, -290, .60, 0), (190, -240, .62, 2), (310, -140, .52, 0))):
-        (d.cam(i + 1, ("#2f6a4a", "#3f8055", "#5a9a60"), k=.95) if g == 0 else d.agac(i + 1, m.GUZ[g - 1], k=.9)).koy(c, xx, yy + 40, .02 * sin(t * 2 + i) + sars * .004, bb)
-    d.orman_sirti(k=1.4).koy(c, 30, 60, 0, 1.0, 1.0)
+    c.translate(x + sars, y - hop + 110)
+    c.scale(.95 * b, .95 * b)
+
+    def sirt(c):
+        for i, (xx, yy, bb, g) in enumerate(((-330, -170, .50, 0), (-245, -240, .62, 1), (-60, -300, .55, 0), (90, -310, .64, 2), (220, -250, .66, 2), (330, -170, .52, 0))):
+            (d.cam(i + 1, ("#2f6a4a", "#3f8055", "#5a9a60"), k=.95) if g == 0 else d.agac(i + 1, m.GUZ[g - 1], k=.9)).koy(c, xx, yy, .02 * sin(t * 2 + i) + sars * .004, bb)
+        d.orman_sirti(k=1.4).koy(c, 0, 18, 0, 1.06, 1.08)
+    cinar_govde(c, sirt, 0, 0, 1.4)
     c.restore()
     c.save()
     c.translate(x - 330 * b + sars, y - 40 * b - hop)
@@ -39,8 +42,8 @@ def ara_(c, t, D, T):
     m.cam(c, t, 1.0 + .03 * gecis(t, 0, D))
     sakli(c, t, 720, 1190, 1.0, goz_=(-.3, .6))
     tepe_on(c)
-    oyna(B, c, t, T, "pitir", [(0, dict(x=310, y=1690, poz=((2.2, 1.5), (-2.2, -1.5)), goz=1.05, bas=.12)), (s1 + .9, dict(poz="sevin", goz=0, bas=0, bak=(.3, -.2))), (s3 - .1, dict(poz="sus", bak=(.8, 0)))])
-    oyna(B, c, t, T, "mavi", [(0, dict(x=690, y=1740, bak=(-.6, 0))), (s2 - .1, dict(poz="yukari", bak=(.3, -.9), duygu="saskin", kasa=.7)), (s3 + .3, dict(poz="sus", bak=(-.8, -.2)))], faz=1)
+    oyna(B, c, t, T, "pitir", [(0, dict(x=840, y=1700, poz=((2.2, 1.5), (-2.2, -1.5)), goz=1.05, bas=.12)), (s1 + .9, dict(poz="sevin", goz=0, bas=0, bak=(-.3, -.2))), (s3 - .1, dict(poz="sus", bak=(-.8, 0)))])
+    oyna(B, c, t, T, "mavi", [(0, dict(x=470, y=1750, bak=(.6, 0))), (s2 - .1, dict(poz="yukari_sol", bak=(-.4, -.9), duygu="saskin", kasa=.7)), (s3 + .3, dict(poz="sus", bak=(.8, -.2)))], faz=1)
     baslik(c, t, "Bir dev", "SAKLANABİLİR Mİ?", b2=98, y=280)
 
 
@@ -57,8 +60,8 @@ def nerede(c, t, D, T):
         u = (t - s5) * 1.1 - i * .05
         if 0 < u < 1.2:
             d.yaprak(m.GUZ[i % 3][0], tur=i % 2).koy(c, 200 + (i * 173) % 800, 760 + 700 * u, u * 6 + i, 1.2)
-    oyna(B, c, t, T, "pitir", [(0, dict(x=290, y=1700, poz=((.3, .3), (-1.9, -1.6)), bak=(-.8, -.2))), (s6, dict(poz="sasir", titre=3))])
-    oyna(B, c, t, T, "mavi", [(0, dict(x=760, y=1740, bak=(-.7, .0), poz="bel")), (s5, dict(duygu="saskin", kasa=.5)), (s6 - .1, dict(poz="kork", titre=5, kasa=.9))], faz=1)
+    oyna(B, c, t, T, "pitir", [(0, dict(x=840, y=1700, poz=((.3, .3), (-1.9, -1.6)), bak=(.8, -.2))), (s6, dict(poz="sasir", titre=3))])
+    oyna(B, c, t, T, "mavi", [(0, dict(x=470, y=1750, bak=(.7, .0), poz="bel")), (s5, dict(duygu="saskin", kasa=.5)), (s6 - .1, dict(poz="kork", titre=5, kasa=.9))], faz=1)
     c.restore()
 
 
@@ -96,10 +99,10 @@ def kurabiye(c, t, D, T):
 def sobe(c, t, D, T):
     s9, s10 = by("s09"), by("s10")
     m.boyama(c, t, 1.0)
-    cinar(B, c, t, T, 640, 1500, 1.0, don=.04 * sin(t * 4), bak=(-.2, .6), agiz=.5 * (t < s9 + .8) * abs(sin(t * 7)))
+    cinar(B, c, t, T, 760, 1420, .9, don=.04 * sin(t * 4), bak=(-.2, .6), agiz=.5 * (t < s9 + .8) * abs(sin(t * 7)))
     konfeti(c, t - s9 - .1, 560, 1050, 28, 1.1)
-    oyna(B, c, t, T, "pitir", [(0, dict(x=300, y=1800, poz="sag", bak=(.4, -.8))), (s9, dict(poz="sevin", zip=50)), (s10, dict(poz="dur", zip=0))])
-    oyna(B, c, t, T, "mavi", [(0, dict(x=830, y=1810, poz="sevin", zip=24, bak=(-.3, -.8))), (s10, dict(poz="dur", zip=0)), (s10 + .7, dict(poz="sasir", duygu="saskin", kasa=.6))], faz=1)
+    oyna(B, c, t, T, "pitir", [(0, dict(x=800, y=1820, b=.9, poz="sol", bak=(-.4, -.8))), (s9, dict(poz="sevin", zip=50)), (s10, dict(poz="dur", zip=0))])
+    oyna(B, c, t, T, "mavi", [(0, dict(x=400, y=1820, poz="sevin", zip=24, bak=(0, -.9))), (s10, dict(poz="dur", zip=0)), (s10 + .7, dict(poz="sasir", duygu="saskin", kasa=.6))], faz=1)
 
 
 def dongu(c, t, D, T):

@@ -18,10 +18,10 @@ e = B.son("s02")
 m.e(hisir(.7, 500, 5000), "don", e, .7)
 m.e(kayan(500, 900, .35), "don", e, .14)
 m.e(kayan(900, 500, .35), "don", e + .35, .14)
-for k in range(4):
-    m.e(hisir(.9, 250, 1800 + 300 * k), "ruzgar", k * .35, .7)
+for k in range(9):
+    m.e(hisir(1.1, 250, 1800 + 300 * (k % 4)), "ruzgar", k * .6, .55)
 for k in range(6):
-    m.e(boing(300 + 50 * k, 700 + 50 * k, .2), "ruzgar", .25 + k * .22, .28)
+    m.e(boing(300 + 50 * k, 700 + 50 * k, .2), "ruzgar", by("a2") + .15 + k * (B.sahneler[2][2] - B.sahneler[2][1] - by("a2") - .5) / 6, .28)
 for k in range(24):
     m.e(gum(.16, 90 + 20 * (k % 3)), "yuvar", k * .125, .28)
 m.e(kayan(900, 260, 2.6), "yuvar", .1, .10)

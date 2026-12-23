@@ -12,9 +12,9 @@ from sahne import Bolum, kam, kirp, siluet, yer_golge, zipla  # noqa: E402
 B = Bolum(__file__, [
     ("duvar", .85, [("s01", .50)]),
     ("sarilma", .55, [("s02", .55)]),
-    ("park", 1.45, [("s03", 1.05)]),
-    ("kus", 1.25, [("s04", .45)]),
-    ("oyun", 2.45, [("s05", .30)]),
+    ("park", .90, [("a1", .08), ("s03", .15), ("a2", .30)]),
+    ("kus", .30, [("a3", .30), ("s04", .45)]),
+    ("oyun", .12, [("a4", .95), ("s05", .30)]),
     ("kacis", .95, [("s06", .65)]),
 ])
 TOPLAM, by, ses = B.toplam, B.by, B.ses
@@ -141,6 +141,8 @@ def sarilma(c, t, D, T):
 # ---------------- 3: parkta kovalamaca ----------------
 def park(c, t, D, T):
     s = by("s03")
+    X = by("a2") - .20  # uçağa döndüğü an
+    N = round((X - .80) / .5) + .5  # kurbağanın sekiş sayısı
     with kam(c, 1.02, 540 + 30 * math.sin(t * .8), 960, .3):
         d.gok(("#5fa9d6", "#a9d4e4", "#ffe2b0"), boyali=.085).koy(c, 540, 960)
         d.gunes(boyali=.06).koy(c, 900, 400, t * .1, 1.0)
@@ -153,7 +155,7 @@ def park(c, t, D, T):
         d.kaydirak(k=1.3).koy(c, 560, 1330, 0, 1.25)
         # gölge: kaydıraktan iner, katlanır
         yer = 1530
-        F = [(.0, .62, "p"), (.62, .80, "kare"), (.80, 2.05, "kurbaga"), (2.05, 9, "ucak")]
+        F = [(.0, .62, "p"), (.62, .80, "kare"), (.80, X, "kurbaga"), (X, 99, "ucak")]
         ad = next(a for x0, x1, a in F if x0 <= t < x1)
         if ad == "p":
             u = yumusak(t / .55)
@@ -163,35 +165,35 @@ def park(c, t, D, T):
             u = (t - .62) / .18
             origami(c, "kare", 860, 1400, u * .8, .95, abs(math.cos(math.pi * u)))
         elif ad == "kurbaga":
-            u = (t - .80) / 1.25
-            h = abs(math.sin(math.pi * u * 2.5))
+            u = (t - .80) / (X - .80)
+            h = abs(math.sin(math.pi * u * N))
             x = ara(860, 610, u)
             yer_golge(c, x, yer, 110, 14, .16)
-            origami(c, "kurbaga", x, yer - 95 - 250 * h, .25 * math.cos(math.pi * u * 2.5) * (1 if u < .9 else 0), .92, sinir((t - .80) / .1) * (1 - gecis(t, 1.95, 2.05)))
+            origami(c, "kurbaga", x, yer - 95 - 250 * h, .25 * math.cos(math.pi * u * N) * (1 if u < .9 else 0), .92, sinir((t - .80) / .1) * (1 - gecis(t, X - .10, X)))
             for sx in (-1, 1):
                 elips(c, x + sx * 34, yer - 125 - 250 * h, 15, 17)
                 boya(c, "#fdfaf0")
                 elips(c, x + sx * 34 + 5, yer - 125 - 250 * h, 8, 9)
                 boya(c, "#2b2540")
         else:
-            u = sinir((t - 2.05) / (D - 2.05))
+            u = sinir((t - X) / (D - X))
             a = u * 1.15
             x = 610 + 560 * a - 200 * math.sin(a * math.pi * 2) * .8
             y = 1360 - 620 * a - 170 * math.sin(a * math.pi * 1.6)
             dx, dy = 560 - 200 * .8 * 2 * math.pi * math.cos(a * 2 * math.pi), -620 - 170 * 1.6 * math.pi * math.cos(a * math.pi * 1.6)
-            origami(c, "ucak", x, y, math.atan2(dy, max(120, dx)) * .8, ara(1.0, .8, u), sinir((t - 2.05) / .1))
+            origami(c, "ucak", x, y, math.atan2(dy, max(120, dx)) * .8, ara(1.0, .8, u), sinir((t - X) / .1))
         # Pıtır peşinde
-        kx = ara(-140, 215, gecis(t, .1, .9)) + 130 * gecis(t, 2.1, D)
+        kx = ara(-140, 215, gecis(t, .1, .9)) + 130 * gecis(t, X + .05, D)
         kos = math.sin(t * 17) * .6 * (1 - .4 * gecis(t, s, s + .2))
-        zp = 12 * abs(math.sin(t * 17)) + zipla(t, s + .15, 1, .5, 130) + zipla(t, 2.35, 1, .55, 150)
+        zp = 12 * abs(math.sin(t * 17)) + zipla(t, s + .15, 1, .5, 130) + zipla(t, X + .30, 1, .55, 150)
         yer_golge(c, kx, 1622, 130)
-        pitir(c, kx, 1620, 1.0, bas=.06 + .03 * math.sin(t * 12), agiz=ses("pitir", T), duygu="saskin" if t < s else "gul", bak=(.8, ara(.1, -.8, gecis(t, 2.0, 2.4))), kasa=.7, egim=.10, kol1=(-1.2 - .3 * math.sin(t * 12), -.4), kol2=(-1.7 - .5 * gecis(t, 2.1, 2.4), -.3),
+        pitir(c, kx, 1620, 1.0, bas=.06 + .03 * math.sin(t * 12), agiz=ses("pitir", T), duygu="saskin" if t < s else "gul", bak=(.8, ara(.1, -.8, gecis(t, X - .05, X + .35))), kasa=.7, egim=.10, kol1=(-1.2 - .3 * math.sin(t * 12), -.4), kol2=(-1.7 - .5 * gecis(t, X + .05, X + .35), -.3),
               bacak=(kos, -kos), kuyruk=.25 * math.sin(t * 14), zip=zp, kirp=kirp(t, 1.3))
         mx = ara(1250, 965, gecis(t, .9, 1.6))
         mk = math.sin(t * 15) * .5 * (1 - gecis(t, 1.5, 1.7))
         if mx < 1230:
             yer_golge(c, mx, 1702, 110)
-            mavi(c, mx, 1700, .92, bas=-.06, bak=(-.8, ara(-.1, -.8, gecis(t, 2.0, 2.4))), duygu="saskin", kasa=.7, kol1=1.5, kol2=-.8, bacak=(mk, -mk), kirp=kirp(t, .4), zip=zipla(t, 2.3, 2, .3, 26))
+            mavi(c, mx, 1700, .92, bas=-.06, bak=(-.8, ara(-.1, -.8, gecis(t, X - .05, X + .35))), duygu="saskin", kasa=.7, agiz=ses("mavi", T), kol1=1.5, kol2=-.8, bacak=(mk, -mk), kirp=kirp(t, .4), zip=zipla(t, X + .10, 2, .3, 26))
     for i, x in enumerate((30, 420, 760, 1060)):
         d.cali(i + 2, ("#4c8544", "#67a653"), boyali=.1, cicek=("#fdf6e6", "#f7c548", "#e8505b", "#b58ad6")[i], k=1.2).koy(c, x, 1990, .02 * math.sin(t * 2 + i), 1.15)
 
@@ -274,7 +276,7 @@ def oyun(c, t, D, T):
             c.restore()
         else:
             siluet(c, lambda c: elips(c, 300, 1622, 190, 26) or boya(c, "#000000"), al=.45)
-        pitir(c, px, 1610, 1.0, zip=zp, bas=bs, egim=eg, kol1=k1 if t < s else (.4, .3), kol2=k2 if t < s else (-.6, -.5), agiz=.3 * (t < 1.75), bak=(.8, 0) if t > .3 else (.4, 0), kirp=kirp(t, 1.0), kuyruk=.25 * math.sin(t * 12))
+        pitir(c, px, 1610, 1.0, zip=zp, bas=bs, egim=eg, kol1=k1 if t < s else (.4, .3), kol2=k2 if t < s else (-.6, -.5), agiz=max(ses("pitir", T), .3 * (t < .1)), bak=(.8, 0) if t > .3 else (.4, 0), kirp=kirp(t, 1.0), kuyruk=.25 * math.sin(t * 12))
         kon = gecis(t, s - .1, s + .15)
         siluet(c, lambda c: elips(c, 925, 1692, 165, 24) or boya(c, "#000000"), al=.45)
         el = math.sin(t * 14) * .25

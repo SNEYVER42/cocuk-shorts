@@ -57,7 +57,7 @@ def son(c, t, D, T):
     oyna(B, c, t, T, "mavi", [(0, dict(x=790, y=1710, bak=(-.6, 0))), (K, dict(poz="kork", duygu="saskin", kasa=.8)), (s2 - .2, dict(poz="sasir", bak=(0, .1)))], faz=1)
     p = gecis(t, s2 - .3, s2 - .05)
     if p:  # burnun üstünde ışık
-        isik(c, 790, 1402, 250 * p, "#ffe37a", .95 * p)
+        isik(c, 790, 1402, 130 * p, "#ffe37a", .55 * p)
         bocek_(c, t, T, 805, 1395, .5 * p)
     baslik(c, t, "Fener sönünce", "NE OLDU?")
 
@@ -73,7 +73,7 @@ def tek(c, t, D, T):
         q = gecis(t, s4 - .2 + .05 * i, s4 + .3 + .05 * i)
         if q:
             a = i * 2.4
-            bocek_(c, t + i, T, ara(540 + cos(a) * 1000, 90 + (i * 233) % 920, q), ara(500 + sin(a) * 900, 330 + (i * 171) % 620, q), .42 + .08 * (i % 3), yon=1 if i % 2 else -1)
+            bocek_(c, t + i, T, ara(540 + cos(a) * 1000, 90 + (i * 397) % 920, q), ara(500 + sin(a) * 900, 330 + (i * 251) % 620, q), .42 + .08 * (i % 3), yon=1 if i % 2 else -1)
 
 
 def halka(n, f):
@@ -138,7 +138,7 @@ def ev(c, t, D, T):
         e.kagit_ev(yan > .3 + .2 * i, k=2).koy(c, x, 1560, 0, b * yay(t - .1 * i - .05, 9, 6) + .001)
     for i in range(12):
         q = gecis(t, P + .04 * i, P + .5 + .04 * i)
-        x0, y0 = 90 + (i * 233) % 920, 330 + (i * 171) % 600
+        x0, y0 = 90 + (i * 397) % 920, 330 + (i * 251) % 600
         if q < 1:
             bocek_(c, t + i, T, ara(x0, (350, 560, 770)[i % 3], q), ara(y0, 1470, q), .45 * (1 - .6 * q), yon=1 if i % 2 else -1)
     oyna(B, c, t, T, "pitir", [(0, dict(x=170, y=1800, poz="sag", bak=(.8, -.5))), (P, dict(poz="sevin"))])

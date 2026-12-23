@@ -69,9 +69,9 @@ def horla(c, t, D, T):
         d.yaprak(("#c2643a", "#e6c25a", "#8a9a4e")[i % 3], tur=i % 2).koy(c, 560 + sin(a) * r, 1180 + cos(a) * r * .55, t * 5 + i, 1.1, al=max(0, g))
     oyna(B, c, t, T, "pitir", [(0, dict(x=270, y=1690, poz="sasir", duygu="saskin", bak=(.5, -.7), kasa=.8, egim=0))], bas=-.06 * g)
     oyna(B, c, t, T, "mavi", [(0, dict(x=800, y=1710, duygu="saskin", bak=(-.4, -.7), kasa=.8, poz="kork")), (s2 - .15, dict(poz="sus", bak=(-.8, 0)))], faz=1)
-    if t < .95 or t > 2.0:
+    if t > 2.4:
         horr(c, t, 540, 470)
-    baslik(c, t, "Koca dağ neden", "HORLUYOR?", bitis=.02) if False else None
+    baslik(c, t, "Koca dağ neden", "HORLUYOR?")
 
 
 def cek(c, t, D, T):
@@ -79,11 +79,11 @@ def cek(c, t, D, T):
     g = soluk(t + .95)
     kay = -110 * g
     m.cam(c, t, 1.0, egim=-.06 * g)
-    dag_(c, t + .95, 860, 1330, 1.1)
-    yel(c, t + .95, 860, 1230, 1)
-    d.tepe(12, "#5f8a56", w=2600, ot="#48734f", dalga=30).koy(c, 640, 1360)
-    px = 330 - kay * .9
-    oyna(B, c, t, T, "pitir", [(0, dict(x=px, y=1700, poz="kork", duygu="saskin", bak=(.8, -.2), kasa=.9, egim=-.12 * g))])
+    dag_(c, t + .95, 830, 1200, 1.1)
+    yel(c, t + .95, 830, 1100, 1)
+    d.tepe(12, "#5f8a56", w=2600, ot="#48734f", dalga=30).koy(c, 640, 1230)
+    px = 800 - kay * .9
+    oyna(B, c, t, T, "pitir", [(0, dict(x=px, y=1790, b=.85, poz="kork", duygu="saskin", bak=(.2, -.8), kasa=.9, egim=-.12 * g))])
     # Mavi dala tutunup bayrak gibi sallanır
     cizgi(c, [(-40, 1010), (120, 1000), (300, 1040)], 34, "#6b3f2a")
     d.yaprak("#4f8c49", 2).koy(c, 210, 990, .4, 1.6)
@@ -109,13 +109,13 @@ def kabuk(c, t, D, T):
         boya(c, ("#5c486c", "#544263")[i % 2])
     isik(c, 540, 1200, 620, "#ffe0b0", .45)
     d.tepe(12, "#7a6583", dalga=16).koy(c, 540, 1370)
-    kabukt(c, t, 600, 1560, 1.15)
+    kabukt(c, t, 660, 1560, 1.15)
+    oyna(B, c, t, T, "pitir", [(0, dict(x=150, y=1780, b=.9, bak=(.9, -.1), duygu="saskin", kasa=.6))])
     c.save()  # delikten çıkan kuyruk
-    c.translate(400, 1500)
+    c.translate(470, 1520)
     c.rotate(.2 * sin(t * 4))
-    cizgi(c, [(20, -40), (-40, -10), (-90, -40), (-120, 0)], 15, "#d99a9a")
+    cizgi(c, [(30, -30), (-60, 10), (-130, -50), (-170, 20)], 22, "#e8a0a8")
     c.restore()
-    oyna(B, c, t, T, "pitir", [(0, dict(x=170, y=1740, poz="sag", bak=(.8, -.2), duygu="saskin", kasa=.6))])
     oyna(B, c, t, T, "mavi", [(0, dict(x=920, y=1760, bak=(-.8, -.3), duygu="saskin", poz="sus")), (s6 - .1, dict(poz="sasir", kasa=.7, duygu="gul"))], faz=1)
 
 

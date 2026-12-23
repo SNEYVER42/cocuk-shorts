@@ -66,9 +66,9 @@ def yaprak(c, t, D, T):
     P = s + 1.0
     m.kar(c, t + 6, 1.0)
     u = yumusak(sinir((t - P) / .6))
-    oyna(B, c, t, T, "pitir", [(0, dict(x=430, y=1700, b=1.15, poz="tasi", bak=(.3, -1)))])
-    yap(c, 440, 1160 + 14 * zipla(t, P + .55, 1, .3, 1), 1.15, .02 * sin(t * 2))
-    tane(c, t, T, ara(720, 440, u), ara(620, 1060, u) + 10 * sin(t * 4) * (1 - u), 1.1, "saskin" if t < P + .3 else "gul", bak=(-.5, .7))
+    oyna(B, c, t, T, "pitir", [(0, dict(x=430, y=1790, b=.95, poz="tasi", bak=(.3, -1)))])
+    yap(c, 440, 1075 + 14 * zipla(t, P + .55, 1, .3, 1), 1.15, .02 * sin(t * 2))
+    tane(c, t, T, ara(720, 440, u), ara(620, 975, u) + 10 * sin(t * 4) * (1 - u), 1.1, "saskin" if t < P + .3 else "gul", bak=(-.5, .7))
     oyna(B, c, t, T, "mavi", [(0, dict(x=870, y=1760, bak=(-.5, -1))), (P, dict(poz="sol"))], faz=1)
 
 
@@ -86,7 +86,7 @@ def damla(c, t, D, T):
         e.damla(k=3).koy(c, x, y, 0, 2.3 * er)
         yuz(c, x, y + 10, .55, 0, (.3, .3), 0, "gul", "#5fa9d6", ara=24, q=15, yanak=None, asagi=28, g=26)
     oyna(B, c, t, T, "mavi", [(0, dict(x=290, y=1760, bak=(.5, -1), duygu="saskin")), (s - .1, dict(poz="yukari", kasa=.5, duygu="gul"))], faz=1)
-    oyna(B, c, t, T, "pitir", [(0, dict(x=620, y=1830, b=.95, bak=(.2, -1))), (1.2, dict(bak=(.8, -.4)))])
+    oyna(B, c, t, T, "pitir", [(0, dict(x=620, y=1830, b=.95, poz="tasi", bak=(.2, -1))), (1.2, dict(poz="dur", bak=(.8, -.4)))])
 
 
 def cicek(c, t, D, T):
@@ -108,8 +108,8 @@ def dongu(c, t, D, T):
     dur = gecis(t, s1 - .1, s1 + .15)
     for i in range(15):
         y0 = -200 - (i * 211) % 900
-        y = min(y0 + 760 * t, 330 + (i * 137) % 720)
-        x = 90 + (i * 263) % 920
+        y = min(y0 + 760 * t, 330 + (i * 251) % 720)
+        x = 90 + (i * 397) % 920
         tane(c, t + i, T, x, y + 8 * sin(t * 8 + i), .62 + .12 * (i % 3), "saskin", bak=(0, .8), r=.2 * sin(t * 5 + i), ses=dur > 0)
     oyna(B, c, t, T, "mavi", [(0, dict(x=780, y=1720, bak=(-.2, -1))), (s9 - .2, dict(poz="kork", duygu="saskin", kasa=.9))], faz=1)
     oyna(B, c, t, T, "pitir", [(0, dict(x=290, y=1690, bak=(.2, -1))), (s9, dict(poz="tasi", duygu="saskin", kasa=.8))])

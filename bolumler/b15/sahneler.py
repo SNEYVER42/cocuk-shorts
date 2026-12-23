@@ -47,7 +47,7 @@ def kayip(c, t, D, T):
 
 def kovala(c, t, D, T):
     s4, s5 = by("s04"), by("s05")
-    m.boyama(c, t, 1.0, kay=260 * t)
+    m.boyama(c, t, 1.0, kay=170 * t)
     serit(c, ara(520, 700, gecis(t, 0, D)), 760 + 90 * sin(t * 2.3), t, 460)
     oyna(B, c, t, T, "mavi", [(0, dict(x=590, y=1690, poz="yukari", bak=(.6, -1), zip=30, duygu="saskin")), (s5, dict(poz="sar_sag", egim=.08))], faz=1.3)
     oyna(B, c, t, T, "pitir", [(0, dict(x=250, y=1650, poz="sag", bak=(.8, -.7), zip=34)), (s5 - .1, dict(poz="sar_sag", egim=.10, zip=60, kasa=.4))])
@@ -93,13 +93,13 @@ def tamam(c, t, D, T):
     if q <= 0:
         serit(c, 340, 1400, t * .5, 330, 44)
     oyna(B, c, t, T, "defne", [(0, dict(x=290, y=1690, b=1.05, poz="sag", bak=(.7, -.1))), (P - .1, dict(poz="sevin", bak=(.3, -1)))])
-    oyna(B, c, t, T, "mavi", [(0, dict(x=850, y=1720, poz="sol", bak=(-.8, -.3))), (P, dict(poz="tasi", bak=(-.3, -1), zip=26))], faz=1)
-    oyna(B, c, t, T, "pitir", [(0, dict(x=580, y=1800, b=.95, bak=(0, -.8))), (s9 - .1, dict(poz="sevin", zip=44, bak=(0, -.9)))])
+    oyna(B, c, t, T, "mavi", [(0, dict(x=880, y=1720, poz="sol", bak=(-.8, -.3))), (P, dict(poz="tasi", bak=(-.3, -1), zip=26))], faz=1)
+    oyna(B, c, t, T, "pitir", [(0, dict(x=570, y=1820, b=.85, bak=(0, -.8))), (s9 - .1, dict(poz="sevin", zip=44, bak=(0, -.9)))])
 
 
 def dongu(c, t, D, T):
     s10, s11 = by("s10"), by("s11")
-    m.meydan(c, t, 1.0)
+    m.boyama(c, t, 1.0)
     dus = gecis(t, .25, .6)
     kusak(c, 540, 1000, .95, 1 if dus > 0 else -1)
     if 0 < dus:

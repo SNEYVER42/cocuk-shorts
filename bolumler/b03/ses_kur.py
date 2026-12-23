@@ -18,12 +18,13 @@ for k in range(6):
 m.e(hisir(.32), "sarilma", 0, .35)
 m.e(boing(200, 300, .3), "sarilma", .35, .25)
 m.e(kayan(1000, 350, .5), "park", .03, .28)
-for t in (.62, .72, .80, 1.95, 2.05):
+X = by("a2") - .20
+for t in (.62, .72, .80, X - .10, X):
     m.e(kagit(), "park", t, .8)
-for k in range(3):
+for k in range(round((X - .8) / .5)):
     m.e(boing(200, 460, .3), "park", .80 + k * .5, .35)
-m.e(hisir(.9, 500, 4000), "park", 2.1, .55)
-m.e(kayan(400, 1100, .8), "park", 2.1, .12)
+m.e(hisir(.9, 500, 4000), "park", X + .05, .55)
+m.e(kayan(400, 1100, .8), "park", X + .05, .12)
 for k in range(5):
     m.e(hisir(.10, 600, 3000), "kus", .08 + k * .17, .5)
 m.e(tel(84), "kus", .92, .35)

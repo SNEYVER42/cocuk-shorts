@@ -27,7 +27,7 @@ def yum(c, t, x, y, b, kos=1.0, egim=0.0):
 def kac(c, t, D, T):
     s1, s2 = by("s01"), by("s02")
     kay = 420 * t
-    m.cayir(c, t, 1.0, kay=(kay * .5) % 300)
+    m.cayir(c, t, 1.0, kay=kay * .3)
     yum(c, t, ara(560, 850, gecis(t, .1, D)), 1500, 1.15, egim=.10)
     oyna(B, c, t, T, "mavi", [(0, dict(x=470, y=1720, poz="sag", bak=(.9, -.4), zip=30, duygu="saskin", kasa=.7, egim=.06))], faz=1.4)
     oyna(B, c, t, T, "pitir", [(0, dict(x=180, y=1650, poz="sar_sag", bak=(.9, -.2), zip=30, egim=.08)), (s2 - .1, dict(poz="sag", x=230, kasa=.3))])

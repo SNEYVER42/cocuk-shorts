@@ -155,8 +155,8 @@ def isin(c, t, D, T):
 
 def dongu(c, t, D, T):
     s = by("s01'")
-    m.kar(c, t + 18, 1.0 + .10 * gecis(t, .2, D), 700, 1300)
-    with kam(c, 1.0 + .10 * gecis(t, .2, D), 700, 1300):
+    m.kar(c, t + 18, 1.0 + .10 * gecis(t, .2, D), 580, 1000)
+    with kam(c, 1.0 + .10 * gecis(t, .2, D), 580, 1000):
         kardan_(c, t, T, 330, 1640, 1.2, titre=0, atki=1, bak=(.8, .3), duygu="saskin", pembe=1, agiz=0)
         kardan_(c, t, T, 700, 1690, .75, titre=1.2 * gecis(t, s - .3, s), bak=(ara(0, .8, gecis(t, s, s + .3)), -.6), duygu="uzgun" if t > s - .3 else "gul", sapka=False)
         oyna(B, c, t, T, "mavi", [(0, dict(x=960, y=1790, bak=(-.8, -.1))), (s + .1, dict(poz="sasir", duygu="saskin", kasa=.9))], faz=1)

@@ -62,12 +62,12 @@ def kurba(c, t, D, T):
     ad = "kare" if t < P + .15 else "kurbaga"
     u = max(0, t - P - .3)
     h = 330 * abs(sin(u * 5.2)) if ad == "kurbaga" else 110 * abs(sin(t * 9))
-    x = 760 + 90 * sin(t * 1.7)
+    x = 850 + 50 * sin(t * 1.7)
     yer_golge(c, x, 1650, 150 - h * .2)
     kagit3(c, ad, x, 1540 - h, 1.15, .18 * cos(u * 5.2) * (u > 0), q)
     kos = 0
     oyna(B, c, t, T, "pitir", [(0, dict(x=220, y=1700, poz="sar_sag", bak=(.9, -.2), duygu="saskin", kasa=.5, zip=34, egim=.08)), (s - .1, dict(poz="sag", kasa=.8))], faz=kos)
-    oyna(B, c, t, T, "mavi", [(0, dict(x=430, y=1800, b=.9, poz="sag", bak=(.8, -.4), zip=30, duygu="saskin"))], faz=1.4)
+    oyna(B, c, t, T, "mavi", [(0, dict(x=450, y=1800, b=.9, poz="dur", bak=(.8, -.4), zip=30, duygu="saskin"))], faz=1.4)
     on_cali(c, t, boyali=.1)
 
 

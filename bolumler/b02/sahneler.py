@@ -13,11 +13,11 @@ from sahne import Bolum, kam, kirp, yer_golge, zipla  # noqa: E402
 
 B = Bolum(__file__, [
     ("tavan", .45, [("s01", .55), ("s02", .45)]),
-    ("cam", .70, [("s03", .75)]),
+    ("cam", .55, [("s03", .15), ("a1", .35)]),
     ("kitap", 1.15, [("s04", .25)]),
-    ("don", 1.25, [(None, 0)]),
-    ("minder", .95, [("s05", .25), ("s06", .55)]),
-    ("dongu", 2.6, [(None, 0)]),
+    ("don", .15, [("a2", .10)]),
+    ("minder", .08, [("a3", .30), ("s05", .25), ("s06", .55)]),
+    ("dongu", 1.25, [("a4", .75)]),
 ])
 TOPLAM, by, ses = B.toplam, B.by, B.ses
 TAVAN, ZEMIN = 430, 1400  # düz odada tavan ve zemin çizgisi
@@ -135,7 +135,7 @@ def cam(c, t, D, T):
             d.perde(980, "#4c79b4").koy(c, s * 520, -480, 0, -s * 1.2, 1.0)
         c.restore()
         yuk = gecis(t, .05, .4)
-        mavi(c, 270, ara(2200, 1900, yay(t, 9, 7)), 1.22, bas=-.12 + .03 * math.sin(t * 3), duygu="saskin", bak=(ara(-.4, .8, sinir(t / D)), -.7), kasa=.8, kol1=.5, kol2=-1.4, kirp=kirp(t, 2.2), agiz=.25 * (t < .7), k=1.25)
+        mavi(c, 270, ara(2200, 1900, yay(t, 9, 7)), 1.22, bas=-.12 + .03 * math.sin(t * 3), duygu="saskin", bak=(ara(-.4, .8, sinir(t / D)), -.7), kasa=.8, kol1=.5, kol2=-1.4, kirp=kirp(t, 2.2), agiz=ses("mavi", T), zip=zipla(t, by("a1"), 1, .3, 30), k=1.25)
         pitir(c, 790, ara(2300, 1960, yay(t - .08, 9, 7)), 1.18, bas=.08 + .05 * math.sin(t * 2.6), agiz=ses("pitir", T), bak=(ara(-.9, .3, sinir(t / D)), -.75), kasa=.5, kol1=(ara(.6, 2.2, gecis(t, s3 - .1, s3 + .2)), .5 * yuk),
               kol2=(ara(-.5, -2.3, gecis(t, s3 - .1, s3 + .2)), -.5), kirp=kirp(t, .9), kuyruk=.1 * math.sin(t * 7), zip=zipla(t, s3 + .3, 3, .28, 26), k=1.2)
 
@@ -232,13 +232,13 @@ def don(c, t, D, T):
     q = yumusak(sinir((t - .12) / .95))
     aci = math.pi * q + .10 * math.exp(-7 * max(0, t - 1.0)) * math.sin(max(0, t - 1.0) * 30)
     a, on = B.sahneler[0][1], B.sahneler[0][2]
-    defne_kitap(c, t, T, 0, lambda c: tavan(c, on - a - .05, on - a, a + 100), aci=aci, tut=.35 * math.sin(math.pi * q), agiz=0, bas=.18 * math.sin(math.pi * q), bak=(.6 * math.sin(2 * math.pi * q), .8), kirp=0)
+    defne_kitap(c, t, T, 0, lambda c: tavan(c, on - a - .05, on - a, T), aci=aci, tut=.35 * math.sin(math.pi * q), agiz=0, bas=.18 * math.sin(math.pi * q), bak=(.6 * math.sin(2 * math.pi * q), .8), kirp=0)
 
 
 # ---------------- 5: düz ev, minderler ----------------
 def minder(c, t, D, T):
     s5, s6 = by("s05"), by("s06")
-    P1, P2 = .42, .56
+    P1, P2 = 1.35, 1.52
     dus = lambda g: ara(-700, 0, sinir(t / g) ** 2)
     sar = sum(9 * math.exp(-8 * (t - p)) * math.sin((t - p) * 44) for p in (P1, P2) if t > p)
     with kam(c, 1.0 + .05 * gecis(t, .6, D), 540, 1040 + sar):
@@ -268,9 +268,9 @@ def dongu(c, t, D, T):
     cev = abs(math.cos(math.pi * q))
     a5, z5 = B.sahneler[4][1], B.sahneler[4][2]
     duz = q < .5
-    z = yumusak(sinir((t - 1.62) / (D - 1.70)))
+    z = yumusak(sinir((t - 2.95) / (D - 3.05)))
     saskin = gecis(t, 1.05, 1.2)
-    defne_kitap(c, t, T, z, (lambda c: minder(c, z5 - a5 - .02, z5 - a5, z5 + 100)) if duz else (lambda c: tavan(c, 0, 1, 200)), cevir=cev, bas=.08 * math.sin(math.pi * q) + .10 * saskin, agiz=.3 * saskin,
+    defne_kitap(c, t, T, z, (lambda c: minder(c, z5 - a5 - .02, z5 - a5, z5 + 100)) if duz else (lambda c: tavan(c, 0, 1, 200)), cevir=cev, bas=.08 * math.sin(math.pi * q) + .10 * saskin, agiz=max(ses("defne", T), .3 * saskin * (t < 1.25)),
                 duygu="saskin" if saskin > .5 else "gul", bak=(0, .85), kasa=.8 * saskin, kirp=kirp(t, 2.6))
 
 

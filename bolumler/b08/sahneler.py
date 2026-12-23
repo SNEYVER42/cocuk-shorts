@@ -42,8 +42,8 @@ def gel(c, t, D, T):
 def cek(c, t, D, T):
     s3, s4 = by("s03"), by("s04")
     hizli = gecis(t, s4 - .25, s4 + .1)
-    kay = 1500 * max(0, t - s4 + .2) * hizli
-    m.cam(c, t, 1.0, kay=kay % 460 if hizli else 0, egim=.05 * hizli)
+    kay = 330 * max(0, t - s4 + .2) * hizli
+    m.cam(c, t, 1.0, kay=kay, egim=.05 * hizli)
     ger = gecis(t, .1, .5)
     y = 1500 - 14 * abs(sin(t * 16)) * hizli
     ipl(c, [(640, y - 60), (880, ara(1500, y - 150, ger)), (1200, y - 240)], 14)
@@ -88,9 +88,9 @@ def ort(c, t, D, T):
         if q > .97:
             e.dugme(k=.8).koy(c, -300, -90, 0, .34 * yay(t - .9, 12, 7) + .001)
     c.save()
-    cinar(B, c, t, T, 640, 1560, .95, don=.05, bak=(-.2, -.3), goz=1.05 * gecis(t, s - .1, s + .15) * (1 - gecis(t, s + 1.6, s + 1.8)), ustu=None)
-    c.translate(640, 1560 - 278 * .95)
-    c.scale(.95, .95)
+    cinar(B, c, t, T, 730, 1540, .86, don=.05, bak=(-.2, -.3), goz=1.05 * gecis(t, s - .1, s + .15) * (1 - gecis(t, s + 1.6, s + 1.8)), ustu=None)
+    c.translate(730, 1540 - 278 * .86)
+    c.scale(.86, .86)
     ustu(c)
     for i, x in enumerate((-250, -60, 120, 270)):  # battaniyeden taşan ağaç tepeleri
         d.cam(i + 1, ("#2f6a4a", "#3f8055", "#5a9a60"), k=1).koy(c, x, -250 + abs(x) * .28, .02 * sin(t * 1.6 + i), .42)

@@ -48,7 +48,8 @@ def durum(t, kareler):
 
 def oyna(B, c, t, T, kim, kareler, k=None, golge=True, faz=0.0, ses=None, **ek):
     """Kuklayı çizer, durumunu döndürür. ek: kuklaya doğrudan gidenler (yarim, eller...)."""
-    o = durum(t, kareler)
+    temel = {a: ek.pop(a) for a in list(ek) if a in ILK}  # b=, bas= gibi sabitler ilk kareye işlenir
+    o = durum(t, [(kareler[0][0], {**temel, **kareler[0][1]}), *kareler[1:]])
     yur = sinir(abs(o["hiz"]) / 160)
     ad = math.sin(t * 13 + faz) * .5 * yur
     zp = o["zip"] * abs(math.sin(t * 9 + faz)) + 10 * abs(math.sin(t * 13 + faz)) * yur

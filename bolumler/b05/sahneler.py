@@ -51,29 +51,29 @@ def dur(c, t, D, T):
     x = ara(-200, 590, 1 - (1 - fren) ** 2)
     sars = 22 * math.exp(-7 * (t - .5)) * sin((t - .5) * 46) if t > .5 else 0
     m.ciftlik(c, t, 1.0 + .03 * gecis(t, .5, D))
-    ray(c, 1330)
-    duman(c, x + 320, 1130, t if t < .5 else .5, 1)
-    tren_(c, t, T, x, 1330, sars=sars, bak=(ara(.4, -.6, gecis(t, by("s03"), by("s03") + .2)), .5), kasa=.7)
+    ray(c, 1240)
+    duman(c, x + 320, 1040, t if t < .5 else .5, 1)
+    tren_(c, t, T, x, 1240, sars=sars, bak=(ara(.4, -.6, gecis(t, by("s03"), by("s03") + .2)), .5), kasa=.7)
     s1, s2, s3, s4 = (by(s) for s in ("s01", "s02", "s03", "s04"))
-    oyna(B, c, t, T, "pitir", [(0, dict(x=200, y=1770, poz="dur", bak=(.8, -.6))), (.5, dict(poz="kork", duygu="saskin", kasa=.8)), (s2, dict(poz="bel")), (s3, dict(poz="sag", kasa=.3))])
-    oyna(B, c, t, T, "mavi", [(0, dict(x=500, y=1790, bak=(.6, -.7))), (.5, dict(poz="sasir", duygu="saskin", kasa=.9)), (s3 - .1, dict(poz="sag", duygu="gul", kasa=.4)), (s4, dict(poz="sus", duygu="saskin"))], faz=1.3)
-    cit(c, 1850)
+    oyna(B, c, t, T, "pitir", [(0, dict(b=.82, x=200, y=1815, poz="dur", bak=(.8, -.6))), (.5, dict(poz="kork", duygu="saskin", kasa=.8)), (s2, dict(poz="bel")), (s3, dict(poz="sag", kasa=.3))])
+    oyna(B, c, t, T, "mavi", [(0, dict(b=.82, x=500, y=1835, bak=(.6, -.7))), (.5, dict(poz="sasir", duygu="saskin", kasa=.9)), (s3 - .1, dict(poz="sag", duygu="gul", kasa=.4)), (s4, dict(poz="sus", duygu="saskin"))], faz=1.3)
+    cit(c, 1900)
     baslik(c, t, "Tren neden", "DURDU?")
 
 
 def iz(c, t, D, T):
     m.ciftlik(c, t + 4, 1.06, 640, 1150, kay=120)
-    ray(c, 1330)
-    tren_(c, t, T, 130, 1330, 1.9, bak=(.9, .7), kasa=.8)
+    ray(c, 1240)
+    tren_(c, t, T, 130, 1240, 1.9, bak=(.9, .7), kasa=.8)
     for i in range(16):  # parlak iz
-        elips(c, 700 + i * 17, 1392 - i * 3, 12, 6)
+        elips(c, 640 + i * 12, 1300 - i * 3, 12, 6)
         c.set_source_rgba(1, 1, 1, .5 + .4 * sin(t * 7 + i))
         c.fill()
-    e.salyangoz().koy(c, 1010, 1345, 0, .9 * gecis(t, .2, .3) + .001)
+    e.salyangoz().koy(c, 900, 1255, 0, 1.2 * gecis(t, .2, .3) + .001)
     s = by("s06")
-    oyna(B, c, t, T, "pitir", [(0, dict(x=300, y=1790, poz="sag", bak=(.9, -.4), duygu="saskin", kasa=.6))])
-    oyna(B, c, t, T, "mavi", [(0, dict(x=640, y=1800, poz="dur", bak=(.8, -.5))), (s - .1, dict(poz="sus", duygu="saskin", kasa=.9))], faz=1)
-    cit(c, 1850)
+    oyna(B, c, t, T, "pitir", [(0, dict(b=.82, x=300, y=1835, poz="sag", bak=(.9, -.4), duygu="saskin", kasa=.6))])
+    oyna(B, c, t, T, "mavi", [(0, dict(b=.82, x=640, y=1845, poz="dur", bak=(.8, -.5))), (s - .1, dict(poz="sus", duygu="saskin", kasa=.9))], faz=1)
+    cit(c, 1900)
 
 
 def salyan(c, t, T, x, y, b, sapka=True, duygu="gul", bak=(.6, 0)):
@@ -92,51 +92,51 @@ def gec(c, t, D, T):
     c.restore()
     c.set_source_rgba(1, .55, .25, .20 * u)  # güneş kayar, akşam rengi
     c.paint()
-    ray(c, 1330)
-    tren_(c, t, T, -180, 1330, 2.1, bak=(.9, .3), kasa=.3)
-    salyan(c, t, T, ara(500, 860, u), ara(1500, 1300, u), 3.0, sapka=False)
+    ray(c, 1240)
+    tren_(c, t, T, -60, 1240, 2.0, bak=(.9, .3), kasa=.3)
+    salyan(c, t, T, ara(430, 700, u), ara(1290, 1225, u), 2.5, sapka=False)
     s8, s9 = by("s08"), by("s09")
-    oyna(B, c, t, T, "pitir", [(0, dict(x=190, y=1810, poz="dur", bak=(.8, -.6))), (s8 - .1, dict(poz="sevin", kasa=.4)), (s9, dict(poz="bel"))], b=1)
-    oyna(B, c, t, T, "mavi", [(0, dict(x=500, y=1830, bak=(.7, -.6))), (s9 - .2, dict(poz="tut", goz=.45, bas=.12)), (s9 + 1.2, dict(goz=1, bas=.2))], faz=2)
+    oyna(B, c, t, T, "pitir", [(0, dict(b=.82, x=190, y=1855, poz="dur", bak=(.8, -.6))), (s8 - .1, dict(poz="sevin", kasa=.4)), (s9, dict(poz="bel"))])
+    oyna(B, c, t, T, "mavi", [(0, dict(b=.82, x=500, y=1875, bak=(.7, -.6))), (s9 - .2, dict(poz="tut", goz=.45, bas=.12)), (s9 + 1.2, dict(goz=1, bas=.2))], faz=2)
     if t > s9 + .3:
         d.koyun(k=2).koy(c, 930, 1700, 0, 1.6)
         for i in range(3):
             v = ((t - s9) * .6 + i / 3) % 1
             yazi_parca("z", 80, "#ffffff").koy(c, 960 + 60 * v, 1560 - 170 * v, .2, .5 + .6 * v, al=1 - v)
-    cit(c, 1870)
+    cit(c, 1910)
 
 
 def gecti(c, t, D, T):
     m.ciftlik(c, t + 9, 1.0)
-    ray(c, 1330)
+    ray(c, 1240)
     kal = max(0, t - .9)
-    duman(c, 780 + 260 * kal, 1130, t, 1.5)
-    tren_(c, t, T, 480 + 420 * kal * kal + 60 * kal, 1330, duygu="gul", bak=(.5, 0))
+    duman(c, 780 + 260 * kal, 1040, t, 1.5)
+    tren_(c, t, T, 480 + 420 * kal * kal + 60 * kal, 1240, duygu="gul", bak=(.5, 0))
     konfeti(c, t - .25, 540, 1250, 26, 1.1)
-    oyna(B, c, t, T, "pitir", [(0, dict(x=210, y=1780, poz="sevin", zip=36, bak=(.6, -.5)))])
-    oyna(B, c, t, T, "mavi", [(0, dict(x=520, y=1800, poz="sevin", zip=30, bak=(.5, -.5)))], faz=1)
-    hayv(B, c, t, T, "koyun", [(0, dict(x=860, y=1800, b=1.1, zip=26, bak=(-.4, -.4), agiz=.3))])
-    cit(c, 1870)
+    oyna(B, c, t, T, "pitir", [(0, dict(b=.82, x=210, y=1825, poz="sevin", zip=36, bak=(.6, -.5)))])
+    oyna(B, c, t, T, "mavi", [(0, dict(b=.82, x=520, y=1845, poz="sevin", zip=30, bak=(.5, -.5)))], faz=1)
+    hayv(B, c, t, T, "koyun", [(0, dict(x=860, y=1845, b=1.1, zip=26, bak=(-.4, -.4), agiz=.3))])
+    cit(c, 1910)
 
 
 def dongu(c, t, D, T):
     s, s2 = by("s11"), by("s12")
     don = gecis(t, s + .5, s + .9)
     m.ciftlik(c, t + 12, 1.0)
-    ray(c, 1330)
+    ray(c, 1240)
     x = ara(180, 210, sinir(t / .4))
     sars = 20 * math.exp(-7 * (t - s2 + .1)) * sin((t - s2 + .1) * 46) if t > s2 - .1 else 0
-    tren_(c, t, T, x, 1330, 1.7, sars=sars, bak=(.9, .3), duygu="saskin" if t > s else "gul", kasa=.7 * (t > s))
+    tren_(c, t, T, x, 1240, 1.7, sars=sars, bak=(.9, .3), duygu="saskin" if t > s else "gul", kasa=.7 * (t > s))
     c.save()
-    c.translate(ara(900, 830, don), 1360)
+    c.translate(ara(850, 800, don), 1265)
     c.scale(ara(1, -1, don) if abs(ara(1, -1, don)) > .05 else .05, 1)
     salyan(c, t, T, 0, 0, 2.0, sapka=False, duygu="saskin", bak=(.3, -.6))
     c.restore()
     e.salyangoz  # şapka rayın öbür yanında
-    d.esya("sapka").koy(c, 660, 1420, -.2, .42)
-    oyna(B, c, t, T, "pitir", [(0, dict(x=230, y=1780, bak=(.9, -.5))), (s + .3, dict(poz="sasir", duygu="saskin", kasa=.7))])
-    oyna(B, c, t, T, "mavi", [(0, dict(x=540, y=1800, bak=(.8, -.5))), (s2 - .1, dict(poz="kork", duygu="uzgun", kasa=.9))], faz=1)
-    cit(c, 1870)
+    d.esya("sapka").koy(c, 600, 1330, -.2, .42)
+    oyna(B, c, t, T, "pitir", [(0, dict(b=.82, x=230, y=1825, bak=(.9, -.5))), (s + .3, dict(poz="sasir", duygu="saskin", kasa=.7))])
+    oyna(B, c, t, T, "mavi", [(0, dict(b=.82, x=540, y=1845, bak=(.8, -.5))), (s2 - .1, dict(poz="kork", duygu="uzgun", kasa=.9))], faz=1)
+    cit(c, 1910)
 
 
 ISLER = dict(dur=dur, iz=iz, gec=gec, gecti=gecti, dongu=dongu)
