@@ -212,7 +212,7 @@ Tepki replikleri (a1, a2…) eklendi; sahne sırası bolumler/bXX/sahneler.py i�
 
 **B07** s01 mavi: Eyvah! Yağmur başladı! / s02 gemi: Su! Su! Kaçın! / s03 pitir: Ama sen gemisin! / s04 gemi: Ben kağıttan gemiyim! / s05 pitir: Bak! Damla kaydı, ıslanmadın! / s06 gemi: Aaa! Yüzüyorum! / s07 defne: Seni suya dayanıklı yaptım. / s08 mavi: Uğur böceği de bindi! / s09 gemi: Eyvah! Su nereye gitti?
 
-**B08** s01 pitir: Dikkat! Kocaman bir düğme! / s02 mavi: Düğmesi bu kadarsa ceketi ne kadar? / s03 pitir: Aaa! İp geriliyor! / s04 mavi: İmdat! Düğme bizi götürüyor! / s05 pitir: Defne! İpi sen mi çektin? / s06 defne: Evet! Koca Çınar üşüyor. / s07 cinar: Oh... Sıcacık oldum. / s08 mavi: Eyvah! Düğme koptu! / s09 pitir: Yine geliyor!
+**B08** s01 pitir: Dikkat! Kocaman bir düğme! / s02 mavi: Düğmesi bu kadarsa ceketi ne kadar? / s03 pitir: Aaa! İp geriliyor! / s04 mavi: İmdat! Düğme bizi götürüyor! / s05 pitir: Defne! İpliği sen mi çektin? / s06 defne: Evet! Koca Çınar üşüyor. / s07 cinar: Oh... Sıcacık oldum. / s08 mavi: Eyvah! Düğme koptu! / s09 pitir: Yine geliyor!
 
 **B09** s01 mavi: Eyvah! Rüzgâr geliyor! / s02 pitir: Aaa! Evler devrildi! / s03 mavi: İçine nasıl gireceğiz? / s04 pitir: Dur, ben kaldırırım! / s05 mavi: İmdat! Çatı kafama geldi! / s06 defne: Durun! Ben açarım! / s07 pitir: Bak! Evler kalkıyor! / s08 mavi: Oh be! Kurtulduk! / s09 mavi: Eyvah! Ben mi yaptım?
 
