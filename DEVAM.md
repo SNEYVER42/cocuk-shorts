@@ -13,14 +13,14 @@
 - 11:21'de kullanıcı "ilk bölümü hazırla" dedi: B01 üretildi, final/b01_yuruyen_orman.mp4 (1440x2560, 24 kare/sn, 40,5 sn, -14,5 LUFS). v2 (11:57): konuşma %12 hızlı (sahneler.py HIZ), altyazı kaldırıldı, sahne hataları düzeltildi. İzleme onayı bekliyor.
 - KARAR ÖNERİSİ: çocuklar okuyamadığı için konuşma altyazısı yok; yalnız açılış yazısı (ebeveyn için) ve HAPŞUU gibi efekt yazıları var.
 - Motor bizim: motor/kagit.py (kağıt dokusu, gölge), motor/kuklalar.py (Pıtır, Mavi, Koca Çınar), motor/dunya.py (mekân parçaları). reelmimic kodu KULLANILMADI, lisans yükü yok.
-- Yeni bölüm yolu: bolumler/bXX/ses.json (ElevenLabs adresleri) push -> ses.yml ölçer (olcum.json + ses/) -> bolumler/bXX/sahneler.py ve ses_kur.py (b01'den kopyala, sahneleri yaz) -> `python motor/render.py bolumler/bXX kare 0 40` ile kare kontrolü -> render.yml'yi bolum ve dosya girdisiyle elle başlat -> final/.
+- Yeni bölüm yolu: bolumler/bXX/ses.json (ElevenLabs adresleri) push -> ses.yml ölçer (olcum.json + ses/) -> bolumler/bXX/sahneler.py ve ses_kur.py (b01'den kopyala, sahneleri yaz) -> `python motor/render.py bolumler/bXX kare 0 40` ile kare kontrolü -> render.yml'yi `dosyalar` girdisiyle başlat (örnek: `b22_sapka b23_goz`) -> final/.
 - Müzik ve efektler ses_kur.py içinde kodla üretilir.
 - Koca Çınar'ın sesi geçici: Gappu ka Bhai, kullanıcı onaylamadı. Lila'nın kuklası henüz çizilmedi.
 - B02–B21 taslağı ve yapay zekâ denetim promptu: senaryo/b02-b21-yz-denetim.txt (ONAY YOK, üretim yok). Kullanıcı diğer yapay zekâlara soracak.
 - 3 yapay zekâ raporu geldi ve birleştirildi: senaryo/b02-b21-son.md (v2 son metin, yayın sırasıyla; ONAYLANDI 12:51). Konuşan dere ve En küçük dev çıktı; Kasaba dümdüz ve Kaçan kağıt girdi.
 - Buffer planlayıcı: paylasim/planla.py + .github/workflows/paylas.yml. Her gün 20:40'ta çalışır, plan.csv'deki `sırada` videoları günde 1, 19:00'a planlar. Onaysız video `taslak` yazılır. Anahtar GitHub secret: BUFFER_KIPIR_KUKLA (dosyaya ve sohbete yazılmaz). 23 Aralık 12:44: gerçek Buffer ile çalıştı, B01 23 Aralık 19:00 planlı. Elle: paylas.yml, mode=dry ya da live.
 - Panel: index.html + .github/workflows/panel.yml, adres https://sneyver42.github.io/cocuk-shorts/ . Yayında (23 Aralık 12:51).
-- Render 10 parçada paralel çalışır, sonra birleşir (render.yml). ffmpeg artık pip'ten (motor/kur.sh); apt bir parçayı 5,5 dakika bekletmişti. Yeni kurulum Actions'ta henüz denenmedi.
+- Render (23 Ara 2026): bir makine 4 videoyu sırayla, parçaları çekirdeklerde yan yana çizer (motor/toplu.sh); hepsi tek kayıtla gönderilir. Sebep: çizim 6-19 sn, makine sırası yaklaşık 400 sn sürüyordu; iş sayısı az tutulmalı. ffmpeg pip'ten gelir (motor/kur.sh).
 - KARAR 12:51: metinler uygun, Lila'nın yeni adı Defne, Koca Çınar'ın sesi (Gappu ka Bhai) kalıyor.
 - 13:20: B02 Ters ev (19,8 sn), B03 Kaçan gölge (20,8 sn), B04 Her şey yapıştı (25,9 sn) ÜRETİLDİ, final/ içinde. plan.csv'de `taslak`; kullanıcı izleyip onaylayınca `sırada` yapılır, 20:40 planlayıcısı günde 1, 19:00'a koyar.
 - Yeni ortak kod: motor/sahne.py (Bolum zamanlaması, geçiş, gölge silueti), motor/miks.py (müzik, efekt, karışım), kuklalar.py içinde Defne, koyun, tavuk; dunya.py içinde oda, kitap, origami, yapışan eşyalar. Yeni bölüm için b02'yi örnek al (b01 eski düzen).

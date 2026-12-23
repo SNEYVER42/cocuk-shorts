@@ -2,36 +2,43 @@ name: render
 on:
   workflow_dispatch:
     inputs:
-      bolum: {default: b01}
-      dosya: {default: b01_yuruyen_orman}
+      dosyalar: {required: true, description: "boşlukla ayrılmış adlar: b22_sapka b23_..."}
 permissions: {contents: write}
 jobs:
-  parca:
+  liste:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    outputs: {grup: "${{ steps.n.outputs.grup }}"}
+    steps:
+      - id: n
+        env: {D: "${{ inputs.dosyalar }}"}
+        # makine sırası darboğaz: iş sayısı az tutulur, makine başına 4 video
+        run: echo "grup=$(jq -cn --arg d "$D" '[$d | splits(" +") | select(test("^b[0-9]+_[a-z0-9_]+$"))] | [_nwise(4) | join(" ")]')" >> "$GITHUB_OUTPUT"
+  render:
+    needs: liste
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
     strategy:
-      matrix: {p: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]}
+      fail-fast: false
+      matrix: {grup: "${{ fromJson(needs.liste.outputs.grup) }}"}
     steps:
       - uses: actions/checkout@v4
+        with: {sparse-checkout: "/*\n!/final/", sparse-checkout-cone-mode: false}
       - run: bash motor/kur.sh
-      - run: python motor/render.py bolumler/${{ inputs.bolum }} parca ${{ matrix.p }} 10
+      - env: {G: "${{ matrix.grup }}"}
+        run: bash motor/toplu.sh $G
       - uses: actions/upload-artifact@v4
-        with: {name: "p${{ matrix.p }}", path: "cikti/p*.mp4", retention-days: 1}
-  birlestir:
-    needs: parca
+        if: always()
+        with: {name: "v${{ strategy.job-index }}", path: "final/*.mp4", retention-days: 1}
+  kaydet:
+    needs: render
+    if: always()
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: bash motor/kur.sh
+        with: {sparse-checkout: "/*\n!/final/", sparse-checkout-cone-mode: false}
       - uses: actions/download-artifact@v4
-        with: {path: cikti, merge-multiple: true}
-      - run: |
-          python bolumler/${{ inputs.bolum }}/ses_kur.py
-          for f in $(ls cikti/p*.mp4 | sort); do echo "file '$(basename $f)'"; done > cikti/liste.txt
-          ffmpeg -y -v error -f concat -safe 0 -i cikti/liste.txt -i cikti/ses.wav -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart final/${{ inputs.dosya }}.mp4
-          ffmpeg -hide_banner -i final/${{ inputs.dosya }}.mp4 -af ebur128 -vn -f null - 2>&1 | tail -12
-          ls -la final
+        with: {path: final, merge-multiple: true}
       - run: |
           git config user.name "kipir-kukla-bot" && git config user.email "actions@users.noreply.github.com"
-          git add final && git commit -m "Render: ${{ inputs.dosya }}"
-          for i in $(seq 1 15); do git pull --rebase && git push && exit 0; sleep $((RANDOM % 15 + 3)); done; exit 1  # birkaç render aynı anda bitince push çakışır
+          git add --sparse final && git commit -m "Render (toplu)"
+          for i in $(seq 1 15); do git pull --rebase && git push && exit 0; sleep $((RANDOM % 15 + 3)); done; exit 1
