@@ -14,3 +14,12 @@ ElevenLabs, model eleven_v4, akış bliIVClrLjoeGn9sFekS:
 - Koca Çınar: Dede Hasan, V6jwrhELTameIoMZ1qOx
 - Anlatıcı A: Deniz, 2w5twzryiFg9VNnXphRP
 - Anlatıcı B: AHMET AKYALÇIN PRO, 9IVUOktoy2pc7WdsXQgd
+
+## 2. tur (kullanıcı: "hepsi çocuk sesine yakın olsun, çizgi film olduğu belli olsun")
+- Pıtır: Zuu, pDx8Z50wrzWlatwIixrm
+- Mavi: AliCan, wRfRD9nLN4QfAuuFAyqY
+- Lila: Gamze, Hr3W7yWIljG9YBJn39oK
+- Koca Çınar A: JollyBolt, xtPlXcRNvdlUVw2QsITM
+- Koca Çınar B: Ali - Mad Man, xROJDAAwVXltxzeQxuFL
+- Anlatıcı: CAGLAYAN, sJ0xHHPzz1LOio4QNlB0
+- Not: ElevenLabs ses tasarımı çocuk sesi tarifini güvenlik gereği reddetti; tekrar deneme, hazır çizgi film sesleri kullan.
