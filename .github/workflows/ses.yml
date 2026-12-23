@@ -12,12 +12,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 2}
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q numpy faster-whisper
+      - run: bash motor/kur.sh && pip install -q faster-whisper
       - env:
           BOLUM: ${{ inputs.bolum }}
         run: |
-          if [ -z "$BOLUM" ]; then BOLUM=$(git diff --name-only HEAD~1 HEAD | grep -m1 'bolumler/.*/ses.json' | cut -d/ -f2); fi
-          python motor/ses_al.py "bolumler/$BOLUM"
+          [ -n "$BOLUM" ] || BOLUM=$(git diff --name-only HEAD~1 HEAD | grep 'bolumler/.*/ses.json' | cut -d/ -f2)
+          for b in $BOLUM; do python motor/ses_al.py "bolumler/$b"; done
       - run: |
           git config user.name "kipir-kukla-bot" && git config user.email "actions@users.noreply.github.com"
           git add bolumler && git commit -m "Ses olcumu" && git pull --rebase && git push
