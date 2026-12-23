@@ -625,14 +625,20 @@ def oda_tavan(k=1.0, w=1500, h=620):
 @lru_cache(None)
 def oda_zemin(k=1.0, w=1500, h=700):
     def f(c):
-        c.rectangle(-w / 2, 0, w, h)
-        boya(c, "#b9774a")
-        for i in range(10):
-            c.rectangle(-w / 2, i * 74, w, 5)
-            boya(c, "#99603a")
-            for x in range(-700, 760, 240):
-                c.rectangle(x + (120 if i % 2 else 0), i * 74, 4, 74)
-                boya(c, "#99603a")
+        g = _r(6)
+        for i in range(7):  # uzun, boyları farklı tahtalar
+            x = -w / 2 - g.uniform(0, 300)
+            while x < w / 2:
+                u = g.uniform(420, 760)
+                c.rectangle(x, i * 104, u, 104)
+                boya(c, ("#c98a58", "#c28250", "#cf935f")[int(g.integers(0, 3))])
+                c.set_source_rgba(.45, .25, .12, .28)
+                c.rectangle(x + u - 3, i * 104, 3, 104)
+                c.fill()
+                x += u
+            c.set_source_rgba(.45, .25, .12, .32)
+            c.rectangle(-w / 2, i * 104, w, 4)
+            c.fill()
     return Parca(w, h, w / 2, 0, f, k, golge=9)
 
 
