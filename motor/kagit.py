@@ -132,6 +132,8 @@ class Parca:
 
     def koy(self, c, x=0, y=0, r=0, sx=1.0, sy=None, golge=1.0, al=1.0):
         sy = sx if sy is None else sy
+        if abs(sx) < 1e-3 or abs(sy) < 1e-3:  # cairo sıfır ölçekte hata verir
+            return
         c.save()
         c.translate(x, y)
         if r:

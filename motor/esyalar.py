@@ -11,6 +11,8 @@ from kuklalar import agiz_ciz, goz
 
 def yuz(c, x, y, b=1.0, agiz=0, bak=(0, 0), kirp=0, duygu="gul", ten="#ffffff", ara=30, q=17, yanak="#f49a9a", asagi=26, g=38):
     """Konuk karakter yüzü: iki göz, ağız, yanak."""
+    if abs(b) < 1e-3:
+        return
     c.save()
     c.translate(x, y)
     c.scale(b, b)
