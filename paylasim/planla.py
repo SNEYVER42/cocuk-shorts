@@ -66,6 +66,10 @@ def esitle():
     return [p for p in hepsi if p["dueAt"] and p["status"] in ("scheduled", "sending", "sent")]
 
 
+for t in ("Post", "PostMetadata", "YoutubePostMetadata"):
+    d = gql('{__type(name:"%s"){fields{name} possibleTypes{name}}}' % t)["__type"]
+    print("SONUC tip", t, d and [x["name"] for x in (d["fields"] or []) + (d["possibleTypes"] or [])])
+print("SONUC oku", json.dumps(gql("query($o:OrganizationId!,$c:[ChannelId!]){posts(input:{organizationId:$o,filter:{channelIds:$c}},first:5){edges{node{status dueAt metadata{__typename ... on YoutubePostMetadata{title madeForKids isAiGenerated privacy}}}}}}", {"o": org["id"], "c": [kanal]}), ensure_ascii=False))
 dolu = esitle()
 dolu_gun = {yerel(p).date() for p in dolu}
 bos = 10 - sum(p["status"] == "scheduled" for p in dolu)  # ücretsiz Buffer: kanal başına en çok 10 planlı
