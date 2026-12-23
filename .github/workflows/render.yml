@@ -1,0 +1,35 @@
+name: render
+on:
+  workflow_dispatch:
+    inputs:
+      bolum: {default: b01}
+      dosya: {default: b01_yuruyen_orman}
+permissions: {contents: write}
+jobs:
+  parca:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix: {p: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 && pip install -q numpy cairocffi opencv-python-headless pillow
+      - run: python motor/render.py bolumler/${{ inputs.bolum }} parca ${{ matrix.p }} 10
+      - uses: actions/upload-artifact@v4
+        with: {name: "p${{ matrix.p }}", path: "cikti/p*.mp4", retention-days: 1}
+  birlestir:
+    needs: parca
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 && pip install -q numpy cairocffi opencv-python-headless pillow
+      - uses: actions/download-artifact@v4
+        with: {path: cikti, merge-multiple: true}
+      - run: |
+          python bolumler/${{ inputs.bolum }}/ses_kur.py
+          for f in $(ls cikti/p*.mp4 | sort); do echo "file '$(basename $f)'"; done > cikti/liste.txt
+          ffmpeg -y -v error -f concat -safe 0 -i cikti/liste.txt -i cikti/ses.wav -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart final/${{ inputs.dosya }}.mp4
+          ffmpeg -hide_banner -i final/${{ inputs.dosya }}.mp4 -af ebur128 -vn -f null - 2>&1 | tail -12
+          ls -la final
+      - run: |
+          git config user.name "kipir-kukla-bot" && git config user.email "actions@users.noreply.github.com"
+          git add final && git commit -m "Render: ${{ inputs.dosya }}" && git pull --rebase && git push
