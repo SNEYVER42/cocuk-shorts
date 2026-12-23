@@ -33,4 +33,5 @@ jobs:
           ls -la final
       - run: |
           git config user.name "kipir-kukla-bot" && git config user.email "actions@users.noreply.github.com"
-          git add final && git commit -m "Render: ${{ inputs.dosya }}" && git pull --rebase && git push
+          git add final && git commit -m "Render: ${{ inputs.dosya }}"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep $((i * 5)); done; exit 1  # birkaç render aynı anda bitince push çakışır
