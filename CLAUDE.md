@@ -3,7 +3,7 @@
 Önce `git pull`, sonra `DEVAM.md`. Genel kurallar: SNEYVER42/ortak-hafiza deposundaki KURALLAR.md.
 
 - Platform: şimdilik yalnız YouTube Shorts, dikey 9:16.
-- Ana seri: eklemli kağıt kukla (temel alınacak motor: edenfunf/reelmimic, paper-cutout, MIT). Lisans metni kodla birlikte taşınır.
+- Ana seri: eklemli kağıt kukla ; motor bizim kodumuz (motor/). Dış motor kodu eklenirse lisans metni de taşınır.
 - Mekânlar kağıt dünya: kasaba, orman, karlı köy, deniz altı, çiftlik. Bölüm, açılan kitapla başlar. 
 - Karakterler özgün çizilir; başka yapımların karakteri, adı ve logosu kullanılmaz.
 - Çocuğa uygun: korkutma, şiddet, tehlikeli taklit edilebilir davranış yok. Sade cümle, tek olay, sıcak son.
