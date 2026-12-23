@@ -8,7 +8,7 @@
 - Profil ve banner YouTube'a yüklendi, kontrol edildi. Açıklama, anahtar kelime ve ayarlar: kanal/kanal-metinleri.md.
 - Karar: günde 1 Shorts. B01 senaryosu yazıldı: senaryo/b01-yuruyen-orman.md.
 - Karakter ses örnekleri üretildi: karakterler/kadro.md.
-- Sesler seçildi: Pıtır = Zuu, Lila = Gamze, Anlatıcı = CAGLAYAN. Mavi ve Koca Çınar için 3. tur örnekleri seçim bekliyor (karakterler/kadro.md).
+- Sesler seçildi: Pıtır = Zuu, Lila = Gamze, Anlatıcı = CAGLAYAN, Mavi = Bholu. Koca Çınar sesi seçim bekliyor, aday Gappu ka Bhai (karakterler/kadro.md).
 - KARAR: seçilen 13 motor/stil harmanlanır, video içinde sahneden sahneye de karıştırılır. B01 sahne planı senaryo dosyasının sonunda (öneri, onay yok).
 - Render YAPILMAYACAK (kullanıcı isteği), "başla" bekleniyor.
-- Sırada: Mavi ve Koca Çınar ses seçimi, B01 senaryo onayı, sonra "başla".
+- Sırada: Koca Çınar ses seçimi, B01 senaryo onayı, sonra "başla".

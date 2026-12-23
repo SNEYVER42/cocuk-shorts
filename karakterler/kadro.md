@@ -28,3 +28,4 @@ ElevenLabs, model eleven_v4, akış bliIVClrLjoeGn9sFekS:
 - SEÇİLDİ: Pıtır = Zuu, Lila = Gamze, Anlatıcı = CAGLAYAN. AliCan, JollyBolt ve Ali - Mad Man elendi (yetişkin gibi).
 - Mavi A: Mishi, Pbk8E6dlpCANrnpOLIns. Mavi B: Teddy Twinkle, XjGYkUkzth8BPs29fmcV
 - Koca Çınar A: Gappu ka Bhai, tBPQ3sUKpdLEVpyeCHyk. Koca Çınar B: Bholu, 5krdMTA5HonvWAlY2vSx
+- SEÇİLDİ (11:20): Mavi = Bholu, 5krdMTA5HonvWAlY2vSx. Koca Çınar sesi açık; elde kalan aday Gappu ka Bhai.
