@@ -25,3 +25,19 @@ Son kare ilk kareye bağlanır (aynı pencere), video başa sarınca kesilmez.
 ## Teknik
 - Motor: Esnaf Sokağı deposu, dal deneme-kukla (ağız hareketi var, titreme giderildi). Orada kapatılan jit, flicker ve 12 kare/sn ayarları geri açılmaz.
 - Ses -14 LUFS. Çizilecek: 3 kukla (Pıtır, Mavi, Koca Çınar), ev, orman, tepeler. Lila bu bölümde yok.
+
+## Motor karışımı (kullanıcı isteği: seçilen motorlar harmanlansın, sahneler içinde de karışsın)
+Kural: Pıtır, Mavi ve Koca Çınar her sahnede aynı kağıt kukla kalır; değişen dünya ve dokudur. Numaralar galeriden.
+
+| Sn | Zemin / arka plan | Ön plan ve katman |
+|---|---|---|
+| 0–3 | 22 kağıt kasaba | 1 kuklalar, pencereden görünen orman 27 |
+| 3–8 | 22 kasaba | 1 kuklalar, orman kapısında 11 katmanlı kağıt ağaçlar |
+| 8–13 | 27 çam ormanı | 1 kuklalar, uzakta küçülen 22 ev |
+| 13–18 | 3 açılır kitap: sayfa açılır, tepeler yükselir | 30 çiftlik ve tren tepelerin arasında, dev ayak 1 |
+| 18–22 | 15 boyama gökyüzü | 1 kuklalar, 11 uçuşan yapraklar, 7 abartılı hapşırık çizgileri |
+| 22–28 | 15 boyama gökyüzü, 31 dere | 23 tarzında dokulu orman sırtı, 1 Koca Çınar |
+| 28–34 | 31 güneşli orman | 1 kuklalar |
+| 34–38 | 22 pencere, kamera açılınca 28 karlı köy uzakta | 1 kuklalar, son kare ilk kareye bağlanır |
+
+Bu bölümde kullanılmayanlar: 25 ve 29 (sonraki bölümlere).

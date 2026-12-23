@@ -23,3 +23,8 @@ ElevenLabs, model eleven_v4, akış bliIVClrLjoeGn9sFekS:
 - Koca Çınar B: Ali - Mad Man, xROJDAAwVXltxzeQxuFL
 - Anlatıcı: CAGLAYAN, sJ0xHHPzz1LOio4QNlB0
 - Not: ElevenLabs ses tasarımı çocuk sesi tarifini güvenlik gereği reddetti; tekrar deneme, hazır çizgi film sesleri kullan.
+
+## 3. tur
+- SEÇİLDİ: Pıtır = Zuu, Lila = Gamze, Anlatıcı = CAGLAYAN. AliCan, JollyBolt ve Ali - Mad Man elendi (yetişkin gibi).
+- Mavi A: Mishi, Pbk8E6dlpCANrnpOLIns. Mavi B: Teddy Twinkle, XjGYkUkzth8BPs29fmcV
+- Koca Çınar A: Gappu ka Bhai, tBPQ3sUKpdLEVpyeCHyk. Koca Çınar B: Bholu, 5krdMTA5HonvWAlY2vSx
