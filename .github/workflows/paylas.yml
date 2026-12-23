@@ -1,9 +1,10 @@
 name: paylas
 on:
+  schedule: [{cron: '40 17 * * *'}]  # her gün 20:40 TR, günün 19:00 paylaşımından sonra
   workflow_dispatch:
     inputs:
       mode: {description: 'dry | live', default: 'dry'}
-permissions: {contents: read}
+permissions: {contents: write}
 concurrency: paylas
 jobs:
   planla:
@@ -14,4 +15,8 @@ jobs:
       - run: python3 paylasim/planla.py
         env:
           T: ${{ secrets.BUFFER_KIPIR_KUKLA }}
-          MODE: ${{ inputs.mode }}
+          MODE: ${{ inputs.mode || 'live' }}
+      - run: |
+          git diff --quiet && exit 0
+          git config user.name "kipir-kukla-bot" && git config user.email "actions@users.noreply.github.com"
+          git commit -qam "plan.csv Buffer ile eşitlendi" && git pull --rebase -q && git push

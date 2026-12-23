@@ -1,6 +1,8 @@
-"""Kıpır Kukla: plan.json'daki videoları Buffer üzerinden YouTube Shorts olarak planlar (nur-yolu-videos/paylasim/planla.py'den sadeleştirildi).
-MODE=dry yalnız yazar, MODE=live planlar. Buffer'da olan video ikinci kez planlanmaz. Kanal çocuklara özel: madeForKids hep açık."""
-import json, os, sys, urllib.error, urllib.request
+"""Kıpır Kukla günlük planlayıcı: plan.csv'de "sırada" olan videoları Buffer'dan YouTube Shorts'a planlar, günde 1, 19:00.
+Yalnız "sırada" satırlar girer (onaysız video "taslak" kalır). Açıklama metin.json'da. Buffer'da olan video ikinci kez planlanmaz.
+plan.csv'yi Buffer'la eşitler: planlı saat, paylaşıldı günü, YouTube adresi. MODE=dry yalnız yazar, MODE=live planlar.
+Kanal çocuklara özel: madeForKids hep açık."""
+import csv, json, os, subprocess, sys, urllib.error, urllib.request
 from datetime import datetime, timedelta, timezone
 
 CANLI = os.environ.get("MODE") == "live"
@@ -35,24 +37,67 @@ def gonderiler():  # shortcut: son 100 gönderi, kanal 100'ü geçince sayfalama
     return [e["node"] for e in d["posts"]["edges"]]
 
 
-def var(ad):
-    return [(p["status"], p["dueAt"], p["externalLink"]) for p in gonderiler() if any((a.get("source") or "").endswith("/" + ad) for a in p["assets"] or [])]
+TR = timezone(timedelta(hours=3))
+AY = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"]
+yerel = lambda p: datetime.fromisoformat(p["dueAt"].replace("Z", "+00:00")).astimezone(TR)
+gun = lambda t: f"{t.day} {AY[t.month - 1]}"
+METIN = json.load(open("paylasim/metin.json", encoding="utf-8"))
+FINAL = set(subprocess.check_output(["git", "ls-tree", "-r", "--name-only", "HEAD", "final/"], text=True).replace("final/", "").split())
+with open("paylasim/plan.csv", encoding="utf-8") as f:
+    oku = csv.DictReader(f)
+    satirlar, sutun = list(oku), oku.fieldnames
 
 
-for v in json.load(open("paylasim/plan.json", encoding="utf-8")):
-    zaman = datetime.fromisoformat(v["youtube"])
-    if var(v["dosya"]):
-        print("SONUC zaten var", v["dosya"], var(v["dosya"]))
+def esitle():
+    """Buffer'daki durumu satırlara yazar, planlı saatleri döndürür."""
+    hepsi = gonderiler()
+    for r in satirlar:
+        for p in hepsi:
+            if not any((a.get("source") or "").endswith("/" + r["dosya"]) for a in p["assets"] or []):
+                continue
+            if p["status"] == "sent":
+                r["durum"], r["youtube_url"] = f"paylaşıldı {gun(yerel(p))}", p["externalLink"] or r["youtube_url"]
+            elif p["status"] in ("scheduled", "sending"):
+                r["durum"] = f"{gun(yerel(p))} {yerel(p):%H:%M} planlı"
+            else:
+                print("SONUC DİKKAT Buffer'da", p["status"], r["dosya"])
+                r["durum"] = "taslak"  # hata/taslak gönderi: elle bakılmadan yeniden planlanmaz
+            break
+    return [p for p in hepsi if p["dueAt"] and p["status"] in ("scheduled", "sending", "sent")]
+
+
+dolu = esitle()
+dolu_gun = {yerel(p).date() for p in dolu}
+bos = 10 - sum(p["status"] == "scheduled" for p in dolu)  # ücretsiz Buffer: kanal başına en çok 10 planlı
+simdi = datetime.now(TR)
+zaman = simdi.replace(hour=19, minute=0, second=0, microsecond=0)
+yeni = 0
+for r in [r for r in satirlar if r["durum"] == "sırada"]:
+    if bos <= 0:
+        break
+    if r["dosya"] not in FINAL or r["dosya"] not in METIN:
+        print("SONUC ATLANDI, video ya da açıklama yok:", r["dosya"])
         continue
-    if zaman < datetime.now(timezone.utc) + timedelta(minutes=10):
-        print("SONUC saat geçmiş, atlandı", v["dosya"])
-        continue
-    boy = urllib.request.urlopen(urllib.request.Request(RAW + v["dosya"], method="HEAD"), timeout=60).headers["Content-Length"]
-    print("SONUC", "PLANLANIYOR" if CANLI else "DENEME", v["dosya"], boy, "bayt", zaman, v["baslik"])
-    if not CANLI:
-        continue
-    print("SONUC yanıt", gql("mutation($i:CreatePostInput!){createPost(input:$i){__typename ... on MutationError{message}}}", {"i": {
-        "channelId": kanal, "needsApproval": False, "schedulingType": "automatic", "mode": "customScheduled", "dueAt": zaman.isoformat(), "text": v["metin"],
-        "assets": [{"video": {"url": RAW + v["dosya"], "metadata": {"thumbnailOffset": v["kapak_ms"]}}}],
-        "metadata": {"youtube": {"type": "short", "title": v["baslik"], "categoryId": "1", "privacy": "public", "madeForKids": True, "isAiGenerated": True}}}}))
-    print("SONUC Buffer'da", var(v["dosya"]))
+    while zaman.date() in dolu_gun or zaman < simdi + timedelta(minutes=15):
+        zaman += timedelta(days=1)
+    v = METIN[r["dosya"]]
+    print("SONUC", "PLANLANIYOR" if CANLI else "DENEME", r["dosya"], zaman, r["baslik"])
+    dolu_gun.add(zaman.date())
+    bos -= 1
+    if CANLI:
+        y = gql("mutation($i:CreatePostInput!){createPost(input:$i){__typename ... on MutationError{message}}}", {"i": {
+            "channelId": kanal, "needsApproval": False, "schedulingType": "automatic", "mode": "customScheduled", "dueAt": zaman.isoformat(), "text": v["metin"],
+            "assets": [{"video": {"url": RAW + r["dosya"], "metadata": {"thumbnailOffset": v["kapak_ms"]}}}],
+            "metadata": {"youtube": {"type": "short", "title": r["baslik"], "categoryId": "1", "privacy": "public", "madeForKids": True, "isAiGenerated": True}}}})["createPost"]
+        print("SONUC yanıt", y)
+        if y.get("message"):
+            sys.exit("HATA Buffer kabul etmedi")
+        yeni += 1
+if CANLI:
+    if yeni:
+        esitle()
+    with open("paylasim/plan.csv", "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, sutun, lineterminator="\n")
+        w.writeheader()
+        w.writerows(satirlar)
+print("SONUC", [(r["dosya"], r["durum"], r["youtube_url"]) for r in satirlar])
