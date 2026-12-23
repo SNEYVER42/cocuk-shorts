@@ -30,3 +30,6 @@
 - 14:30 (23 Aralık): B02–B21 sahneleri yazıldı, 175 replik (tepkiler dahil) kaydedildi, 20 bölümün render'ı GitHub'a gönderildi (B02–B04 yeni sesli tepkilerle v2). Kullanıcı isteği: "Rüzgâr çıkıyor, eyvah rüzgâr demeliler; 20 bölüm istemiştim."
 - Yeni ortak kod: motor/ortak.py (tek satır içe alma, baslik(), cinar()), motor/esyalar.py (eşya ve konuk karakterler, yuz()), motor/mekan.py (hazır mekânlar), motor/oyun.py (oyna(): anahtar kareli kukla), miks.kur() (hazır 9 müzik stili + efekt listesi). Yeni bölüm için b05'i örnek al.
 - Çok sesli toplu kayıt: bolumler/toplu/*.json -> ses_toplu.yml (kayıt başına bir makine, ~3 dk) -> olcum.json ve ses/. ses.yml toplu işte takılmıştı, toplu için onu kullanma.
+- 14:45 (23 Aralık): B02–B21 ÜRETİLDİ, 20 video final/ içinde (20–30 sn, 1440x2560, -14,5/-15,3 LUFS). Hepsi `taslak`, izleme onayı bekliyor. Kulakla dinlenmedi.
+- B01 13:00'te yayınlandı (KiCsQ_sMtlw), 14:46'da 1 izlenme. 48 saat beklenecek; Shorts feed gösterimi hâlâ 0'a yakınsa B02 elle yüklenip Buffer ile karşılaştırılacak. Kanal "çocuklara özel": yorum ve bildirim kapalı, ayar böyle kalacak.
+- Sırada: kullanıcı izler -> uygun olanlar plan.csv'de `sırada` -> planlayıcı günde 1, 19:00.
