@@ -34,7 +34,7 @@ def sub(c, t, T, x, y, b=1.0, r=0.0, bak=(.6, 0), duygu="saskin", kasa=.5, mavi_
     e.denizalti(k=1.6).koy(c)
     c.save()  # pervane
     c.translate(-372, 0)
-    c.scale(1, sin(t * 26))
+    c.scale(1, sin(t * 26 + .4) or .01)
     for s in (-1, 1):
         elips(c, 0, s * 52, 17, 52)
         boya(c, "#e09a26")
