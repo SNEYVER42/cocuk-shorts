@@ -28,7 +28,8 @@ for r in json.loads((b / "ses.json").read_text()):
         w.setparams((1, 2, SR, 0, "NONE", ""))
         w.writeframes((x * 32767).astype(np.int16).tobytes())
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", wav, "-c:a", "flac", out / f"{r['id']}.flac"], check=True)
-    seg, _ = model.transcribe(str(wav), language="tr", word_timestamps=True)
+    x16 = x[:len(x) // 3 * 3].reshape(-1, 3).mean(1)  # 48k -> 16k
+    seg, _ = model.transcribe(x16, language="tr", word_timestamps=True)
     kel = [[k.word.strip(), round(k.start, 2), round(k.end, 2)] for s in seg for k in s.words]
     olcum[r["id"]] = dict(kim=r["kim"], metin=r["metin"], sure=round(len(x) / SR, 3), duyulan=kel, zarf=env)
 (b / "olcum.json").write_text(json.dumps(olcum, ensure_ascii=False))
