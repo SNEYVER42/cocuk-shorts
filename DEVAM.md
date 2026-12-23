@@ -19,6 +19,6 @@
 - B02–B21 taslağı ve yapay zekâ denetim promptu: senaryo/b02-b21-yz-denetim.txt (ONAY YOK, üretim yok). Kullanıcı diğer yapay zekâlara soracak.
 - 3 yapay zekâ raporu geldi ve birleştirildi: senaryo/b02-b21-son.md (v2 son metin, yayın sırasıyla; ONAY BEKLİYOR). Konuşan dere ve En küçük dev çıktı; Kasaba dümdüz ve Kaçan kağıt girdi.
 - Buffer planlayıcı: paylasim/planla.py + .github/workflows/paylas.yml. Her gün 20:40'ta çalışır, plan.csv'deki `sırada` videoları günde 1, 19:00'a planlar. Onaysız video `taslak` yazılır. Anahtar GitHub secret: BUFFER_KIPIR_KUKLA (dosyaya ve sohbete yazılmaz). 23 Aralık 12:44: gerçek Buffer ile çalıştı, B01 23 Aralık 19:00 planlı. Elle: paylas.yml, mode=dry ya da live.
-- Panel: index.html + .github/workflows/panel.yml, adres https://sneyver42.github.io/cocuk-shorts/ . Kullanıcının Settings > Pages > Source: GitHub Actions seçmesi gerekiyor.
+- Panel: index.html + .github/workflows/panel.yml, adres https://sneyver42.github.io/cocuk-shorts/ . Yayında (23 Aralık 12:51).
 - Render 10 parçada paralel çalışır, sonra birleşir (render.yml). ffmpeg artık pip'ten (motor/kur.sh); apt bir parçayı 5,5 dakika bekletmişti. Yeni kurulum Actions'ta henüz denenmedi.
-- Sırada: 23 Aralık 19:00 yayınının kontrolü, Pages ayarı, 20 bölümün onayı, Koca Çınar sesi, Lila adı.
+- Sırada: 23 Aralık 19:00 yayınının kontrolü, 20 bölümün onayı, Koca Çınar sesi, Lila adı.
