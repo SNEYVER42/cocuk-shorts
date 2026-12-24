@@ -551,5 +551,98 @@
 "t": "2026-12-23T19:17+03:00",
 "v": 1503
 }
+],
+"plan_zaman": "2026-12-24T13:07+03:00",
+"plan": [
+{
+"d": "scheduled",
+"s": "youtube",
+"h": "Kıpır Kukla",
+"k": "6b2b93ad01be4a856cc4b2bc",
+"m": "Pıtır'ın elması yukarı düştü! Lamba yerde, koltuk tavanda... 🙃\n\nPıtır ile Mavi p",
+"f": "b02_ters_ev.mp4",
+"t": "2026-12-24T19:00+03:00"
+},
+{
+"d": "scheduled",
+"s": "youtube",
+"h": "Kıpır Kukla",
+"k": "6b2b93ad01be4a856cc4b2bc",
+"m": "Pıtır yürüdü ama gölgesi yürümedi. El salladı ve kaçtı! 🏃\n\nKurbağa oldu, uçak ol",
+"f": "b03_kacan_golge.mp4",
+"t": "2026-12-25T19:00+03:00"
+},
+{
+"d": "scheduled",
+"s": "youtube",
+"h": "Kıpır Kukla",
+"k": "6b2b93ad01be4a856cc4b2bc",
+"m": "Mavi'nin sırtına bir kağıt yapıştı. Sonra bir yaprak, bir şapka, bir uçurtma... ",
+"f": "b04_her_sey_yapisti.mp4",
+"t": "2026-12-26T19:00+03:00"
+},
+{
+"d": "scheduled",
+"s": "youtube",
+"h": "Kıpır Kukla",
+"k": "6b2b93ad01be4a856cc4b2bc",
+"m": "Çuf çuf tren birden durdu ve hiç kıpırdamıyor! 🚂\n\nPıtır ile Mavi rayın üstünde p",
+"f": "b05_tren_neden_durdu.mp4",
+"t": "2026-12-27T19:00+03:00"
+},
+{
+"d": "scheduled",
+"s": "youtube",
+"h": "Kıpır Kukla",
+"k": "6b2b93ad01be4a856cc4b2bc",
+"m": "Sabah oldu ama güneş gelmedi! Her yer karanlık. ☀️\n\nPıtır ile Mavi gökyüzünde pa",
+"f": "b06_gunes_nerede.mp4",
+"t": "2026-12-28T19:00+03:00"
+},
+{
+"d": "scheduled",
+"s": "youtube",
+"h": "Kıpır Kukla",
+"k": "6b2b93ad01be4a856cc4b2bc",
+"m": "Yağmur başladı, kağıt gemi kaçtı! ⛵\n\nBir gemi sudan korkar mı? Pıtır, Mavi ve De",
+"f": "b07_sudan_korkan_gemi.mp4",
+"t": "2026-12-29T19:00+03:00"
+},
+{
+"d": "scheduled",
+"s": "youtube",
+"h": "Kıpır Kukla",
+"k": "6b2b93ad01be4a856cc4b2bc",
+"m": "Ormanın ortasında kocaman kırmızı bir düğme var! 🔴\n\nDüğmesi bu kadarsa ceketi ne",
+"f": "b08_dev_dugme.mp4",
+"t": "2026-12-30T19:00+03:00"
+},
+{
+"d": "scheduled",
+"s": "youtube",
+"h": "Kıpır Kukla",
+"k": "6b2b93ad01be4a856cc4b2bc",
+"m": "Bir rüzgâr esti, bütün evler yere yattı! 🏠\n\nPıtır çatıyı kaldırmaya çalıştı, ev ",
+"f": "b09_dumduz_kasaba.mp4",
+"t": "2026-12-31T19:00+03:00"
+},
+{
+"d": "scheduled",
+"s": "youtube",
+"h": "Kıpır Kukla",
+"k": "6b2b93ad01be4a856cc4b2bc",
+"m": "Kardan adam üşüyor! Atkı yetmedi, battaniye de yetmedi. ⛄\n\nPıtır onun hep aynı y",
+"f": "b10_usuyen_kardan_adam.mp4",
+"t": "2027-01-01T19:00+03:00"
+},
+{
+"d": "scheduled",
+"s": "youtube",
+"h": "Kıpır Kukla",
+"k": "6b2b93ad01be4a856cc4b2bc",
+"m": "Hık! Kutu hıçkırdı ve zıpladı! 🎁\n\nİçinden konfeti çıktı, sonra minik bir pati...",
+"f": "b11_ziplayan_kutu.mp4",
+"t": "2027-01-02T19:00+03:00"
+}
 ]
 }
