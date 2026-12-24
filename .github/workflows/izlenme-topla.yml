@@ -20,3 +20,4 @@ jobs:
           git add paylasim/izlenme_ham*.json; git diff --cached --quiet && exit 0
           git commit -qm "günlük izlenme"; git pull --rebase -q; git push -q
 # ölçüm: Ya Tutarsa ve Evin Sesi Instagram'ı da bu Buffer'dan okunur; o hesaplara paylaşım planlanmaz
+# son elle okuma: 24.12.2026 13:24
