@@ -1,5 +1,5 @@
 {
-"zaman": "2026-12-24T12:51+03:00",
+"zaman": "2026-12-24T21:40+03:00",
 "gonderi": [
 {
 "id": "6b2cead31d0dcd007a078fbb",
@@ -539,7 +539,7 @@
 "m": "Pıtır sabah pencereyi açtı. Evin önünde kocaman bir orman vardı ama dün orada değildi! 🌳\n\nMeraklı tilki Pıtır ile temkinli kirpi Mavi ormana girdi. Sonra evleri küçülmeye başladı... Peki bu orman nede",
 "f": "",
 "t": "2026-12-23T13:00+03:00",
-"v": 0
+"v": 9
 },
 {
 "id": "6b2cea9c0e7a931659459186",
@@ -550,12 +550,22 @@
 "f": "AQM8-krN1CYB4dE9s0ASK3Fwh68jnYSSLL9_cSGFmjv5x3HhXgVbNmr_ifWwsuh3_nT2lGoOhvbag95bE0OrdUq6eERID_Hv_SpH41M.mp4",
 "t": "2026-12-23T19:17+03:00",
 "v": 1503
+},
+{
+"id": "6b2bb59d70eda2ae8e3a5be2",
+"k": "6b2b93ad01be4a856cc4b2bc",
+"s": "youtube",
+"h": "Kıpır Kukla",
+"m": "Pıtır'ın elması yukarı düştü! Lamba yerde, koltuk tavanda... 🙃\n\nPıtır ile Mavi pencereden bakınca bütün dünyayı ters gördü. Peki evi kim ters çevirdi?\n\n🦊 Kıpır Kukla: Her şeyin kağıttan olduğu kısacık",
+"f": "b02_ters_ev.mp4",
+"t": "2026-12-24T19:03+03:00",
+"v": 0
 }
 ],
-"plan_zaman": "2026-12-24T14:24+03:00",
+"plan_zaman": "2026-12-24T21:40+03:00",
 "plan": [
 {
-"d": "scheduled",
+"d": "sent",
 "s": "youtube",
 "h": "Kıpır Kukla",
 "k": "6b2b93ad01be4a856cc4b2bc",
