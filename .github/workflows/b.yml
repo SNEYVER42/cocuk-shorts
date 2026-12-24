@@ -1,0 +1,22 @@
+name: deneme-takip
+on: {push: {branches: [deneme-takip], paths: ['.github/workflows/b.yml']}}
+permissions: {contents: write}
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {filter: 'blob:none', sparse-checkout: paylasim}
+      - env: {T: '${{ secrets.BUFFER_KIPIR_KUKLA }}'}
+        run: |
+          python3 - <<'P' > paylasim/dn.txt 2>&1 || true
+          import json, os, urllib.request, urllib.error
+          def q(s, v=None):
+              r = urllib.request.Request("https://api.buffer.com", json.dumps({"query": s, "variables": v or {}}).encode(), {"Authorization": "Bearer " + os.environ["T"].strip(), "Content-Type": "application/json"})
+              try: return json.load(urllib.request.urlopen(r, timeout=60))
+              except urllib.error.HTTPError as e: return e.read().decode()[:600]
+          F = "{name args{name type{name kind ofType{name kind}}} type{name kind ofType{name kind ofType{name}}}}"
+          for t in ("Channel", "Query", "InstagramMetadata", "ChannelMetadata"):
+              print("##", t, json.dumps(q('query($n:String!){__type(name:$n){kind fields%s possibleTypes{name}}}' % F, {"n": t}))[:9000])
+          P
+          git config user.name bot; git config user.email bot@users.noreply.github.com; git add paylasim/dn.txt; git commit -qm "deneme sonuc"; git push -q
