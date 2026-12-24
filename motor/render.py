@@ -50,7 +50,7 @@ if __name__ == "__main__":
         p, n = int(sys.argv[3]), int(sys.argv[4])
         a, z = N * p // n, N * (p + 1) // n
         f = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{OW}x{OH}", "-r", str(FPS), "-i", "-",
-                              "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", str(CIK / f"p{p:02d}.mp4")], stdin=subprocess.PIPE)
+                              "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-pix_fmt", "yuv420p", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", str(CIK / f"p{p:02d}.mp4")], stdin=subprocess.PIPE)
         for i in range(a, z):
             f.stdin.write(kare(i).tobytes())
         f.stdin.close()
