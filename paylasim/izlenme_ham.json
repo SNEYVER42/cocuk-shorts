@@ -552,7 +552,7 @@
 "v": 1503
 }
 ],
-"plan_zaman": "2026-12-24T13:07+03:00",
+"plan_zaman": "2026-12-24T13:24+03:00",
 "plan": [
 {
 "d": "scheduled",
@@ -644,5 +644,22 @@
 "f": "b11_ziplayan_kutu.mp4",
 "t": "2027-01-02T19:00+03:00"
 }
-]
+],
+"profil": {
+"6b2cead001be4a856cdb3680": {
+"s": "instagram",
+"h": "ya.tutarsa.ai",
+"u": "https://buffer-channel-avatars-bucket.s3.amazonaws.com/6b2cead001be4a856cdb3680_1798105809062"
+},
+"6b2cea9b01be4a856cdb34c0": {
+"s": "instagram",
+"h": "evin.sesi",
+"u": "https://buffer-channel-avatars-bucket.s3.amazonaws.com/6b2cea9b01be4a856cdb34c0_1798105755645"
+},
+"6b2b93ad01be4a856cc4b2bc": {
+"s": "youtube",
+"h": "Kıpır Kukla",
+"u": "https://yt3.ggpht.com/rcKsybOAHQRA5xEynVE-17IrvjiJeMFJBtVqCv1PRnD7tJrUBU4SF399v_8OCQa7RlFhgSyAoQ=s88-c-k-c0x00ffffff-no-rj"
+}
+}
 }
