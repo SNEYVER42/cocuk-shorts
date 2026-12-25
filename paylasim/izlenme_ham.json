@@ -562,17 +562,8 @@
 "v": 0
 }
 ],
-"plan_zaman": "2026-12-24T21:51+03:00",
+"plan_zaman": "2026-12-25T04:24+03:00",
 "plan": [
-{
-"d": "sent",
-"s": "youtube",
-"h": "Kıpır Kukla",
-"k": "6b2b93ad01be4a856cc4b2bc",
-"m": "Pıtır'ın elması yukarı düştü! Lamba yerde, koltuk tavanda... 🙃\n\nPıtır ile Mavi p",
-"f": "b02_ters_ev.mp4",
-"t": "2026-12-24T19:00+03:00"
-},
 {
 "d": "scheduled",
 "s": "youtube",
@@ -653,6 +644,15 @@
 "m": "Hık! Kutu hıçkırdı ve zıpladı! 🎁\n\nİçinden konfeti çıktı, sonra minik bir pati...",
 "f": "b11_ziplayan_kutu.mp4",
 "t": "2027-01-02T19:00+03:00"
+},
+{
+"d": "scheduled",
+"s": "youtube",
+"h": "Kıpır Kukla",
+"k": "6b2b93ad01be4a856cc4b2bc",
+"m": "Masadaki kağıt kaçtı! Önce kurbağa oldu, sonra kuş. 🐸\n\nMavi'nin şapkasını da ald",
+"f": "b12_kacan_kagit.mp4",
+"t": "2027-01-03T19:00+03:00"
 }
 ],
 "profil": {
