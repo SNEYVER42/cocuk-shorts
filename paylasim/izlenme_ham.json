@@ -746,26 +746,8 @@
 "u": "2026-12-26T16:07:39.235Z"
 }
 ],
-"plan_zaman": "2026-12-26T22:24+03:00",
+"plan_zaman": "2026-12-27T00:57+03:00",
 "plan": [
-{
-"d": "sent",
-"s": "youtube",
-"h": "Kıpır Kukla",
-"k": "6b2b93ad01be4a856cc4b2bc",
-"m": "Mavi'nin sırtına bir kağıt yapıştı. Sonra bir yaprak, bir şapka, bir uçurtma... ",
-"f": "b04_her_sey_yapisti.mp4",
-"t": "2026-12-26T19:00+03:00"
-},
-{
-"d": "sent",
-"s": "youtube",
-"h": "Kıpır Kukla",
-"k": "6b2b93ad01be4a856cc4b2bc",
-"m": "",
-"f": "Tjw0_o0lxYc",
-"t": "2026-12-26T20:16+03:00"
-},
 {
 "d": "scheduled",
 "s": "youtube",
@@ -846,6 +828,15 @@
 "m": "Hooorrr! Koca dağ horluyor! 😴\n\nMavi rüzgârda bayrak gibi sallandı. Dağın içinde ",
 "f": "b13_horlayan_dag.mp4",
 "t": "2027-01-04T19:00+03:00"
+},
+{
+"d": "scheduled",
+"s": "youtube",
+"h": "Kıpır Kukla",
+"k": "6b2b93ad01be4a856cc4b2bc",
+"m": "Defne upuzun bir atkı örüyor. Atkı pencereden çıktı, göğe kadar uzandı! 🌙\n\nAy ço",
+"f": "b14_aya_atki.mp4",
+"t": "2027-01-05T19:00+03:00"
 }
 ],
 "profil": {
