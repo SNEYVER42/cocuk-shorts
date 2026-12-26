@@ -1,5 +1,5 @@
 {
-"zaman": "2026-12-25T20:22+03:00",
+"zaman": "2026-12-26T07:00+03:00",
 "gonderi": [
 {
 "id": "6b2cead31d0dcd007a078fbb",
@@ -645,9 +645,9 @@
 "m": "Pıtır sabah pencereyi açtı. Evin önünde kocaman bir orman vardı ama dün orada değildi! 🌳\n\nMeraklı tilki Pıtır ile temkinli kirpi Mavi ormana girdi. Sonra evleri küçülmeye başladı... Peki bu orman nede",
 "f": "",
 "t": "2026-12-23T13:00+03:00",
-"v": 9,
+"v": 20,
 "l": "https://www.youtube.com/shorts/KiCsQ_sMtlw",
-"u": "2026-12-24T17:27:44.663Z"
+"u": "2026-12-25T17:56:09.684Z"
 },
 {
 "id": "6b2cea9c0e7a931659459186",
@@ -669,9 +669,9 @@
 "m": "Pıtır'ın elması yukarı düştü! Lamba yerde, koltuk tavanda... 🙃\n\nPıtır ile Mavi pencereden bakınca bütün dünyayı ters gördü. Peki evi kim ters çevirdi?\n\n🦊 Kıpır Kukla: Her şeyin kağıttan olduğu kısacık",
 "f": "b02_ters_ev.mp4",
 "t": "2026-12-24T19:03+03:00",
-"v": 0,
+"v": 8829,
 "l": "https://www.youtube.com/shorts/hIyQdUTvw9s",
-"u": "2026-12-24T16:06:14.463Z"
+"u": "2026-12-25T17:56:09.684Z"
 },
 {
 "id": "6b2d6ca237c877dabdfa274a",
@@ -705,12 +705,24 @@
 "m": "Pıtır yürüdü ama gölgesi yürümedi. El salladı ve kaçtı! 🏃\n\nKurbağa oldu, uçak oldu, kuş oldu... Pıtır'ın gölgesi ne istiyor?\n\n🦊 Kıpır Kukla: Her şeyin kağıttan olduğu kısacık, sıcacık hikâyeler.\n\nGörs",
 "f": "b03_kacan_golge.mp4",
 "t": "2026-12-25T19:03+03:00",
-"v": 0,
+"v": 1,
 "l": "https://www.youtube.com/shorts/dX8cUpHc7vY",
-"u": "2026-12-25T16:06:06.977Z"
+"u": "2026-12-25T17:56:09.684Z"
+},
+{
+"id": "6b2ed33721f54ebf0c933f6e",
+"k": "6b2b93ad01be4a856cc4b2bc",
+"s": "youtube",
+"h": "Kıpır Kukla",
+"m": "Pıtır yürüdü ama gölgesi yürümedi. El salladı ve kaçtı! 🏃\n\nKurbağa oldu, uçak oldu, kuş oldu... Pıtır'ın gölgesi ne istiyor?\n\n🦊 Kıpır Kukla: Her şeyin kağıttan olduğu kısacık, sıcacık hikâyeler.\n\nGörs",
+"f": "",
+"t": "2026-12-25T23:32+03:00",
+"v": 0,
+"l": "https://www.youtube.com/shorts/8juZIvOi9gs",
+"u": "2026-12-25T20:33:59.931Z"
 }
 ],
-"plan_zaman": "2026-12-26T04:16+03:00",
+"plan_zaman": "2026-12-26T07:00+03:00",
 "plan": [
 {
 "d": "scheduled",
