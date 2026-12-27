@@ -66,12 +66,14 @@ def esitle():
     return [p for p in hepsi if p["dueAt"] and p["status"] in ("scheduled", "sending", "sent")]
 
 
-YENILE = os.environ.get("YENILE", "").strip()
-if YENILE:  # video düzeltildi: planlı eski gönderi silinir, satır sıraya döner, aşağıda ilk boş güne (aynı gün) yeniden konur
+for YENILE in os.environ.get("YENILE", "").split():  # video düzeltildi: planlı eski gönderi silinir, satır sıraya döner, aşağıda ilk boş güne (aynı gün) yeniden konur
     eski = [p for p in gonderiler() if p["status"] == "scheduled" and any((a.get("source") or "").endswith("/" + YENILE) for a in p["assets"] or [])]
     satir = [r for r in satirlar if r["dosya"] == YENILE]
-    if len(eski) != 1 or len(satir) != 1:
-        sys.exit(f"HATA {YENILE}: {len(eski)} planlı gönderi, {len(satir)} plan satırı bulundu; ikisi de 1 olmalı")
+    if len(satir) != 1 or not satir[0]["durum"].endswith("planlı") or len(eski) > 1:
+        sys.exit(f"HATA {YENILE}: {len(eski)} planlı gönderi, plan satırı {satir}")
+    if not eski:  # önceki deneme silip yarıda kalmış: yalnız sıraya döner
+        satir[0]["durum"] = "sırada"
+        continue
     print("SONUC SİLİNECEK", eski[0]["id"], eski[0]["dueAt"], eski[0]["text"][:40])
     if CANLI:
         y = gql("mutation($i:DeletePostInput!){deletePost(input:$i){__typename}}", {"i": {"id": eski[0]["id"]}})["deletePost"]

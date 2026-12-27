@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from kagit import H, S, W, KAGIT  # noqa: E402
 
 FPS = 24
+KAYDIR = 190  # sahne yukarı alınır: YouTube başlığı ve düğmeleri ekranın alt %15'ini kaplar
 OW, OH = int(W * S), int(H * S)
 b = Path(sys.argv[1])
 sp = importlib.util.spec_from_file_location("sahneler", b / "sahneler.py")
@@ -34,8 +35,15 @@ def kare(i):
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, OW, OH)
     c = cairo.Context(s)
     c.scale(S, S)
+    c.translate(0, -KAYDIR)
     m.ciz(c, i / FPS)
-    a = np.frombuffer(s.get_data(), np.uint8).reshape(OH, OW, 4)[..., :3]
+    a = np.frombuffer(s.get_data(), np.uint8).reshape(OH, OW, 4)
+    dolu = np.flatnonzero(a[..., 3].min(1) > 64)[-1] + 1  # en alttaki çizili satır; tahta ek yerleri yarı saydam olabilir
+    a = a[..., :3]
+    if dolu < OH * .9:
+        print("UYARI altta geniş boşluk", b, i, dolu, flush=True)
+    y = dolu - 40  # kaydırınca altta kalan çizilmemiş ince şerit yerine zemin aynalanır
+    a = cv2.copyMakeBorder(a[:y], 0, OH - y, 0, 0, cv2.BORDER_REFLECT)
     return cv2.multiply(a, ISIK, scale=1 / 128)
 
 

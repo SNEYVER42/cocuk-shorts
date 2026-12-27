@@ -15,6 +15,7 @@ sin, cos, pi = math.sin, math.cos, math.pi
 
 def baslik(c, t, ust, alt, bitis=2.1, y=310, b1=100, b2=124):
     """Açılış yazısı (ebeveyn ve kapak için)."""
+    y = max(y, 290)  # sahne yukarı kaydırılıyor (render.KAYDIR), yazı kesilmesin
     al = 1 - gecis(t, bitis, bitis + .3)
     if al > 0:
         q = 1 + .05 * sin(min(t, .6) / .6 * pi)

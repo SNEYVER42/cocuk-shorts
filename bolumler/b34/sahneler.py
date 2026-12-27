@@ -45,7 +45,7 @@ def dus(c, t, D, T):
     toz(c, t - K - .70, 640, 1620, 220)
     oyna(B, c, t, T, "pitir", [(0, dict(x=230, y=1720, bak=(.4, -1))), (.5, dict(poz="kork", duygu="saskin", kasa=.9, bak=(.6, -.2)))])
     oyna(B, c, t, T, "mavi", [(0, dict(x=900, y=1750, bak=(-.4, -1))), (.5, dict(poz="kork", duygu="saskin", kasa=.8)), (s2 - .1, dict(poz="yukari_sol", bak=(-.5, -1)))], faz=1)
-    baslik(c, t, "Gökyüzünden", "PARÇA DÜŞTÜ!", y=880, b1=92, b2=112, bitis=1.9)
+    baslik(c, t, "Gökyüzünden", "PARÇA DÜŞTÜ!", y=740, b1=92, b2=112, bitis=1.9)
 
 
 def bul_(c, t, T, x, y, b, duygu="gul", bak=(0, 0), r="#fbfcff"):

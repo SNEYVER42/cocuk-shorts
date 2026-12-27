@@ -107,7 +107,7 @@ def dongu(c, t, D, T):
     x = ara(-1200, 0, yumusak(sinir(t / .5)))  # kırmızı şeffaf kağıt kayarak örter
     c.save()
     import cairocffi as cairo
-    c.rectangle(x - 20, -40, 1140, 2040)
+    c.rectangle(x - 20, -40, 1140, 2300)
     c.set_operator(cairo.OPERATOR_MULTIPLY)
     c.set_source_rgba(1, .60, .57, 1)
     c.fill()

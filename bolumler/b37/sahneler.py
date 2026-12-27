@@ -65,7 +65,7 @@ def alt(c, t, D, T):
     d.tepe(9, "#79bb62").koy(c, 540, 560)
     ac_ = yumusak(sinir((t - .05) / .45))
     # toprak kesiti: yırtılan kağıt
-    kat(c, lambda c: kutu(c, -40, 760, 1160, 1300, 4), "#8a5f41", 8)
+    kat(c, lambda c: kutu(c, -40, 760, 1160, 1500, 4), "#8a5f41", 8)
     for i in range(26):
         elips(c, (i * 197) % 1080, 860 + (i * 151) % 1040, 22, 14, i)
         boya(c, ("#a9774f", "#734c31")[i % 2])

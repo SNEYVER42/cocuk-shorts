@@ -11,6 +11,7 @@ uret() (  # alt kabuk: hata yalnız bu videoyu durdurur
   python "$b/ses_kur.py"
   for i in 0 1 2 3 4 5 6 7 8 9; do echo "file 'p0$i.mp4'"; done > cikti/liste.txt
   ffmpeg -y -v error -f concat -safe 0 -i cikti/liste.txt -i cikti/ses.wav -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart "final/$ad.mp4"
+  python motor/kont.py "final/$ad.mp4"
   echo "BITTI $ad ${SECONDS}sn"
 )
 hata=0
