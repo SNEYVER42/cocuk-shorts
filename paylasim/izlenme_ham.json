@@ -794,7 +794,7 @@
 "u": "2026-12-27T16:07:58.813Z"
 }
 ],
-"plan_zaman": "2026-12-27T20:05+03:00",
+"plan_zaman": "2026-12-27T20:59+03:00",
 "plan": [
 {
 "d": "sent",
@@ -885,6 +885,15 @@
 "m": "Defne upuzun bir atkı örüyor. Atkı pencereden çıktı, göğe kadar uzandı! 🌙\n\nAy ço",
 "f": "b14_aya_atki.mp4",
 "t": "2027-01-05T19:00+03:00"
+},
+{
+"d": "scheduled",
+"s": "youtube",
+"h": "Kıpır Kukla",
+"k": "6b2b93ad01be4a856cc4b2bc",
+"m": "Eyvah! Gökkuşağının mavisi kayıp! 🌈\n\nPıtır ile Mavi uçan şeridin peşine düştü. M",
+"f": "b15_kayip_mavi.mp4",
+"t": "2027-01-06T19:00+03:00"
 }
 ],
 "profil": {
