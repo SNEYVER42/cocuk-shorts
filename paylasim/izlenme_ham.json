@@ -818,7 +818,7 @@
 "u": "2026-12-28T16:06:50.173Z"
 }
 ],
-"plan_zaman": "2026-12-29T10:17+03:00",
+"plan_zaman": "2026-12-29T13:04+03:00",
 "plan": [
 {
 "d": "scheduled",
@@ -900,6 +900,15 @@
 "m": "Eyvah! Gökkuşağının mavisi kayıp! 🌈\n\nPıtır ile Mavi uçan şeridin peşine düştü. M",
 "f": "b15_kayip_mavi.mp4",
 "t": "2027-01-06T19:00+03:00"
+},
+{
+"d": "scheduled",
+"s": "youtube",
+"h": "Kıpır Kukla",
+"k": "6b2b93ad01be4a856cc4b2bc",
+"m": "Yumurtanın ayakları çıktı, koşarak kaçıyor! 🥚\n\nMavi'nin şapkasının altına saklan",
+"f": "b16_kacan_yumurta.mp4",
+"t": "2027-01-07T19:00+03:00"
 }
 ],
 "profil": {
