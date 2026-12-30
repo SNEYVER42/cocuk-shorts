@@ -1,7 +1,8 @@
 """Kıpır Kukla günlük planlayıcı: plan.csv'de "sırada" olan videoları Buffer'dan YouTube Shorts'a planlar, günde 1, 19:00.
 Yalnız "sırada" satırlar girer (onaysız video "taslak" kalır). Açıklama metin.json'da. Buffer'da olan video ikinci kez planlanmaz.
 plan.csv'yi Buffer'la eşitler: planlı saat, paylaşıldı günü, YouTube adresi. MODE=dry yalnız yazar, MODE=live planlar.
-Kanal çocuklara özel: madeForKids hep açık."""
+Kanal çocuklara özel: madeForKids hep açık.
+30 Aralık 2026: kullanıcı YouTube'u kendisi paylaşıyor. MODE=temizle Buffer'daki planlı gönderileri siler, kalan videolara elle paylaşım günü yazar ("30 Ara 19:00 elle")."""
 import csv, json, os, subprocess, sys, urllib.error, urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -81,6 +82,28 @@ for YENILE in os.environ.get("YENILE", "").split():  # video düzeltildi: planl�
         if y["__typename"] != "DeletePostSuccess":
             sys.exit("HATA Buffer silmedi")
         satir[0]["durum"] = "sırada"
+
+if os.environ.get("MODE") == "temizle":
+    for p in [p for p in gonderiler() if p["status"] == "scheduled"]:
+        y = gql("mutation($i:DeletePostInput!){deletePost(input:$i){__typename}}", {"i": {"id": p["id"]}})["deletePost"]
+        print("SONUC silme", p["dueAt"], p["text"][:40], y)
+        if y["__typename"] != "DeletePostSuccess":
+            sys.exit("HATA Buffer silmedi")
+    kalan = [p for p in gonderiler() if p["status"] in ("scheduled", "sending")]
+    if kalan:
+        sys.exit(f"HATA Buffer'da {len(kalan)} planlı gönderi kaldı")
+    esitle()
+    t = datetime.now(TR).replace(hour=19, minute=0)
+    for r in satirlar:
+        if r["durum"].endswith("planlı") or r["durum"] == "sırada":
+            r["durum"] = f"{gun(t)} 19:00 elle"
+            t += timedelta(days=1)
+    with open("paylasim/plan.csv", "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, sutun, lineterminator="\n")
+        w.writeheader()
+        w.writerows(satirlar)
+    print("SONUC", [(r["dosya"], r["durum"]) for r in satirlar])
+    sys.exit()
 
 dolu = esitle()
 dolu_gun = {yerel(p).date() for p in dolu}

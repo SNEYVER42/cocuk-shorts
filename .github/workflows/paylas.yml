@@ -1,9 +1,9 @@
 name: paylas
 on:
-  schedule: [{cron: '40 17 * * *'}]  # her gün 20:40 TR, günün 19:00 paylaşımından sonra
+  # Zamanlama 30 Aralık 2026'da kaldırıldı: YouTube'u kullanıcı kendisi paylaşıyor. Buffer'a gönderi ekleme.
   workflow_dispatch:
     inputs:
-      mode: {description: 'dry | live', default: 'dry'}
+      mode: {description: 'dry | live | temizle', default: 'dry'}
       yenile: {description: 'düzeltilen planlı video, örnek b08_dev_dugme.mp4', default: ''}
 permissions: {contents: write}
 concurrency: paylas
@@ -16,7 +16,7 @@ jobs:
       - run: python3 paylasim/planla.py
         env:
           T: ${{ secrets.BUFFER_KIPIR_KUKLA }}
-          MODE: ${{ inputs.mode || 'live' }}
+          MODE: ${{ inputs.mode || 'dry' }}
           YENILE: ${{ inputs.yenile }}
       - run: |
           git diff --quiet && exit 0
