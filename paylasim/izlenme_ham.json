@@ -854,7 +854,7 @@
 "u": "2026-12-29T18:08:29.860Z"
 }
 ],
-"plan_zaman": "2026-12-30T09:41+03:00",
+"plan_zaman": "2026-12-30T11:20+03:00",
 "plan": [
 {
 "d": "error",
@@ -865,87 +865,6 @@
 "n": "This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.",
 "f": "b07_sudan_korkan_gemi.mp4",
 "t": "2026-12-29T19:00+03:00"
-},
-{
-"d": "scheduled",
-"s": "youtube",
-"h": "Kıpır Kukla",
-"k": "6b2b93ad01be4a856cc4b2bc",
-"m": "Ormanın ortasında kocaman kırmızı bir düğme var! 🔴\n\nDüğmesi bu kadarsa ceketi ne",
-"f": "b08_dev_dugme.mp4",
-"t": "2026-12-30T19:00+03:00"
-},
-{
-"d": "scheduled",
-"s": "youtube",
-"h": "Kıpır Kukla",
-"k": "6b2b93ad01be4a856cc4b2bc",
-"m": "Bir rüzgâr esti, bütün evler yere yattı! 🏠\n\nPıtır çatıyı kaldırmaya çalıştı, ev ",
-"f": "b09_dumduz_kasaba.mp4",
-"t": "2026-12-31T19:00+03:00"
-},
-{
-"d": "scheduled",
-"s": "youtube",
-"h": "Kıpır Kukla",
-"k": "6b2b93ad01be4a856cc4b2bc",
-"m": "Kardan adam üşüyor! Atkı yetmedi, battaniye de yetmedi. ⛄\n\nPıtır onun hep aynı y",
-"f": "b10_usuyen_kardan_adam.mp4",
-"t": "2027-01-01T19:00+03:00"
-},
-{
-"d": "scheduled",
-"s": "youtube",
-"h": "Kıpır Kukla",
-"k": "6b2b93ad01be4a856cc4b2bc",
-"m": "Hık! Kutu hıçkırdı ve zıpladı! 🎁\n\nİçinden konfeti çıktı, sonra minik bir pati...",
-"f": "b11_ziplayan_kutu.mp4",
-"t": "2027-01-02T19:00+03:00"
-},
-{
-"d": "scheduled",
-"s": "youtube",
-"h": "Kıpır Kukla",
-"k": "6b2b93ad01be4a856cc4b2bc",
-"m": "Masadaki kağıt kaçtı! Önce kurbağa oldu, sonra kuş. 🐸\n\nMavi'nin şapkasını da ald",
-"f": "b12_kacan_kagit.mp4",
-"t": "2027-01-03T19:00+03:00"
-},
-{
-"d": "scheduled",
-"s": "youtube",
-"h": "Kıpır Kukla",
-"k": "6b2b93ad01be4a856cc4b2bc",
-"m": "Hooorrr! Koca dağ horluyor! 😴\n\nMavi rüzgârda bayrak gibi sallandı. Dağın içinde ",
-"f": "b13_horlayan_dag.mp4",
-"t": "2027-01-04T19:00+03:00"
-},
-{
-"d": "scheduled",
-"s": "youtube",
-"h": "Kıpır Kukla",
-"k": "6b2b93ad01be4a856cc4b2bc",
-"m": "Defne upuzun bir atkı örüyor. Atkı pencereden çıktı, göğe kadar uzandı! 🌙\n\nAy ço",
-"f": "b14_aya_atki.mp4",
-"t": "2027-01-05T19:00+03:00"
-},
-{
-"d": "scheduled",
-"s": "youtube",
-"h": "Kıpır Kukla",
-"k": "6b2b93ad01be4a856cc4b2bc",
-"m": "Eyvah! Gökkuşağının mavisi kayıp! 🌈\n\nPıtır ile Mavi uçan şeridin peşine düştü. M",
-"f": "b15_kayip_mavi.mp4",
-"t": "2027-01-06T19:00+03:00"
-},
-{
-"d": "scheduled",
-"s": "youtube",
-"h": "Kıpır Kukla",
-"k": "6b2b93ad01be4a856cc4b2bc",
-"m": "Yumurtanın ayakları çıktı, koşarak kaçıyor! 🥚\n\nMavi'nin şapkasının altına saklan",
-"f": "b16_kacan_yumurta.mp4",
-"t": "2027-01-07T19:00+03:00"
 }
 ],
 "profil": {
