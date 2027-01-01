@@ -950,7 +950,7 @@
 "u": "2027-01-01T14:29:28.330Z"
 }
 ],
-"plan_zaman": "2027-01-01T22:45+03:00",
+"plan_zaman": "2027-01-02T02:47+03:00",
 "plan": [
 {
 "d": "error",
@@ -961,15 +961,6 @@
 "n": "This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.",
 "f": "b07_sudan_korkan_gemi.mp4",
 "t": "2026-12-29T19:00+03:00"
-},
-{
-"d": "sent",
-"s": "youtube",
-"h": "Kıpır Kukla",
-"k": "6b2b93ad01be4a856cc4b2bc",
-"m": "Kardan adam üşüyor! Atkı yetmedi, battaniye de yetmedi. ⛄\n\nPıtır onun hep aynı y",
-"f": "dgTC6xnbN00",
-"t": "2027-01-01T17:28+03:00"
 }
 ],
 "profil": {
